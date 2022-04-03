@@ -1,0 +1,16 @@
+<!-- modernizer JS -->
+<script src="{{asset('ui/assets/js/vendor/modernizer.min.js')}}"></script>
+<!-- jquery JS -->
+<script src="{{asset('ui/assets/js/vendor/jquery.js')}}"></script>
+<!-- Bootstrap JS -->
+<script src="{{asset('ui/assets/js/vendor/bootstrap.min.js')}}"></script>
+
+<script src="{{asset('ui/assets/js/vendor/avoid-console.js')}}"></script>
+<script src="{{asset('ui/assets/js/vendor/waypoint.js')}}"></script>
+<script src="{{asset('ui/assets/js/vendor/wow.js')}}"></script>
+<script src="{{asset('ui/assets/js/vendor/feather.js')}}"></script>
+<script src="{{asset('ui/assets/js/vendor/aos.js')}}"></script>
+<script src="{{asset('ui/assets/js/vendor/text-type.js')}}"></script>
+
+<!-- main JS -->
+<script src="{{asset('ui/assets/js/main.js')}}"></script>
