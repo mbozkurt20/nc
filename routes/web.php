@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\Auth\Password\ForgotPasswordController;
 use App\Http\Controllers\Ui\UiController;
 use App\Http\Controllers\User\UserController;
 use Illuminate\Support\Facades\Route;
@@ -16,10 +17,26 @@ use Illuminate\Support\Facades\Route;
 |
 */
 Route::group(['prefix' => ''],function (){
-    Route::get('/login',[AuthController::class,'loginPage'])->name('login');
+    Route::get('/login',[AuthController::class,'loginPage'])->name('loginPage');
+    Route::post('/login',[AuthController::class,'login'])->name('login');
+    Route::get('register', [AuthController::class, 'registerPage'])->name('register.page');
+    Route::post('register', [AuthController::class, 'register'])->name('register');
+    Route::get('logout', [AuthController::class, 'logout'])->name('logout');
+
+    // Password Reset Routes...
+    Route::get('forget-password', [ForgotPasswordController::class, 'showForgetPasswordForm'])->name('forget.password.get');
+    Route::post('forget-password', [ForgotPasswordController::class, 'submitForgetPasswordForm'])->name('forget.password.post');
+    Route::get('reset-password/{token}', [ForgotPasswordController::class, 'showResetPasswordForm'])->name('reset.password.get');
+    Route::post('reset-password', [ForgotPasswordController::class, 'submitResetPasswordForm'])->name('reset.password.post');
+});
+
+Route::group(['middleware' => ['auth']], function () {
+    include "user/index.php";
 });
 
 Route::group(['prefix' => ''],function (){
    Route::get('/',[UiController::class,'index']);
-   Route::get('/me',[UserController::class,'index']);
+   Route::get('/portfolio/{username}',[UiController::class,'portfolio'])->name('portfolio');
 });
+
+

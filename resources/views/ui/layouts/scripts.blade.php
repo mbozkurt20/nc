@@ -14,3 +14,8 @@
 
 <!-- main JS -->
 <script src="{{asset('ui/assets/js/main.js')}}"></script>
+
+<script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+<script src="{{asset('js/scripts/toastr.js')}}"></script>
+
+

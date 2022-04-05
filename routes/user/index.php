@@ -1,0 +1,51 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+
+
+Route::group(['namespace' => '\App\Http\Controllers\User'], function () {
+
+    Route::get('home', 'HomeController@index')->name('home');
+
+    Route::get('datatable', 'Collective\DatatableController@index')->name('datatable');
+
+    //--------------------------------blog start----------------------------------\\
+    Route::get('blogs', 'BlogController@index')->name('blogs');
+    Route::get('/new/{id}', 'BlogController@new');
+
+    Route::get('blog/create', 'BlogController@create')->name('blog.create');
+    Route::post('blog/store', 'BlogController@store')->name('blog.store');
+
+    Route::get('blog/edit/{blogId}', 'BlogController@edit')->name('blog.edit');
+    Route::post('blog/update/{blogId}', 'BlogController@update')->name('blog.update');
+
+
+
+    Route::get('adult/blogs', 'BlogController@recommended')->name('blog.recommended');
+    Route::get('blog/recorded', 'BlogController@recorded')->name('blog.recorded');
+    Route::get('blog/show/{slug}', 'BlogController@show')->name('blog.show');
+    Route::get('blog/{slug}', 'BlogController@detail')->name('blog.detail');
+
+    //---------------------------------blog end---------------------------------\\
+
+    Route::resource('note', 'NoteController');
+    Route::resource('profile', 'ProfileController');
+
+    Route::get('profile/edit/page', 'ProfileController@editPage')->name('profile.edit.page');
+
+
+    Route::post('comment', 'BlogController@comment')->name('about.comment');
+    Route::post('social/media', 'ProfileController@create')->name('social.media');
+    Route::get('file/download/{filename}', 'BlogController@download')->name('file.download');
+    Route::get('list/{type}/{slug}','BlogController@bloglist')->name('category-list');
+
+
+    Route::get('/portfolio/example',[\App\Http\Controllers\User\HomeController::class,'example'])->name('portfolio.example');
+    Route::get('user/portfolio/resume',[\App\Http\Controllers\User\HomeController::class,'resume'])->name('user.resume');
+    Route::get('portfolio/myskills',[\App\Http\Controllers\User\HomeController::class,'mySkills'])->name('user.mySkills');
+    Route::get('portfolio/about',[\App\Http\Controllers\User\HomeController::class,'about'])->name('user.about');
+    Route::post('portfolio/about/save',[\App\Http\Controllers\User\HomeController::class,'aboutSave'])->name('user.about.save');
+    Route::get('portfolio/adult-information',[\App\Http\Controllers\User\HomeController::class,'adultInformation'])->name('user.adultInformation');
+
+
+});

@@ -5,7 +5,7 @@
             <div class="header-left">
                 <div class="logo">
                     <a href="{{url('/')}}">
-                        <img  src="{{asset('ui/assets/images/logo/uilogo.png')}}" alt="logo">
+                        <img height="120" width="120" src="{{asset('ui/assets/images/logo/unnamed-removebg-preview.png')}}" alt="logo">
                     </a>
                 </div>
             </div>
@@ -16,11 +16,22 @@
             <div class="header-center">
                 <nav id="sideNav" class="mb-5 mainmenu-nav navbar-example2 d-none d-xl-block">
                     <ul class="primary-menu nav nav-pills">
-                        <li class="nav-item"><a class="nav-link smoth-animation" target="_blank"
-                                                href="http://rainbowit.net/docs/inbio-html/">GİRİŞ YAP</a></li>
-                        <li class="nav-item"><a class="nav-link smoth-animation"
-                                                href="https://support.rainbowit.net/support/login">Kaydol</a>
-                        </li>
+                        @if(auth()->check())
+                            <li class="nav-item">
+                                <a data-toggle="collapse" href="#collapseExample" role="button" aria-expanded="false" aria-controls="collapseExample" class="nav-link" href="{{route('loginPage')}}">{{auth()->user()->full_name}}</a>
+                            </li>
+                            <div class="collapse" id="collapseExample">
+                                <ul>
+                                    <li><a style="text-decoration: none" href="{{route('home')}}">Profilim</a></li>
+                                    <li><a style="text-decoration: none" href="{{route('logout')}}">Çıkış Yap</a></li>
+                                </ul>
+                            </div>
+                        @else
+                            <li class="nav-item"><a class="nav-link" href="{{route('loginPage')}}">GİRİŞ YAP</a></li>
+                            <li class="nav-item">
+                                <a class="nav-link " href="{{route('loginPage')}}">Kaydol</a>
+                            </li>
+                        @endif
                     </ul>
                 </nav>
                 <!-- Start Header Right  -->

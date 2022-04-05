@@ -2,6 +2,10 @@
 
 namespace App\Models;
 
+
+use App\Models\User\Blog\Blog;
+use App\Models\User\UserAbout;
+use App\Models\User\UserDetail;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -41,4 +45,18 @@ class User extends Authenticatable
     protected $casts = [
         'email_verified_at' => 'datetime',
     ];
+
+    public function about()
+    {
+        return $this->hasOne(UserAbout::class,'user_id');
+    }
+
+    public function userDetail()
+    {
+        return $this->hasOne(UserDetail::class,'user_id');
+    }
+
+    public function blogs(){
+        return $this->hasMany(Blog::class,'user_id');
+    }
 }

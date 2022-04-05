@@ -4,7 +4,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="shortcut icon" href="{{asset('assets/images/favicon.ico')}}">
     <title>{{$settings->title}}</title>
-
+    <link href="{{asset('css/content/toastr.css')}}" rel="stylesheet" />
     <!-- CSS Style -->
     <link rel="stylesheet" href="{{asset('ui/assets/css/vendor/bootstrap.min.css')}}">
     <link rel="stylesheet" href="{{asset('ui/assets/css/vendor/feather.css')}}">
@@ -36,4 +36,6 @@
             border-radius: 10%;
         }
     </style>
+
+    @livewireStyles
 </head>

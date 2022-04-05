@@ -15,15 +15,18 @@ class CreateUsersTable extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            $table->string('full_name');
+            $table->string('full_name')->nullable();
             $table->string('username')->unique();
             $table->string('email')->unique();
-            $table->string('avatar')->nullable();
+            $table->string('photo')->nullable();
+            $table->string('phone')->nullable();
             $table->string('background')->nullable();
             $table->string('job');
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->string('role')->default(2);
+            $table->boolean('status')->default(true);
+            $table->boolean('freeze')->default(false);
             $table->rememberToken();
             $table->bigInteger('google_id')->nullable();
             $table->timestamps();

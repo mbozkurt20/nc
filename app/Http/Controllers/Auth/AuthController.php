@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers\Auth;
 
+use App\CustomClass\MyResponseClass;
 use App\Models\Category;
 use App\Models\User;
+use App\Models\User\UserDetail;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
@@ -32,7 +34,6 @@ class AuthController extends Controller
     }
 
     public function login(Request $request){
-
         $credentials = $request->validate([
             'username' => ['required','string'],
             'password' => ['required'],
@@ -48,23 +49,21 @@ class AuthController extends Controller
     public function register(Request $request){
 
         $rules = [
-            'fullName' => 'required',
             'email' => 'email|required|unique:users',
             'username' => 'required|unique:users',
             'password' => 'required|string|confirmed',
-            'password_confirmation' => "required"
+            'password_confirmation' => "required",
         ];
 
         $messages = [
-            'fullName.required' => 'Ad soyad boş geçilemez.',
-            'email.required' => 'E-posta alanı boş geçilemez.',
+            'email.required' => 'E-posta boş bırakılamaz.',
             'email.email' => 'E-postanızı doğru formatta girmelisiniz',
             'email.unique' => 'Bu e-posta sistemde zaten mevcut',
             'username.unique' => 'Bu kullanıcı adı sistemde zaten mevcut',
-            'username.required' => 'Kullanıcı adı alanı boş geçilemez',
-            'password.required' => 'Şifren alanını boş geçilemez',
+            'username.required' => 'Kullanıcı adı boş bırakılamaz',
+            'password.required' => 'Şifre boş bırakılamaz',
             'password.confirmed' => 'Şifre tekrarı ile eşleşmiyor',
-            'password_confirmation' => 'Şifre tekrarı boş geçilemez'
+            'password_confirmation' => 'Şifre tekrarı boş bırakılamaz'
         ];
 
         $validator = Validator::make($request->all(),$rules,$messages);
@@ -76,14 +75,27 @@ class AuthController extends Controller
         }
 
         $data = [
-            'full_name' => $request->fullName,
             'email' => $request->email,
             'username' => $request->username,
-            'category_id' => $request->category_id,
             'password' => Hash::make($request->password),
         ];
 
-        User::create($data);
+        $user = User::create($data);
+
+
+        $url = 'http://ip-api.com/json/'.MyResponseClass::GetIP();
+        $content = file_get_contents($url);
+        $json = json_decode($content,true);
+
+        UserDetail::create([
+            'user_id' => $user->id,
+            'country' => strtolower($json['country']),
+            'countryCode' => $json['countryCode'],
+            'region' =>$json['region'],
+            'regionName' =>$json['regionName'],
+            'zip' =>$json['zip'],
+            'ip_address' =>$json['query']
+        ]);
 
         return response()->json('Kayıt Başarıyla Gerçekleşti',201);
     }

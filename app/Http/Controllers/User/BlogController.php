@@ -1,0 +1,178 @@
+<?php
+
+namespace App\Http\Controllers\User;
+
+use App\CustomClass\MyResponseClass;
+use App\Models\User\Blog\Blog;
+use App\Models\User\Blog\BlogTags;
+use Carbon\Carbon;
+use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Str;
+
+class BlogController extends Controller
+{
+
+    public function index()
+    {
+        return view('user.blog.index');
+    }
+
+    public function create()
+    {
+
+        return view('user.blog.create');
+    }
+
+    public function store(Request $request)
+    {
+
+        if ($request->tags == null){
+            return response()->json('En az bir etiket seçmelisiniz',400);
+        }
+
+        $blog = new Blog();
+        $blog['user_id'] = Auth::id();
+        $blog['title'] = $request->title;
+        $blog['slug'] = Str::slug($request->title);
+        $blog['status'] = $request->status;
+        $blog['description'] = isset($request->description) ? $request->description : ' ';
+
+        if ($request->hasFile('image')){
+            $image = $request->file('image');
+            $name = time().rand(10,15).'.'.$image->extension();
+            $image->move(storage_path('app/public/blog/'),$name);
+            $blog['image'] = $name;
+        }else{
+          return response()->json('Bloğunuzun ön görseli boş geçilemez!',400);
+        }
+        $blog->save();
+
+
+
+        foreach ($request->tags as $tag){
+            $blogTag =   new BlogTags();
+            $blogTag['blog_id'] = $blog->id;
+            $blogTag['tag'] = $tag;
+            $blogTag->save();
+        }
+
+        return response()->json(__('locale.thanks, post success share'),200);
+    }
+
+
+    public function show($id)
+    {
+        $blog = Blog::find($id);
+        $fourBlogs = Blog::where('id','!=',$id)->where('user_id',Auth::id())->orderByDesc('created_at')->limit(4)->get();
+
+        $color = ['danger','warning','success','primary','info'];
+        $date1 = date('Y-m-d',strtotime($blog->created_at));
+        $date2 = date('Y-m-d',strtotime(Carbon::now()));
+
+        $data['diff'] =  $this->dateDiff($date1,$date2);
+
+
+        return view('user.blog.show',compact('blog','color','fourBlogs','data'));
+    }
+
+
+    public function edit($id)
+    {
+        if (Blog::where('user_id',Auth::id())->where('id',$id)->exists()){
+            $blog = Blog::find($id);
+            $tagTo = BlogTags::where('blog_id',$id)->pluck('tag');
+            return view('user.blog.edit',compact('blog','tagTo'));
+        }else{
+            return back();
+        }
+
+    }
+
+    public function update(Request $request,$blogId)
+    {
+
+
+        if ($request->tags == null){
+            return response()->json('En az bir etiket seçmelisiniz',400);
+        }
+        $blog = Blog::find($blogId);
+        $blog['user_id'] = Auth::id();
+        $blog['title'] = $request->title;
+        $blog['slug'] = Str::slug($request->title);
+        $blog['status'] = $request->status;
+        $blog['description'] = $request->description;
+
+        if ($request->hasFile('image')){
+            $image = $request->file('image');
+            $name = time().rand(10,15).'.'.$image->extension();
+            $image->move(storage_path('app/public/blog/'),$name);
+            $blog['image'] = $name;
+        }
+
+        $blog->update();
+
+
+
+
+        foreach ( BlogTags::where('blog_id',$blogId)->get() as $t){
+            $t->delete();
+        }
+        foreach ($request->tags as $tag){
+            $blogTag =   new BlogTags();
+            $blogTag['blog_id'] = $blog->id;
+            $blogTag['tag'] = $tag;
+            $blogTag->save();
+        }
+
+        return response()->json(__('locale.thanks, post success share'),200);
+    }
+
+    public function destroy(Blog $blog)
+    {
+        //
+    }
+
+    //-----------------------------------------
+    public function detail($id)
+    {
+        $blog = Blog::find($id);
+        $userID = Blog::find($id)->userData->id;
+        $fourBlogs = Blog::where('id','!=',$id)->where('user_id',$userID)->orderByDesc('created_at')->limit(4)->get();
+
+        $color = ['danger','warning','success','primary','info'];
+        $date1 = date('Y-m-d',strtotime($blog->created_at));
+        $date2 = date('Y-m-d',strtotime(Carbon::now()));
+
+        $data['diff'] =  $this->dateDiff($date1,$date2);
+
+
+        return view('user.blog.detail',compact('blog','color','fourBlogs','data'));
+    }
+
+    function dateDiff($date1, $date2)
+    {
+        $date1_ts = strtotime($date1);
+        $date2_ts = strtotime($date2);
+        $diff = $date2_ts - $date1_ts;
+        return round($diff / 86400);
+    }
+
+    //önerilenler
+    public function recommended(){
+        return view('user.blog.list');
+    }
+
+    public function download($filename){
+        $path = storage_path('app\\public').'\\blog\\'.$filename;
+        return response()->download($path);
+    }
+
+    public function recorded(){
+        return view('user.blog.recorded');
+    }
+
+
+
+}

@@ -15,7 +15,18 @@ return new class extends Migration
     {
         Schema::create('user_abouts', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('user_id')->constrained('users');
+            $table->string('about');
+            $table->string('gender');
+            $table->string('image');
+            $table->string('birth_date');
+            $table->string('web');
+            $table->string('city')->nullable();
+            $table->boolean('freelance');
+            $table->string('level');
+            $table->json('skills');
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

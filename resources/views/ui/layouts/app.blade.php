@@ -27,13 +27,24 @@
                 <p class="discription">Portföyünü oluşturarak kendini tanıtmaya ne dersin?</p>
             </div>
             <div class="content">
-                <ul class="primary-menu nav nav-pills">
 
-                    <li class="nav-item"><a class="nav-link smoth-animation" target="_blank"
-                                            href="http://rainbowit.net/docs/inbio-html/">GİRİŞ YAP</a></li>
-                    <li class="nav-item"><a class="nav-link smoth-animation"
-                                            href="https://support.rainbowit.net/support/login">KAYDOL</a>
-                    </li>
+                <ul class="primary-menu nav nav-pills">
+                  @if(auth()->check())
+                        <li class="nav-item">
+                            {{auth()->user()->full_name}}
+                        </li>
+                        <li class="nav-item"><a href="">Profilim</a></li>
+                        <li class="nav-item">
+                            <a href="">Çıkış Yap</a>
+                        </li>
+
+                    @else
+                        <li class="nav-item"><a class="nav-link smoth-animation" target="_blank"
+                                                href="{{route('loginPage')}}">GİRİŞ YAP</a></li>
+                        <li class="nav-item"><a class="nav-link smoth-animation"
+                                                href="{{route('loginPage')}}">KAYDOL</a>
+                        </li>
+                    @endif
                 </ul>
             </div>
         </div>
@@ -142,7 +153,7 @@
 <!-- js
 ======================================-->
 @include('ui.layouts.scripts')
-
+@livewireScripts
 </body>
 
 

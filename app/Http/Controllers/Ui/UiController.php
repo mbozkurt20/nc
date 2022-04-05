@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Ui;
 
+use App\Models\User;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 
@@ -14,8 +15,13 @@ class UiController extends Controller
      */
     public function index()
     {
-
         return view('ui.index');
+    }
+
+    public function portfolio($username)
+    {
+        $user = User::where('username',$username)->first();
+        return view('ui.dark.index',compact('user'));
     }
 
     /**

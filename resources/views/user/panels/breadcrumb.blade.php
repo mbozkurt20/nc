@@ -1,0 +1,48 @@
+<div class="content-header row">
+  <div class="content-header-left col-md-9 col-12 mb-2">
+    <div class="row breadcrumbs-top">
+      <div class="col-12">
+        <h2 class="content-header-title float-left mb-0">@yield('title')</h2>
+        <div class="breadcrumb-wrapper">
+          @if(@isset($breadcrumbs))
+          <ol class="breadcrumb">
+              {{-- this will load breadcrumbs dynamically from controller --}}
+              @foreach ($breadcrumbs as $breadcrumb)
+              <li class="breadcrumb-item">
+                  @if(isset($breadcrumb['link']))
+                  <a href="{{ $breadcrumb['link'] == 'javascript:void(0)' ? $breadcrumb['link']:url($breadcrumb['link']) }}">
+                      @endif
+                      {{$breadcrumb['name']}}
+                      @if(isset($breadcrumb['link']))
+                  </a>
+                  @endif
+              </li>
+              @endforeach
+          </ol>
+          @endisset
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="content-header-right text-md-right col-md-3 col-12 d-md-block d-none">
+    <div class="form-group breadcrumb-right">
+      <div class="dropdown">
+        <button class="btn-icon btn btn-primary btn-round btn-sm dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i data-feather="grid"></i></button>
+        <div class="dropdown-menu dropdown-menu-right">
+          <a class="dropdown-item" href="{{url('profile/edit/page')}}">
+            <i class="mr-1" data-feather="check-square"></i>
+            <span class="align-middle">Profilimi Düzenle</span>
+          </a>
+          <a class="dropdown-item" href="{{url('note')}}">
+            <i class="mr-1" data-feather="message-square"></i>
+            <span class="align-middle">Not Defterim</span>
+          </a>
+          <a class="dropdown-item" href="{{url('blog/recorded')}}">
+            <i class="mr-1" data-feather="calendar"></i>
+            <span class="align-middle">Kaydedilenler</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

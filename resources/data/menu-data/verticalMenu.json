@@ -1,0 +1,104 @@
+{
+    "menu": [
+        {
+            "name": "Dashboards",
+            "badge": "2",
+            "badgeClass": "badge badge-light-warning badge-pill ml-auto mr-1",
+            "icon": "home",
+            "slug": "home",
+            "submenu": [
+                {
+                    "url": "/home",
+                    "name": "eCommerce",
+                    "icon": "circle",
+                    "slug": "dashboard-ecommerce"
+                },
+                {
+                    "url": "/",
+                    "name": "Analytics",
+                    "icon": "circle",
+                    "slug": "dashboard-analytics"
+                }
+            ]
+        },
+        {
+            "navheader": "Menu",
+            "slug": ""
+        },
+
+        {
+            "name": "Blog",
+            "badge": "3",
+            "badgeClass": "badge badge-light-warning badge-pill ml-auto mr-1",
+            "icon": "map",
+            "slug": "map",
+            "submenu": [
+                {
+                    "url": "/blog/create",
+                    "name": "blog add",
+                    "icon": "plus-circle",
+                    "slug": "blog.create"
+                },
+                {
+                    "url": "/blogs",
+                    "name": "my blogs",
+                    "icon": "pen-tool",
+                    "slug": "blog.index"
+                },
+                {
+                    "url": "adult/blogs",
+                    "name": "recommended",
+                    "icon": "award",
+                    "slug": "blog.recommended"
+                }
+            ]
+        },
+
+        {
+            "name": "Portfolio",
+            "badge": "3",
+            "badgeClass": "badge badge-light-warning badge-pill ml-auto mr-1",
+            "icon": "user-check",
+            "slug": "user-check",
+            "submenu": [
+                {
+                    "url": "portfolio/about",
+                    "name": "about",
+                    "icon": "clipboard",
+                    "slug": "user.about"
+                },
+                {
+                    "url": "user/portfolio/resume",
+                    "name": "resume",
+                    "icon": "pen-tool",
+                    "slug": "user.resume"
+                },
+                {
+                    "url": "portfolio/myskills",
+                    "name": "my skills",
+                    "icon": "award",
+                    "slug": "user.mySkills"
+                },
+                {
+                    "url": "portfolio/adult-information",
+                    "name": "adult information",
+                    "icon": "activity",
+                    "slug": "user.adultInformation"
+                },
+
+                {
+                    "url": "portfolio/example",
+                    "name": "example portfolio",
+                    "icon": "external-link",
+                    "slug": "portfolio.example"
+                }
+            ]
+        },
+        {
+            "name": "Notes",
+            "url" : "note",
+            "icon": "edit",
+            "slug": "note.index"
+        }
+    ]
+}

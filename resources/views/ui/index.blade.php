@@ -2,644 +2,15 @@
 @section('content')
     <div class="main-wrapper">
         <!-- Portfolio area Start -->
+
         <div id="demo" class="home-demo-area bg_color--1 ptb--120">
             <div class="wrapper plr--120">
 
-                <div class="row row--30 mt_dec--80">
-                    <!-- Start Single Demo  -->
-                    <div class="col-xl-4 col-md-6 col-12">
-                        <div class="single-demo">
-                            <div class="thumbnail">
-                                <img class="w-100" src="ui/assets/images/preview/main-demo.png"
-                                     alt="Personal Portfolio Images">
-                                <a target="_blank" href="https://rainbowit.net/html/inbio/" class="preview-btn">
-                                    <span class="rn-btn">Live Preview</span>
-                                </a>
-                            </div>
-                            <div class="content">
-                                <h3 class="title"><a href="https://rainbowit.net/html/inbio/">Main Demo <i
-                                            class="feather-arrow-up-right"></i></a>
-                                </h3>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- End Single Demo  -->
+                @livewire('ui.portfolios')
 
-                    <!-- Start Single Demo  -->
-                    <div class="col-xl-4 col-md-6 col-12">
-                        <div class="single-demo">
-                            <div class="thumbnail">
-                                <img class="w-100" src="ui/assets/images/preview/main-demo-white.png"
-                                     alt="Personal Portfolio Images">
-                                <a target="_blank" href="https://rainbowit.net/html/inbio/index-white-version.html"
-                                   class="preview-btn">
-                                    <span class="rn-btn">Live Preview</span>
-                                </a>
-                            </div>
-                            <div class="content">
-                                <h3 class="title"><a
-                                        href="https://rainbowit.net/html/inbio/index-white-version.html">Main Demo
-                                        Light <i class="feather-arrow-up-right"></i></a></h3>
-
-                            </div>
-                        </div>
-                    </div>
-                    <!-- End Single Demo  -->
-
-                    <!-- Start Single Demo  -->
-                    <div class="col-xl-4 col-md-6 col-12">
-                        <div class="single-demo badge-2">
-                            <div class="thumbnail">
-                                <img class="w-100" src="ui/assets/images/preview/index-technician.png"
-                                     alt="Personal Portfolio Images">
-                                <a target="_blank" href="https://rainbowit.net/html/inbio/index-technician.html"
-                                   class="preview-btn">
-                                    <span class="rn-btn">Live Preview</span>
-                                </a>
-                            </div>
-                            <div class="content">
-                                <h3 class="title"><a
-                                        href="https://rainbowit.net/html/inbio/index-technician.html">Technician<i
-                                            class="feather-arrow-up-right"></i></a></h3>
-
-                            </div>
-                        </div>
-                    </div>
-                    <!-- End Single Demo  -->
-
-                    <!-- Start Single Demo  -->
-                    <div class="col-xl-4 col-md-6 col-12">
-                        <div class="single-demo  badge-2">
-                            <div class="thumbnail">
-                                <img class="w-100" src="ui/assets/images/preview/index-technician-white.png"
-                                     alt="Personal Portfolio Images">
-                                <a target="_blank"
-                                   href="https://rainbowit.net/html/inbio/index-technician-white-version.html"
-                                   class="preview-btn">
-                                    <span class="rn-btn">Live Preview</span>
-                                </a>
-                            </div>
-                            <div class="content">
-                                <h3 class="title"><a
-                                        href="https://rainbowit.net/html/inbio/index-technician-white-version.html">Technician
-                                        Light<i class="feather-arrow-up-right"></i></a></h3>
-
-                            </div>
-                        </div>
-                    </div>
-                    <!-- End Single Demo  -->
-
-                    <!-- Start Single Demo  -->
-                    <div class="col-xl-4 col-md-6 col-12">
-                        <div class="single-demo badge-2">
-                            <div class="thumbnail">
-                                <img class="w-100" src="ui/assets/images/preview/model-v2.png"
-                                     alt="Personal Portfolio Images">
-                                <a target="_blank" href="https://rainbowit.net/html/inbio/index-model.html"
-                                   class="preview-btn">
-                                    <span class="rn-btn">Live Preview</span>
-                                </a>
-                            </div>
-                            <div class="content">
-                                <h3 class="title"><a
-                                        href="https://rainbowit.net/html/inbio/index-model.html">Model<i
-                                            class="feather-arrow-up-right"></i></a></h3>
-
-                            </div>
-                        </div>
-                    </div>
-                    <!-- End Single Demo  -->
-
-                    <!-- Start Single Demo  -->
-                    <div class="col-xl-4 col-md-6 col-12">
-                        <div class="single-demo badge-2">
-                            <div class="thumbnail">
-                                <img class="w-100" src="ui/assets/images/preview/model-v2-white.png"
-                                     alt="Personal Portfolio Images">
-                                <a target="_blank"
-                                   href="https://rainbowit.net/html/inbio/index-model-white-version.html"
-                                   class="preview-btn">
-                                    <span class="rn-btn">Live Preview</span>
-                                </a>
-                            </div>
-                            <div class="content">
-                                <h3 class="title"><a
-                                        href="https://rainbowit.net/html/inbio/index-model-white-version.html">Model
-                                        Light<i class="feather-arrow-up-right"></i></a></h3>
-
-                            </div>
-                        </div>
-                    </div>
-                    <!-- End Single Demo  -->
-
-
-                    <!-- Start Single Demo  -->
-                    <div class="col-xl-4 col-md-6 col-12">
-                        <div class="single-demo badge-1">
-                            <div class="thumbnail">
-                                <img class="w-100" src="ui/assets/images/preview/home-consulting.png"
-                                     alt="Personal Portfolio Images">
-                                <a target="_blank" href="https://rainbowit.net/html/inbio/home-consulting.html"
-                                   class="preview-btn">
-                                    <span class="rn-btn">Live Preview</span>
-                                </a>
-                            </div>
-                            <div class="content">
-                                <h3 class="title"><a
-                                        href="https://rainbowit.net/html/inbio/home-consulting.html">Consulting<i
-                                            class="feather-arrow-up-right"></i></a></h3>
-
-                            </div>
-                        </div>
-                    </div>
-                    <!-- End Single Demo  -->
-
-                    <!-- Start Single Demo  -->
-                    <div class="col-xl-4 col-md-6 col-12">
-                        <div class="single-demo badge-1">
-                            <div class="thumbnail">
-                                <img class="w-100" src="ui/assets/images/preview/home-consulting-white-version.png"
-                                     alt="Personal Portfolio Images">
-                                <a target="_blank"
-                                   href="https://rainbowit.net/html/inbio/home-consulting-white-version.html"
-                                   class="preview-btn">
-                                    <span class="rn-btn">Live Preview</span>
-                                </a>
-                            </div>
-                            <div class="content">
-                                <h3 class="title"><a
-                                        href="https://rainbowit.net/html/inbio/home-consulting-white-version.html">Consulting
-                                        Light<i class="feather-arrow-up-right"></i></a></h3>
-
-                            </div>
-                        </div>
-                    </div>
-                    <!-- End Single Demo  -->
-
-                    <!-- Start Single Demo  -->
-                    <div class="col-xl-4 col-md-6 col-12">
-                        <div class="single-demo">
-                            <div class="thumbnail">
-                                <img class="w-100" src="ui/assets/images/preview/home-designer.png"
-                                     alt="Personal Portfolio Images">
-                                <a target="_blank" href="https://rainbowit.net/html/inbio/home-designer.html"
-                                   class="preview-btn">
-                                    <span class="rn-btn">Live Preview</span>
-                                </a>
-                            </div>
-                            <div class="content">
-                                <h3 class="title"><a
-                                        href="https://rainbowit.net/html/inbio/home-designer.html">Designer<i
-                                            class="feather-arrow-up-right"></i></a></h3>
-
-                            </div>
-                        </div>
-                    </div>
-                    <!-- End Single Demo  -->
-
-                    <!-- Start Single Demo  -->
-                    <div class="col-xl-4 col-md-6 col-12">
-                        <div class="single-demo">
-                            <div class="thumbnail">
-                                <img class="w-100" src="ui/assets/images/preview/home-designer-white-version.png"
-                                     alt="Personal Portfolio Images">
-                                <a target="_blank"
-                                   href="https://rainbowit.net/html/inbio/home-designer-white-version.html"
-                                   class="preview-btn">
-                                    <span class="rn-btn">Live Preview</span>
-                                </a>
-                            </div>
-                            <div class="content">
-                                <h3 class="title"><a
-                                        href="https://rainbowit.net/html/inbio/home-designer-white-version.html">Designer
-                                        Light<i class="feather-arrow-up-right"></i></a></h3>
-
-                            </div>
-                        </div>
-                    </div>
-                    <!-- End Single Demo  -->
-
-                    <!-- Start Single Demo  -->
-                    <div class="col-xl-4 col-md-6 col-12">
-                        <div class="single-demo">
-                            <div class="thumbnail">
-                                <img class="w-100" src="ui/assets/images/preview/home-developer.png"
-                                     alt="Personal Portfolio Images">
-                                <a target="_blank" href="https://rainbowit.net/html/inbio/index-developer.html"
-                                   class="preview-btn">
-                                    <span class="rn-btn">Live Preview</span>
-                                </a>
-                            </div>
-                            <div class="content">
-                                <h3 class="title"><a
-                                        href="https://rainbowit.net/html/inbio/index-developer.html">Developer <i
-                                            class="feather-arrow-up-right"></i></a></h3>
-
-                            </div>
-                        </div>
-                    </div>
-                    <!-- End Single Demo  -->
-
-                    <!-- Start Single Demo  -->
-                    <div class="col-xl-4 col-md-6 col-12">
-                        <div class="single-demo">
-                            <div class="thumbnail">
-                                <img class="w-100" src="ui/assets/images/preview/home-developer-white.png"
-                                     alt="Personal Portfolio Images">
-                                <a target="_blank"
-                                   href="https://rainbowit.net/html/inbio/index-developer-white-version.html"
-                                   class="preview-btn">
-                                    <span class="rn-btn">Live Preview</span>
-                                </a>
-                            </div>
-                            <div class="content">
-                                <h3 class="title"><a
-                                        href="https://rainbowit.net/html/inbio/index-developer-white-version.html">Developer
-                                        Light <i class="feather-arrow-up-right"></i></a></h3>
-
-                            </div>
-                        </div>
-                    </div>
-                    <!-- End Single Demo  -->
-
-
-                    <!-- Start Single Demo  -->
-                    <div class="col-xl-4 col-md-6 col-12">
-                        <div class="single-demo">
-                            <div class="thumbnail">
-                                <img class="w-100" src="ui/assets/images/preview/model.png"
-                                     alt="Personal Portfolio Images">
-                                <a target="_blank" href="https://rainbowit.net/html/inbio/home-web-Developer.html"
-                                   class="preview-btn">
-                                    <span class="rn-btn">Live Preview</span>
-                                </a>
-                            </div>
-                            <div class="content">
-                                <h3 class="title"><a href="https://rainbowit.net/html/inbio/home-web-Developer.html">Web
-                                        Developer<i
-                                            class="feather-arrow-up-right"></i></a></h3>
-
-                            </div>
-                        </div>
-                    </div>
-                    <!-- End Single Demo  -->
-
-                    <!-- Start Single Demo  -->
-                    <div class="col-xl-4 col-md-6 col-12">
-                        <div class="single-demo">
-                            <div class="thumbnail">
-                                <img class="w-100" src="ui/assets/images/preview/model-white-version.png"
-                                     alt="Personal Portfolio Images">
-                                <a target="_blank"
-                                   href="https://rainbowit.net/html/inbio/home-web-developer-white-version.html"
-                                   class="preview-btn">
-                                    <span class="rn-btn">Live Preview</span>
-                                </a>
-                            </div>
-                            <div class="content">
-                                <h3 class="title"><a
-                                        href="https://rainbowit.net/html/inbio/home-web-developer-white-version.html">Web
-                                        Developer Light<i class="feather-arrow-up-right"></i></a></h3>
-
-                            </div>
-                        </div>
-                    </div>
-                    <!-- End Single Demo  -->
-
-                    <!-- Start Single Demo  -->
-                    <div class="col-xl-4 col-md-6 col-12">
-                        <div class="single-demo badge-1">
-                            <div class="thumbnail">
-                                <img class="w-100" src="ui/assets/images/preview/fashion-designer.png"
-                                     alt="Personal Portfolio Images">
-                                <a target="_blank" href="https://rainbowit.net/html/inbio/fashion-designer.html"
-                                   class="preview-btn">
-                                    <span class="rn-btn">Live Preview</span>
-                                </a>
-                            </div>
-                            <div class="content">
-                                <h3 class="title"><a
-                                        href="https://rainbowit.net/html/inbio/fashion-designer.html">Fashion
-                                        Designer<i class="feather-arrow-up-right"></i></a></h3>
-
-                            </div>
-                        </div>
-                    </div>
-                    <!-- End Single Demo  -->
-
-                    <!-- Start Single Demo  -->
-                    <div class="col-xl-4 col-md-6 col-12">
-                        <div class="single-demo badge-1">
-                            <div class="thumbnail">
-                                <img class="w-100" src="ui/assets/images/preview/fashion-designer-white-version.png"
-                                     alt="Personal Portfolio Images">
-                                <a target="_blank"
-                                   href="https://rainbowit.net/html/inbio/fashion-designer-white-version.html"
-                                   class="preview-btn">
-                                    <span class="rn-btn">Live Preview</span>
-                                </a>
-                            </div>
-                            <div class="content">
-                                <h3 class="title"><a
-                                        href="https://rainbowit.net/html/inbio/fashion-designer-white-version.html">Fashion
-                                        Designer Light<i class="feather-arrow-up-right"></i></a></h3>
-
-                            </div>
-                        </div>
-                    </div>
-                    <!-- End Single Demo  -->
-
-
-                    <!-- Start Single Demo  -->
-                    <div class="col-xl-4 col-md-6 col-12">
-                        <div class="single-demo">
-                            <div class="thumbnail">
-                                <img class="w-100" src="ui/assets/images/preview/content-writer.png"
-                                     alt="Personal Portfolio Images">
-                                <a target="_blank" href="https://rainbowit.net/html/inbio/home-content-writer.html"
-                                   class="preview-btn">
-                                    <span class="rn-btn">Live Preview</span>
-                                </a>
-                            </div>
-                            <div class="content">
-                                <h3 class="title"><a
-                                        href="https://rainbowit.net/html/inbio/home-content-writer.html">Content
-                                        Writer <i class="feather-arrow-up-right"></i></a></h3>
-
-                            </div>
-                        </div>
-                    </div>
-                    <!-- End Single Demo  -->
-
-                    <!-- Start Single Demo  -->
-                    <div class="col-xl-4 col-md-6 col-12">
-                        <div class="single-demo">
-                            <div class="thumbnail">
-                                <img class="w-100" src="ui/assets/images/preview/content-writer-white.png"
-                                     alt="Personal Portfolio Images">
-                                <a target="_blank"
-                                   href="https://rainbowit.net/html/inbio/home-content-writer-white-version.html"
-                                   class="preview-btn">
-                                    <span class="rn-btn">Live Preview</span>
-                                </a>
-                            </div>
-                            <div class="content">
-                                <h3 class="title"><a
-                                        href="https://rainbowit.net/html/inbio/home-content-writer-white-version.html">Content
-                                        Writer Light <i class="feather-arrow-up-right"></i></a></h3>
-
-                            </div>
-                        </div>
-                    </div>
-                    <!-- End Single Demo  -->
-
-                    <!-- Start Single Demo  -->
-                    <div class="col-xl-4 col-md-6 col-12">
-                        <div class="single-demo">
-                            <div class="thumbnail">
-                                <img class="w-100" src="ui/assets/images/preview/home-instructor.png"
-                                     alt="Personal Portfolio Images">
-                                <a target="_blank" href="https://rainbowit.net/html/inbio/home-instructor.html"
-                                   class="preview-btn">
-                                    <span class="rn-btn">Live Preview</span>
-                                </a>
-                            </div>
-                            <div class="content">
-                                <h3 class="title"><a
-                                        href="https://rainbowit.net/html/inbio/home-instructor.html">Instructor <i
-                                            class="feather-arrow-up-right"></i></a></h3>
-
-                            </div>
-                        </div>
-                    </div>
-                    <!-- End Single Demo  -->
-
-                    <!-- Start Single Demo  -->
-                    <div class="col-xl-4 col-md-6 col-12">
-                        <div class="single-demo">
-                            <div class="thumbnail">
-                                <img class="w-100" src="ui/assets/images/preview/home-instructor-white.png"
-                                     alt="Personal Portfolio Images">
-                                <a target="_blank"
-                                   href="https://rainbowit.net/html/inbio/home-instructor-white-version.html"
-                                   class="preview-btn">
-                                    <span class="rn-btn">Live Preview</span>
-                                </a>
-                            </div>
-                            <div class="content">
-                                <h3 class="title"><a
-                                        href="https://rainbowit.net/html/inbio/home-instructor-white-version.html">Instructor
-                                        Light <i class="feather-arrow-up-right"></i></a></h3>
-
-                            </div>
-                        </div>
-                    </div>
-                    <!-- End Single Demo  -->
-
-                    <!-- Start Single Demo  -->
-                    <div class="col-xl-4 col-md-6 col-12">
-                        <div class="single-demo">
-                            <div class="thumbnail">
-                                <img class="w-100" src="ui/assets/images/preview/freelancer.png"
-                                     alt="Personal Portfolio Images">
-                                <a target="_blank" href="https://rainbowit.net/html/inbio/home-freelancer.html"
-                                   class="preview-btn">
-                                    <span class="rn-btn">Live Preview</span>
-                                </a>
-                            </div>
-                            <div class="content">
-                                <h3 class="title"><a
-                                        href="https://rainbowit.net/html/inbio/home-freelancer.html">Freelancer<i
-                                            class="feather-arrow-up-right"></i></a></h3>
-
-                            </div>
-                        </div>
-                    </div>
-                    <!-- End Single Demo  -->
-
-                    <!-- Start Single Demo  -->
-                    <div class="col-xl-4 col-md-6 col-12">
-                        <div class="single-demo">
-                            <div class="thumbnail">
-                                <img class="w-100" src="ui/assets/images/preview/freelancer-white.png"
-                                     alt="Personal Portfolio Images">
-                                <a target="_blank"
-                                   href="https://rainbowit.net/html/inbio/home-freelancer-white-version.html"
-                                   class="preview-btn">
-                                    <span class="rn-btn">Live Preview</span>
-                                </a>
-                            </div>
-                            <div class="content">
-                                <h3 class="title"><a
-                                        href="https://rainbowit.net/html/inbio/home-freelancer-white-version.html">Freelancer
-                                        Light<i class="feather-arrow-up-right"></i></a></h3>
-
-                            </div>
-                        </div>
-                    </div>
-                    <!-- End Single Demo  -->
-
-                    <!-- Start Single Demo  -->
-                    <div class="col-xl-4 col-md-6 col-12">
-                        <div class="single-demo">
-                            <div class="thumbnail">
-                                <img class="w-100" src="ui/assets/images/preview/home-photographer.png"
-                                     alt="Personal Portfolio Images">
-                                <a target="_blank" href="https://rainbowit.net/html/inbio/home-photographer.html"
-                                   class="preview-btn">
-                                    <span class="rn-btn">Live Preview</span>
-                                </a>
-                            </div>
-                            <div class="content">
-                                <h3 class="title"><a
-                                        href="https://rainbowit.net/html/inbio/home-photographer.html">Photographer<i
-                                            class="feather-arrow-up-right"></i></a></h3>
-
-                            </div>
-                        </div>
-                    </div>
-                    <!-- End Single Demo  -->
-
-                    <!-- Start Single Demo  -->
-                    <div class="col-xl-4 col-md-6 col-12">
-                        <div class="single-demo">
-                            <div class="thumbnail">
-                                <img class="w-100" src="ui/assets/images/preview/home-photographer-white.png"
-                                     alt="Personal Portfolio Images">
-                                <a target="_blank"
-                                   href="https://rainbowit.net/html/inbio/home-photographer-white-version.html"
-                                   class="preview-btn">
-                                    <span class="rn-btn">Live Preview</span>
-                                </a>
-                            </div>
-                            <div class="content">
-                                <h3 class="title"><a
-                                        href="https://rainbowit.net/html/inbio/home-photographer-white-version.html">Photographer
-                                        Light<i class="feather-arrow-up-right"></i></a></h3>
-
-                            </div>
-                        </div>
-                    </div>
-                    <!-- End Single Demo  -->
-
-                    <!-- Start Single Demo  -->
-                    <div class="col-xl-4 col-md-6 col-12">
-                        <div class="single-demo badge-1">
-                            <div class="thumbnail">
-                                <img class="w-100" src="ui/assets/images/preview/politician.png"
-                                     alt="Personal Portfolio Images">
-                                <a target="_blank" href="https://rainbowit.net/html/inbio/index-politician.html"
-                                   class="preview-btn">
-                                    <span class="rn-btn">Live Preview</span>
-                                </a>
-                            </div>
-                            <div class="content">
-                                <h3 class="title"><a
-                                        href="https://rainbowit.net/html/inbio/index-politician.html">Politician<i
-                                            class="feather-arrow-up-right"></i></a></h3>
-
-                            </div>
-                        </div>
-                    </div>
-                    <!-- End Single Demo  -->
-
-                    <!-- Start Single Demo  -->
-                    <div class="col-xl-4 col-md-6 col-12">
-                        <div class="single-demo">
-                            <div class="thumbnail">
-                                <img class="w-100" src="ui/assets/images/preview/politician-white.png"
-                                     alt="Personal Portfolio Images">
-                                <a target="_blank"
-                                   href="https://rainbowit.net/html/inbio/index-politician-white-version.html"
-                                   class="preview-btn">
-                                    <span class="rn-btn">Live Preview</span>
-                                </a>
-                            </div>
-                            <div class="content">
-                                <h3 class="title"><a
-                                        href="https://rainbowit.net/html/inbio/index-politician-white-version.html">Politician
-                                        Light<i class="feather-arrow-up-right"></i></a></h3>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- End Single Demo  -->
-
-                    <!-- Start Single Demo  -->
-                    <div class="col-xl-4 col-md-6 col-12">
-                        <div class="single-demo">
-                            <div class="thumbnail">
-                                <img class="w-100" src="ui/assets/images/preview/fitness-instructor.png"
-                                     alt="Personal Portfolio Images">
-                                <a target="_blank" href="https://rainbowit.net/html/inbio/instructor-fitness.html"
-                                   class="preview-btn">
-                                    <span class="rn-btn">Live Preview</span>
-                                </a>
-                            </div>
-                            <div class="content">
-                                <h3 class="title"><a
-                                        href="https://rainbowit.net/html/inbio/instructor-fitness.html">Fitness
-                                        Instructor<i class="feather-arrow-up-right"></i></a></h3>
-
-                            </div>
-                        </div>
-                    </div>
-                    <!-- End Single Demo  -->
-
-                    <!-- Start Single Demo  -->
-                    <div class="col-xl-4 col-md-6 col-12">
-                        <div class="single-demo">
-                            <div class="thumbnail">
-                                <img class="w-100" src="ui/assets/images/preview/fitness-instructor-white-version.png"
-                                     alt="Personal Portfolio Images">
-                                <a target="_blank"
-                                   href="https://rainbowit.net/html/inbio/instructor-fitness-white-version.html"
-                                   class="preview-btn">
-                                    <span class="rn-btn">Live Preview</span>
-                                </a>
-                            </div>
-                            <div class="content">
-                                <h3 class="title"><a
-                                        href="https://rainbowit.net/html/inbio/instructor-fitness-white-version.html">Fitness
-                                        Instructor
-                                        Light<i class="feather-arrow-up-right"></i></a></h3>
-
-                            </div>
-                        </div>
-                    </div>
-                    <!-- End Single Demo  -->
-
-                    <!-- Start Single Demo  -->
-                    <div class="col-xl-4 col-md-6 col-12">
-                        <div class="single-demo coming-soon">
-                            <div class="thumbnail">
-                                <img class="w-100" src="ui/assets/images/preview/coming-soon.png"
-                                     alt="Personal Portfolio Images">
-                            </div>
-                            <div class="content">
-                                <h3 class="title"><a href="#">Accountant<i class="feather-arrow-up-right"></i></a>
-                                </h3>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- End Single Demo  -->
-
-                    <!-- Start Single Demo  -->
-                    <div class="col-xl-4 col-md-6 col-12">
-                        <div class="single-demo coming-soon">
-                            <div class="thumbnail">
-                                <img class="w-100" src="ui/assets/images/preview/coming-soon.png"
-                                     alt="Personal Portfolio Images">
-                            </div>
-                            <div class="content">
-                                <h3 class="title"><a href="#">Technician<i class="feather-arrow-up-right"></i></a>
-                                </h3>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- End Single Demo  -->
-                </div>
             </div>
         </div>
+
         <!-- Portfolio Area End -->
 
         <!-- Feature Pages Starts -->
@@ -647,9 +18,8 @@
             <div class="wrapper plr--120">
                 <div class="row">
                     <div class="col-lg-12">
-                        <div class="section-title text-center pb--30"><span class="subtitle">Our InBio
-                                        Feature</span>
-                            <h2 class="title">Awesome Feature</h2>
+                        <div class="section-title text-center pb--30"><span class="subtitle">Herşeyden önce sen kendini tanıyor musun?</span>
+                            <h2 class="title">Peki Kendimi Nasıl Tanırım</h2>
                         </div>
                     </div>
                 </div>
@@ -663,7 +33,7 @@
                                     <i data-feather="smartphone"></i>
                                 </div>
                                 <div class="content">
-                                    <h4 class="title"><a href="#">Perfect Responsive</a></h4>
+                                    <h4 class="title"><a href="#">Yeteneklerin</a></h4>
                                     <p class="description">Our Template is full Perfect for all device. You can
                                         visit our template all device easily.</p>
                                     <a class="read-more-button" href="#"><i class="feather-arrow-right"></i></a>
@@ -682,7 +52,7 @@
                                     <i data-feather="code"></i>
                                 </div>
                                 <div class="content">
-                                    <h4 class="title"><a href="#">HTML5</a></h4>
+                                    <h4 class="title"><a href="#">Güçlü ve Zayıf Yönlerin</a></h4>
                                     <p class="description">Our Template is full Perfect for all device.It is made by
                                         Html5 Structure.</p>
                                     <a class="read-more-button" href="#"><i class="feather-arrow-right"></i></a>
@@ -701,7 +71,7 @@
                                     <i data-feather="terminal"></i>
                                 </div>
                                 <div class="content">
-                                    <h4 class="title"><a href="#">Well Documented Codes</a></h4>
+                                    <h4 class="title"><a href="#">Hobilerin</a></h4>
                                     <p class="description">The InBio code is awesome well documented code. And Its
                                         customization is very easily</p>
                                     <a class="read-more-button" href="#"><i class="feather-arrow-right"></i></a>
@@ -721,7 +91,7 @@
                                     <i data-feather="activity"></i>
                                 </div>
                                 <div class="content">
-                                    <h4 class="title"><a href="#">Sass Available</a></h4>
+                                    <h4 class="title"><a href="#">Kendini akranlarından ayrı tut.</a></h4>
                                     <p class="description">The tamplate has Sass available for css. You can Change
                                         css by sass
                                     </p>
@@ -834,18 +204,13 @@
                                     <div class="accordion__heading" id="headingOne">
                                         <a href="#" class="accordion__button" data-toggle="collapse"
                                            data-target="#collapseOne" aria-expanded="true"
-                                           aria-controls="collapseOne">Ben kim miyim nedir? nasıl çalışır?
+                                           aria-controls="collapseOne">Ben kim miyim nedir?
                                         </a>
                                     </div>
                                     <div id="collapseOne" class="collapse show accordion__panel"
                                          aria-labelledby="headingOne" data-parent="#accordion">
                                         <div class="rn-card-body">
-                                            Welcome to InBio HTML Personal Portfolio, HTML Portfolio and
-                                            Multi Purpose Template Built With HTML. It works too much
-                                            faster loading speed and you can works too much comfortability.InBio
-                                            create your website so much faster, use to use and Well Documented Codes
-                                            for your
-                                            customization.
+                                           Ben kim miyim, portföyünüzü oluşturarak kendinizi tanıtabileceğiniz bir platformdur.
                                         </div>
                                     </div>
                                 </div>
@@ -857,15 +222,14 @@
                                     <div class="accordion__heading" id="headingThree">
                                         <a href="#" class="accordion__button" data-toggle="collapse"
                                            data-target="#collapseThree" aria-expanded="false"
-                                           aria-controls="collapseThree">How can I get the customer support?
+                                           aria-controls="collapseThree">Portföyüm neden gösterilmiyor?
                                         </a>
                                     </div>
                                     <div id="collapseThree" class="collapse  accordion__panel"
                                          aria-labelledby="headingThree" data-parent="#accordion">
                                         <div class="rn-card-body">
-                                            After purchasing the product need you any support you can be share with
-                                            us with sending mail to <a
-                                                href="https://support.rainbowit.net/support/login">https://support.rainbowit.net/support/login</a>
+                                          Portföyünüz bilgilerinizin eksik olmasından dolayı yayınlanmamaktadır. <br>
+                                            İsim soyisim, profil görseliniz ve özgeçmiş bilgilerinizi düzenledikten sonra portföyünüz yayınlanmış olacaktır.
                                         </div>
                                     </div>
                                 </div>
@@ -876,18 +240,14 @@
                                     <div class="accordion__heading" id="headingFour">
                                         <a href="#" class="accordion__button" data-toggle="collapse"
                                            data-target="#collapseFour" aria-expanded="false"
-                                           aria-controls="collapseFour">Can I get update regularly and For how long
-                                            do I get updates?
+                                           aria-controls="collapseFour">Hesabımı dondurabilir miyim?
                                         </a>
                                     </div>
                                     <div id="collapseFour" class="collapse  accordion__panel"
                                          aria-labelledby="headingFour" data-parent="#accordion">
                                         <div class="rn-card-body">
-                                            Yes, We will get update the InBio. And you can get it any time. Next
-                                            time we
-                                            will comes with more feature. You can be get update for unlimited times.
-                                            Our
-                                            dedicated team works for update.
+                                           Hesabınızı dilediğiniz zaman dondurabilir ve aktifleştirebilirsiniz.
+                                            Hesabınızı dondurduğunuz süre zarfında portföyünüz yayınlanmayacaktır.
                                         </div>
                                     </div>
                                 </div>
@@ -898,21 +258,19 @@
                                     <div class="accordion__heading" id="headingFive">
                                         <a href="#" class="accordion__button" data-toggle="collapse"
                                            data-target="#collapseFive" aria-expanded="false"
-                                           aria-controls="collapseFive">Herhangi bir içeriği istediğim gibi
-                                            değiştirebilir miyim?
+                                           aria-controls="collapseFive">Size nasıl ulaşabilirim?
                                         </a>
                                     </div>
                                     <div id="collapseFive" class="collapse  accordion__panel"
                                          aria-labelledby="headingFive" data-parent="#accordion">
                                         <div class="rn-card-body">
-                                            Yes, You can change any Elements as you like. And By the way you can
-                                            build your website which you are choose.
+                                            <a href="mailto:info@benkimmiyim.com"> info@benkimmiyim.com </a>email adresimize şikayet veya önerilerinizi iletebilirsiniz.
                                         </div>
                                     </div>
                                 </div>
                                 <!-- End Single Card  -->
                                 <!-- Start Single Card  -->
-                                <div class="accordion__item">
+                                <!--div-- class="accordion__item">
                                     <div class="accordion__heading" id="headingSix">
                                         <a href="#" class="accordion__button" data-toggle="collapse"
                                            data-target="#collapseSix" aria-expanded="false"
@@ -928,7 +286,7 @@
                                             be use it following documentation.
                                         </div>
                                     </div>
-                                </div>
+                                </div-->
                                 <!-- End Single Card  -->
                             </div>
                         </div>
@@ -936,6 +294,9 @@
                 </div>
             </div>
         </div>
+       @if(auth()->check())
+            <img  style="height: 17vh;width: auto;float: right;margin-right: 8%" src="{{asset('assets/img/google-play-store-icon-2.jpg')}}" alt="">
+        @endif
         <!-- Accordion Area End -->
 
         <!-- Start Footer Area -->
@@ -954,12 +315,16 @@
                                         <span>Kaydol</span>
                                     </a>
                                 </div>
+
                             </div>
                         </div>
+
+
                     </div>
+                    <img  style="height: 17vh;width: auto;float: right;margin-right: 4%" src="{{asset('assets/img/google-play-store-icon-2.jpg')}}" alt="">
                 </div>
             </footer>
-    @endif
+        @endif
     <!-- ENd Footer Area -->
     </div>
 @endsection
