@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="{{asset('ui/assets/css/vendor/feather.css')}}">
     <link rel="stylesheet" href="{{asset('ui/assets/css/vendor/aos.css')}}">
     <link rel="stylesheet" href="{{asset('ui/assets/css/style.css')}}">
-
+    <link rel="stylesheet" type="text/css" href="{{asset('music/dist/css/green-audio-player.css')}}">
     <style>
         /* width */
         ::-webkit-scrollbar {

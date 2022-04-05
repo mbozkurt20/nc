@@ -19,3 +19,9 @@
 <script src="{{asset('js/scripts/toastr.js')}}"></script>
 
 
+<script src="{{asset('music/dist/js/green-audio-player.js')}}"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        new GreenAudioPlayer('.ready-player-1', { showTooltips: true, showDownloadButton: false, enableKeystrokes: true });
+    });
+</script>

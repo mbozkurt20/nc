@@ -326,5 +326,10 @@
             </footer>
         @endif
     <!-- ENd Footer Area -->
+        <div class="ready-player-1">
+            <audio crossorigin preload="none">
+                <source src="{{asset('music/audio/example-1.mp3')}}" type="audio/mpeg">
+            </audio>
+        </div>
     </div>
 @endsection
