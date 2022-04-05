@@ -19,8 +19,6 @@
                     <div class="col-lg-6 col-md-12 col-sm-12">
                         <div class="card card-congratulations">
                             <div class="card-body text-center">
-                                <img src="{{asset('user/images/elements/decore-left.png')}}" class="congratulations-img-left" alt="card-img-left" />
-                                <img src="{{asset('user/images/elements/decore-right.png')}}" class="congratulations-img-right" alt="card-img-right" />
                                 <div class="avatar avatar-xl bg-primary shadow">
                                     <div class="avatar-content">
                                         <i data-feather="award" class="font-large-1"></i>
@@ -29,7 +27,7 @@
                                 <div class="text-center">
                                     <h1 class="mb-1 text-white">Sn. {{strtoupper(auth()->user()->full_name)}}</h1>
                                     <p class="card-text m-auto w-75">
-                                        <strong class="text-warning">Ben Kim Miyim'e Hoşgeldiniz.</strong><br>
+                                        <strong class="text-white">Ben Kim Miyim'e Hoşgeldiniz.</strong><br>
                                     </p>
                                 </div>
                             </div>

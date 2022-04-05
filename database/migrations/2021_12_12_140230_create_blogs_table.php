@@ -20,6 +20,7 @@ class CreateBlogsTable extends Migration
             $table->string('slug');
             $table->longText('description');
             $table->string('image');
+            $table->json('images');
             $table->integer('read_count')->default(0);
             $table->boolean('active')->default(1);
             $table->integer('status')->default(1); //1 onaylandı - 2 bekliyor - 3 taslak

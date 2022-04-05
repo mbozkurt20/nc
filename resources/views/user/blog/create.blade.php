@@ -91,7 +91,7 @@
                                                         <div class="d-inline-block">
                                                             <div class="form-group mb-0">
                                                                 <div class="custom-file">
-                                                                    <input multiple name="image[]" type="file"
+                                                                    <input multiple name="images[]" type="file"
                                                                            class="custom-file-input" id="blogCustomFile"
                                                                            accept="image/*"/>
                                                                     <label class="custom-file-label"

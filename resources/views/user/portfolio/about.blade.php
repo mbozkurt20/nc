@@ -42,6 +42,7 @@
                                         <p class="card-text">{{\Date\formatDate(auth()->user()->created_at)}}</p>
                                     </div>
                                 </div>
+                                @php($auth = auth()->user())
                                 <!-- Form -->
                                 <form id="about-form" onsubmit="save();return false" class="mt-2">
                                     @csrf
@@ -51,7 +52,7 @@
                                         <div class="col-md-6 col-sm-8">
                                             <div class="form-group mb-2">
                                                 <label for="blog-edit-title">Hakkımda Tanıtım Yazısı</label>
-                                                <input required name="about" type="text" id="blog-edit-title"
+                                                <input value="{{$auth->about ? $auth->about->about : ''}}" required name="about" type="text" id="blog-edit-title"
                                                        class="form-control"/>
                                             </div>
                                         </div>
@@ -59,14 +60,13 @@
                                         <div class="col-md-6 col-sm-8">
                                             <div class="form-group">
                                                 <label for="gender">Cinsiyet</label>
-                                                @php($gender = Auth::user()->gender)
                                                 <select required name="gender" id="gender" class="form-control" >
                                                     <option value="">Seçiniz</option>
-                                                    <option value="male" {{$gender == "male" ? "selected" : ""}}>
+                                                    <option value="male" {{$auth->about ? ($auth->about->gender == 'male' ? 'selected' : '') : '' }}>
                                                         Erkek
                                                     </option>
                                                     <option
-                                                        value="female" {{$gender == "female" ? "selected" : ""}}>
+                                                        value="female" {{$auth->about ? ($auth->about->gender == 'female' ? 'selected' : '') : '' }}>
                                                         Kadın
                                                     </option>
                                                 </select>
@@ -75,7 +75,7 @@
                                         <div class="col-md-6 col-sm-8">
                                             <div class="form-group">
                                                 <label for="">Doğum Tarihi</label>
-                                                <input required value="{{auth()->user()->birth_date}}" type="text"
+                                                <input required value="{{$auth->about ? $auth->about->birth_date : ''}}" type="text"
                                                        class="form-control bg-white date-picker"
                                                        name="birth_date" {{old('birth_date')}} >
                                             </div>
@@ -84,7 +84,7 @@
                                         <div class="col-md-6 col-sm-8">
                                             <div class="form-group mb-2">
                                                 <label for="blog-edit-title">Web Site</label>
-                                                <input required name="web" type="text" id="blog-edit-title"
+                                                <input value="{{$auth->about ? $auth->about->web : ''}}" required name="web" type="text" id="blog-edit-title"
                                                        class="form-control"/>
                                             </div>
                                         </div>
@@ -93,7 +93,7 @@
                                             <div class="form-group mb-2">
                                                 <label for="blog-edit-title">Şehir</label>
                                                 <input  name="city" type="text" id="blog-edit-title"
-                                                       class="form-control"/>
+                                                        value="{{$auth->about ? $auth->about->city : ''}}" class="form-control"/>
                                             </div>
                                         </div>
                                         <div class="col-md-6 col-sm-8">
@@ -109,10 +109,10 @@
                                             <div class="form-group">
                                                 <label for="level">Seviye</label>
                                                 <select required name="level" id="level" class="form-control" >
-                                                    <option value="Junior">Junior</option>
-                                                    <option value="Middle">Middle</option>
-                                                    <option value="Senior">Senior</option>
-                                                    <option value="Master">Master</option>
+                                                    <option {{$auth->about ? ($auth->about->level == 'Junior' ? 'selected' : '') : '' }} value="Junior">Junior</option>
+                                                    <option {{$auth->about ? ($auth->about->level == 'Middle' ? 'selected' : '') : '' }} value="Middle">Middle</option>
+                                                    <option {{$auth->about ? ($auth->about->level == 'Senior' ? 'selected' : '') : '' }} value="Senior">Senior</option>
+                                                    <option {{$auth->about ? ($auth->about->level == 'Master' ? 'selected' : '') : '' }} value="Master">Master</option>
                                                 </select>
                                             </div>
                                         </div>
@@ -121,20 +121,19 @@
                                             <div class="border rounded p-2">
                                                 <h4 class="mb-1">Hakkımda Görseli </h4>
                                                 <div class="media flex-column flex-md-row">
-                                                    <img
-                                                        src="{{asset('user/images/pages/d3464a4351fdf340ccb6bb37c281381a.gif')}}"
+                                                    <img src="{{$auth->about ? asset('storage/about/'.$auth->about->image) : asset('user/images/pages/d3464a4351fdf340ccb6bb37c281381a.gif')}}"
                                                         id="blog-feature-image" class="rounded mr-2 mb-1 mb-md-0"
                                                         width="170" height="110" alt="Blog Featured Image"/>
                                                     <div class="media-body">
                                                         <small class="text-muted">Gerekli görüntü çözünürlüğü 800x400,
                                                             görüntü boyutu 10mb.</small>
                                                         <p class="my-50">
-                                                            <a href="javascript:void(0);" id="blog-image-text">C:\fakepath\blog.jpg</a>
+                                                            <a href="javascript:void(0);" id="blog-image-text">{{$auth->about ? $auth->about->image : 'C:\fakepath\blog.jpg'}}</a>
                                                         </p>
                                                         <div class="d-inline-block">
                                                             <div class="form-group mb-0">
                                                                 <div class="custom-file">
-                                                                    <input required name="image" type="file"
+                                                                    <input value="{{$auth->about ? $auth->about->image : ''}}" name="image" type="file"
                                                                            class="custom-file-input" id="blogCustomFile"
                                                                            accept="image/*"/>
                                                                     <label class="custom-file-label"
@@ -171,6 +170,43 @@
                                                             <div class="card-body">
                                                                <div class="invoice-repeater">
                                                                    <div data-repeater-list="skills">
+                                                                       @if($auth->about)
+                                                                           @foreach(json_decode($auth->about->skills) as $skill)
+                                                                               <div data-repeater-item>
+                                                                                   <div class="row d-flex align-items-end">
+                                                                                       <div class="col-md-4 col-12">
+                                                                                           <div class="form-group">
+                                                                                               <label for="itemname">Alan</label>
+                                                                                               <input value="{{$skill->alan}}" name="alan" type="text" class="form-control" id="itemname" aria-describedby="itemname"
+                                                                                                      placeholder="Html,JS,Css vs."/>
+                                                                                           </div>
+                                                                                       </div>
+
+                                                                                       <div class="col-md-2 col-12">
+                                                                                           <div class="form-group">
+                                                                                               <label for="itemcost">Oran %</label>
+                                                                                               <input value="{{$skill->range}}" name="range" type="number" class="form-control" id="itemrange" aria-describedby="itemcost"
+                                                                                                      placeholder="32"/>
+                                                                                           </div>
+                                                                                       </div>
+
+                                                                                       <div class="col-md-2 col-12 mb-50">
+                                                                                           <div class="form-group">
+                                                                                               <button
+                                                                                                   class="btn btn-outline-danger btn-sm text-nowrap px-1"
+                                                                                                   data-repeater-delete
+                                                                                                   type="button">
+                                                                                                   <i data-feather="x"
+                                                                                                      class="mr-25"></i>
+                                                                                                   <span>Sil</span>
+                                                                                               </button>
+                                                                                           </div>
+                                                                                       </div>
+                                                                                   </div>
+                                                                               </div>
+                                                                           @endforeach
+                                                                       @else
+                                                                           @endif
                                                                        <div data-repeater-item>
                                                                            <div class="row d-flex align-items-end">
                                                                                <div class="col-md-4 col-12">
@@ -261,10 +297,6 @@
                 config: {headers: {'Content-Type': 'multipart/form-data'}}
             }).then(res => {
                 toastr.success('Hakkımda Bilgileriniz Başarıyla Kaydedildi')
-
-                setTimeout(() => {
-                    location.href = '{{route('home')}}';
-                }, 1500)
                 console.log(res)
             }).catch(err => {
                 if (err.response.status == 400) {

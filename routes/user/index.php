@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\User\HomeController;
 use Illuminate\Support\Facades\Route;
 
 
@@ -40,12 +41,12 @@ Route::group(['namespace' => '\App\Http\Controllers\User'], function () {
     Route::get('list/{type}/{slug}','BlogController@bloglist')->name('category-list');
 
 
-    Route::get('/portfolio/example',[\App\Http\Controllers\User\HomeController::class,'example'])->name('portfolio.example');
-    Route::get('user/portfolio/resume',[\App\Http\Controllers\User\HomeController::class,'resume'])->name('user.resume');
-    Route::get('portfolio/myskills',[\App\Http\Controllers\User\HomeController::class,'mySkills'])->name('user.mySkills');
-    Route::get('portfolio/about',[\App\Http\Controllers\User\HomeController::class,'about'])->name('user.about');
-    Route::post('portfolio/about/save',[\App\Http\Controllers\User\HomeController::class,'aboutSave'])->name('user.about.save');
-    Route::get('portfolio/adult-information',[\App\Http\Controllers\User\HomeController::class,'adultInformation'])->name('user.adultInformation');
+    Route::get('/portfolio/example',[HomeController::class,'example'])->name('portfolio.example');
+    Route::get('user/portfolio/resume',[HomeController::class,'resume'])->name('user.resume');
+    Route::get('portfolio/myskills',[HomeController::class,'mySkills'])->name('user.mySkills');
+    Route::get('portfolio/about',[HomeController::class,'about'])->name('user.about');
+    Route::post('portfolio/about/save',[HomeController::class,'aboutSave'])->name('user.about.save');
+    Route::get('portfolio/adult-information',[HomeController::class,'adultInformation'])->name('user.adultInformation');
 
 
 });

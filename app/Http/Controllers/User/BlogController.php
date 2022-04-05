@@ -39,20 +39,28 @@ class BlogController extends Controller
         $blog['status'] = $request->status;
         $blog['description'] = isset($request->description) ? $request->description : ' ';
 
-        if ($request->hasFile('image')){
-            $image = $request->file('image');
-            $name = time().rand(10,15).'.'.$image->extension();
-            $image->move(storage_path('app/public/blog/'),$name);
-            $blog['image'] = $name;
+        if ($request->hasFile('images')){
+            $data = [];
+            foreach ($request->images as $k => $image){
+
+                $imageName = time().rand(10000,99999).'.'.$image->extension();
+                $image->move(storage_path('app/public/blog/'),$imageName);
+                array_push($data,$imageName);
+
+                if ($k == 0){
+                    $blog['image'] = $imageName;
+                }
+            }
+
+            $blog['images'] = json_encode($data);
+
         }else{
           return response()->json('Bloğunuzun ön görseli boş geçilemez!',400);
         }
         $blog->save();
 
-
-
         foreach ($request->tags as $tag){
-            $blogTag =   new BlogTags();
+            $blogTag = new BlogTags();
             $blogTag['blog_id'] = $blog->id;
             $blogTag['tag'] = $tag;
             $blogTag->save();

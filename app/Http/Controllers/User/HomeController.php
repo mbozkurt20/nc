@@ -56,8 +56,15 @@ class HomeController extends Controller
             return response()->json($validator->errors(),400);
         }
 
-        $about = new UserAbout();
-        $about->user_id =Auth::id();
+        $authId = Auth::id();
+
+        if (! UserAbout::where('user_id',$authId)->exists()){
+            $about = new UserAbout();
+        }else{
+            $about = UserAbout::where('user_id', $authId)->first();
+        }
+
+        $about->user_id = $authId;
         $about->about = $request->about;
         $about->gender = $request->gender;
         $about->birth_date = $request->birth_date;
@@ -67,19 +74,34 @@ class HomeController extends Controller
         $about->level = $request->level;
         $about->skills = json_encode($request->skills);
 
-        if ($request->hasFile('image')){
-            $image = $request->file('image');
-            $fileName = rand(1111,9999).''.time().'-'.rand(1000,9999).'.'.$image->extension();
-            $image->move(storage_path('app/public/about'),$fileName);
-            $about->image = $fileName;
+        if (! UserAbout::where('user_id',$authId)->exists()){
+            if ($request->hasFile('image')){
+                $image = $request->file('image');
+                $fileName = rand(1111,9999).''.time().'-'.rand(1000,9999).'.'.$image->extension();
+                $image->move(storage_path('app/public/about'),$fileName);
+                $about->image = $fileName;
+            }else{
+                return response()->json('Hakkımda görseli boş geçilemez',400);
+            }
         }else{
-            return response()->json('Hakkımda görseli boş geçilemez',400);
+            if ($request->hasFile('image')){
+                $image = $request->file('image');
+                $fileName = rand(1111,9999).''.time().'-'.rand(1000,9999).'.'.$image->extension();
+                $image->move(storage_path('app/public/about'),$fileName);
+                $about->image = $fileName;
+            }
         }
 
-       $about->save();
+        if (! UserAbout::where('user_id',$authId)->exists()){
+            $about->save();
+        }else{
+            $about->update();
+        }
+
 
        return response()->json($about,201);
     }
+
 
     public function mySkills(){
         return view('user.portfolio.mySkills');
