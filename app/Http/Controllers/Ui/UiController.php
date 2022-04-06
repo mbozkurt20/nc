@@ -18,6 +18,18 @@ class UiController extends Controller
         return view('ui.index');
     }
 
+    public function blogDetail($slug)
+    {
+        if (! User\Blog\Blog::where('status',true)->where('active',true)->exists()){
+            return back();
+        }
+
+        $blog = User\Blog\Blog::where('slug',$slug)->first();
+        $user = $blog->userData;
+
+        return view('ui.dark.blog-detail',compact('blog','user'));
+    }
+
     public function portfolio($username)
     {
         $user = User::where('username',$username)->first();

@@ -570,76 +570,9 @@
                 <h2>Blog</h2>
                 <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
             </div>
-            <div class="row justify-content-center">
-                <div class="col-xl-4 col-sm-6">
-                    <div class="blog-post">
-                        <div class="blog-thumb">
-                            <a href="blog-page.html"><img src="assets/img/blog/01.jpg" alt=""></a>
-                        </div>
-                        <div class="down-content">
-                            <span>Nature</span>
-                            <a href="blog-page.html">
-                                <h4>Lorem, ipsum dolor.</h4>
-                            </a>
-                            <ul class="post-info">
-                                <li><i class="fa fa-tags"></i></li>
-                                <li><a href="#">Admin</a></li>
-                                <li><a href="#">May 31, 2020</a></li>
-                                <li><a href="#">12 Comments</a></li>
-                            </ul>
-                            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Consequatur, tempore.</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-xl-4 col-sm-6">
-                    <div class="blog-post">
-                        <div class="blog-thumb">
-                            <a href="blog-page.html"><img src="assets/img/blog/02.jpg" alt=""></a>
-                        </div>
-                        <div class="down-content">
-                            <span>Lifestyle</span>
-                            <a href="blog-page.html">
-                                <h4>Lorem, ipsum dolor.</h4>
-                            </a>
-                            <ul class="post-info">
-                                <li><i class="fa fa-tags"></i></li>
-                                <li><a href="#">Admin</a></li>
-                                <li><a href="#">May 31, 2020</a></li>
-                                <li><a href="#">12 Comments</a></li>
-                            </ul>
-                            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Consequatur, tempore.</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-xl-4 col-sm-6">
-                    <div class="blog-post">
-                        <div class="blog-thumb">
-                            <a href="blog-page.html"><img src="assets/img/blog/03.jpg" alt=""></a>
-                        </div>
-                        <div class="down-content">
-                            <span>Night</span>
-                            <a href="blog-page.html">
-                                <h4>Lorem, ipsum dolor.</h4>
-                            </a>
-                            <ul class="post-info">
-                                <li><i class="fa fa-tags"></i></li>
-                                <li><a href="#">Admin</a></li>
-                                <li><a href="#">May 31, 2020</a></li>
-                                <li><a href="#">12 Comments</a></li>
-                            </ul>
-                            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Consequatur, tempore.</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-12">
-                    <ul class="page-numbers">
-                        <li><a href="#">1</a></li>
-                        <li class="active"><a href="#">2</a></li>
-                        <li><a href="#">3</a></li>
-                        <li><a href="#"><i class="fa fa-angle-double-right"></i></a></li>
-                    </ul>
-                </div>
-            </div>
+
+               @livewire('ui.blog',['userId' => $user->id])
+
         </div>
     </section>
     <!-- End My Blog Section -->

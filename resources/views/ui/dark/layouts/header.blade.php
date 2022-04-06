@@ -63,7 +63,6 @@
             <img src="{{\App\Helpers\UserHelper::profileImage2()}}" alt="" class="img-fluid">
         </a>
         <div class="collapse" id="collapseExample">
-
             <ul style="list-style-type: none;">
                 <li >
                     <a style="text-decoration: none" href="{{url('/')}}"> <i class="fa fa-home"></i> &nbsp;Anasayfa</a><br>
@@ -73,7 +72,7 @@
                 </li>
             </ul>
         </div>
-        <h1 style="font-size: small">{{isset($user->full_name) ? $user->full_name: 'Alex Smith'}}</h1>
+        <h1 style="font-size: medium">{{isset($user) ? $user->full_name: 'Alex Smith'}}</h1>
     </div>
     <nav id="navbar" class="navbar">
         <ul>
@@ -87,10 +86,10 @@
         <i class="fas fa-bars mobile-nav-toggle"></i>
     </nav><!-- .navbar -->
     <div class="social-links">
-        <a target="_blank" href="{{$user->userDetail->twitter}}" class="twitter"><i class="fab fa-twitter"></i></a>
-        <a target="_blank" href="{{$user->userDetail->facebook}}" class="facebook"><i class="fab fa-facebook-f"></i></a>
-        <a target="_blank" href="{{$user->userDetail->instagram}}" class="instagram"><i class="fab fa-instagram"></i></a>
-        <a target="_blank" href="{{$user->userDetail->skype}}" class="google-plus"><i class="fab fa-skype"></i></a>
+        <a target="_blank" href="{{isset($user) ? $user->userDetail->twitter : ''}}" class="twitter"><i class="fab fa-twitter"></i></a>
+        <a target="_blank" href="{{isset($user) ?$user->userDetail->facebook : ''}}" class="facebook"><i class="fab fa-facebook-f"></i></a>
+        <a target="_blank" href="{{isset($user) ?$user->userDetail->instagram : ''}}" class="instagram"><i class="fab fa-instagram"></i></a>
+        <a target="_blank" href="{{isset($user) ?$user->userDetail->skype : ''}}" class="google-plus"><i class="fab fa-skype"></i></a>
     </div>
 </header><!-- End Header -->
 

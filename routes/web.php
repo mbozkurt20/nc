@@ -34,9 +34,10 @@ Route::group(['middleware' => ['auth']], function () {
     include "user/index.php";
 });
 
-Route::group(['prefix' => ''],function (){
-   Route::get('/',[UiController::class,'index']);
-   Route::get('/portfolio/{username}',[UiController::class,'portfolio'])->name('portfolio');
-});
+Route::get('/',[UiController::class,'index']);
+Route::get('/portfolio/{username}',[UiController::class,'portfolio'])->name('portfolio');
+Route::get('/blog/detail/{slug}',[UiController::class,'blogDetail'])->name('blog.detail');
+
+
 
 

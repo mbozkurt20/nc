@@ -3,6 +3,8 @@
 
 @include('ui.dark.layouts.head')
 
+@livewireStyles
+
 <body>
 <div class="gaspar" data-magic-cursor="show" data-color="crimson">
 
@@ -26,6 +28,7 @@
 
 @include('ui.dark.layouts.scripts')
 
+@livewireScripts
 </body>
 
 </html>

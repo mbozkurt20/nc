@@ -9,7 +9,7 @@ use Livewire\WithPagination;
 class Portfolios extends Component
 {
 
-    protected $paginatonTheme = 'boostrap';
+    protected $paginationTheme = 'bootstrap';
     use WithPagination;
 
     public function render()

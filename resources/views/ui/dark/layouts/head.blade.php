@@ -1,6 +1,6 @@
 <head>
     <!-- Title of The Page -->
-    <title>Portfolio | {{isset($user->username) ? $user->username : 'Alex Smith'}}</title>
+    <title>Portfolio | {{isset($user) ? $user->username : 'Alex Smith'}}</title>
     <!-- Meta Informations -->
     <meta charset="utf-8">
     <meta name="description" content="Bootstrap 5 Responsive Gaspar | Personal Portfolio HTML Template">
@@ -32,6 +32,7 @@
     <link id="style-switch" href="{{asset('assets/css/colors/orange.css')}}" media="screen" rel="stylesheet" type="text/css">
     <!-- Responsive CSS File -->
     <link href="{{asset('assets/css/responsive.css')}}" rel="stylesheet">
+
 </head>
 
 

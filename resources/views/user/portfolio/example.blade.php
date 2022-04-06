@@ -608,11 +608,11 @@
                 <div class="col-xl-4 col-sm-6">
                     <div class="blog-post">
                         <div class="blog-thumb">
-                            <a href="blog-page.html"><img src="assets/img/blog/01.jpg" alt=""></a>
+                            <a href=""><img src="{{asset('assets/img/blog/01.jpg')}}" alt=""></a>
                         </div>
                         <div class="down-content">
                             <span>Nature</span>
-                            <a href="blog-page.html">
+                            <a href="">
                                 <h4>Lorem, ipsum dolor.</h4>
                             </a>
                             <ul class="post-info">
@@ -628,11 +628,11 @@
                 <div class="col-xl-4 col-sm-6">
                     <div class="blog-post">
                         <div class="blog-thumb">
-                            <a href="blog-page.html"><img src="assets/img/blog/02.jpg" alt=""></a>
+                            <a href=""><img src="{{asset('assets/img/blog/02.jpg')}}" alt=""></a>
                         </div>
                         <div class="down-content">
                             <span>Lifestyle</span>
-                            <a href="blog-page.html">
+                            <a href="">
                                 <h4>Lorem, ipsum dolor.</h4>
                             </a>
                             <ul class="post-info">
@@ -648,11 +648,11 @@
                 <div class="col-xl-4 col-sm-6">
                     <div class="blog-post">
                         <div class="blog-thumb">
-                            <a href="blog-page.html"><img src="assets/img/blog/03.jpg" alt=""></a>
+                            <a href=""><img src="{{asset('assets/img/blog/03.jpg')}}" alt=""></a>
                         </div>
                         <div class="down-content">
                             <span>Night</span>
-                            <a href="blog-page.html">
+                            <a href="">
                                 <h4>Lorem, ipsum dolor.</h4>
                             </a>
                             <ul class="post-info">
