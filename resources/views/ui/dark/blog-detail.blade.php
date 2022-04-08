@@ -6,11 +6,11 @@
         <div class="container">
 
             <div class="d-flex justify-content-between align-items-center">
-                <h2>Blog Details</h2>
+                <h2>Blog Detay</h2>
                 <ol>
-                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html">Anasayfa</a></li>
                     <li><a href="index.html#blog">Blog</a></li>
-                    <li>Portfolio Details</li>
+                    <li>Blog Detay</li>
                 </ol>
             </div>
 
@@ -35,7 +35,7 @@
                 </div>
                 <div class="col-lg-4">
                     <div class="portfolio-info">
-                        <h3>Yakın Zaman Paylaşımı</h3>
+                        <h3>{{\Date\formatDate($blog->created_at)}}</h3>
                         <ul>
                             <li>Etiketler</li>
                            @forelse($blog->tags as $tag)
@@ -46,32 +46,31 @@
                         </ul>
                     </div>
                     <div class="portfolio-description">
-                        <h2>This is an example of Blog detail</h2>
-                        <p>
-                            Lorem ipsum dolor sit amet consectetur, adipisicing elit. Vel, qui! Eligendi, veritatis, blanditiis quibusdam itaque consectetur assumenda nisi accusamus impedit tempore adipisci quod neque laboriosam nostrum maiores vero harum incidunt.
-                        </p>
+                        <h2>{{$blog->title}}</h2>
+                        <p>{!! $blog->description !!}</p>
                     </div>
                 </div>
                 <div class="col-lg-12">
-                    <form class="email-form">
+                    <form id="comment-form" onsubmit="comment();return false" class="email-form">
+                        <input hidden value="{{$blog->id}}" name="blog_id" type="text">
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <input type="text" name="name" class="form-control" id="name" placeholder="Your Name" required="">
+                                    <input value="{{auth()->check() ? auth()->user()->full_name : ''}}" type="text" name="name" class="form-control" id="name" placeholder="İsminiz" required="">
                                 </div>
                                 <div class="form-group">
-                                    <input class="form-control" id="contact-email" type="email" name="email" placeholder="Email" required="">
+                                    <input value="{{auth()->check() ? auth()->user()->email : ''}}" class="form-control" id="contact-email" type="email" name="email" placeholder="Email" required="">
                                 </div>
                                 <div class="form-group">
-                                    <input type="text" class="form-control" name="subject" id="subject" placeholder="Subject" required="">
+                                    <input type="text" class="form-control" name="subject" id="subject" placeholder="Konu" >
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <textarea class="form-control" name="message" rows="6" placeholder="Message" required=""></textarea>
+                                    <textarea class="form-control" name="message" rows="6" placeholder="Mesajınız" required=""></textarea>
                                 </div>
                             </div>
-                            <div class="text-center"><button type="submit">Send Message</button></div>
+                            <div class="text-center"><button type="submit">Mesajı Gönder</button></div>
                         </div>
                     </form>
                 </div>
@@ -92,11 +91,31 @@
                 <a target="_blank" href="{{$user->userDetail->linkedin}}" class="linkedin"><i class="fab fa-linkedin-in"></i></a>
             </div>
             <div class="copyright">
-                Copyright© &nbsp;<script>
-                    document.write(new Date().getFullYear())
-                </script><a> benkimmiyim </a>&nbsp;&nbsp;<i class="fa fa-heart wow pulse" data-wow-iteration="infinite"
+                Copyright© &nbsp;2022 <a> benkimmiyim </a>&nbsp;&nbsp;<i class="fa fa-heart wow pulse" data-wow-iteration="infinite"
                                                             data-wow-duration="500ms"></i>&nbsp;&nbsp; Tüm Haklara Sahiptir
             </div>
         </div>
     </footer><!-- End Footer -->
+    <script>
+        function comment(){
+            axios({
+                method : 'post',
+                'url' : '{{route('blog.comment')}}',
+                data : $('#comment-form').serialize()
+            }).then(res => {
+                console.log(res)
+                document.getElementById('comment-form').reset()
+                toastr.success('Mesajınız Gönderildi');
+            }).catch((err) => {
+                console.log({error : err});
+                if (err.response.status == 400){
+                    toastr.warning();
+                }
+                if (err.response.status == 500){
+                    toastr.danger('Sistemsel Bir Hata Meydana Geldi');
+                }
+
+            })
+        }
+    </script>
 @endsection

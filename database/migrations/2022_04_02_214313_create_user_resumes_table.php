@@ -15,6 +15,10 @@ return new class extends Migration
     {
         Schema::create('user_resumes', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('user_id')->constrained('users');
+            $table->text('resume');
+            $table->json('work_experience');
+            $table->json('education');
             $table->timestamps();
         });
     }

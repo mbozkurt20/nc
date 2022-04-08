@@ -43,7 +43,10 @@ Route::group(['namespace' => '\App\Http\Controllers\User'], function () {
 
     Route::get('/portfolio/example',[HomeController::class,'example'])->name('portfolio.example');
     Route::get('user/portfolio/resume',[HomeController::class,'resume'])->name('user.resume');
-    Route::get('portfolio/myskills',[HomeController::class,'mySkills'])->name('user.mySkills');
+    Route::post('user/portfolio/resume/save',[HomeController::class,'resumeSave'])->name('user.resume.save');
+
+    Route::get('portfolio/service',[HomeController::class,'mySkills'])->name('user.mySkills');
+    Route::post('portfolio/service/save',[HomeController::class,'userService'])->name('user.service');
     Route::get('portfolio/about',[HomeController::class,'about'])->name('user.about');
     Route::post('portfolio/about/save',[HomeController::class,'aboutSave'])->name('user.about.save');
     Route::get('portfolio/adult-information',[HomeController::class,'adultInformation'])->name('user.adultInformation');

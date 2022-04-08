@@ -17,6 +17,7 @@
         "laravel/ui": "^3.3"
     },
     "require-dev": {
+        "barryvdh/laravel-debugbar": "^3.6",
         "fakerphp/faker": "^1.9.1",
         "laravel/sail": "^1.0.1",
         "mockery/mockery": "^1.4.4",
@@ -34,7 +35,8 @@
             "app/CustomClass/Date.php",
             "app/Helpers/Helper.php",
             "app/Helpers/UserHelper.php",
-            "app/Helpers/systemHelper.php"
+            "app/Helpers/systemHelper.php",
+            "app/CustomClass/General.php"
         ]
     },
     "autoload-dev": {
@@ -45,7 +47,8 @@
             "app/CustomClass/Date.php",
             "app/Helpers/Helper.php",
             "app/Helpers/UserHelper.php",
-            "app/Helpers/systemHelper.php"
+            "app/Helpers/systemHelper.php",
+            "app/CustomClass/General.php"
         ]
     },
     "scripts": {

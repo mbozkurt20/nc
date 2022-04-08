@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers\Ui;
 
+use App\Models\BlogComment;
 use App\Models\User;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Validator;
 
 class UiController extends Controller
 {
@@ -30,12 +32,41 @@ class UiController extends Controller
         return view('ui.dark.blog-detail',compact('blog','user'));
     }
 
+    public function blogComment(Request $request){
+
+        $validator = Validator::make($request->all(),[
+           'blog_id'  => 'required',
+           'name'  => 'required',
+           'email'  => 'required',
+           'message'  => 'required',
+        ]);
+
+        if ($validator->fails()){
+            return response()->json($validator->errors()->messages(),400);
+        }
+
+        $blogComment = new BlogComment();
+        $blogComment->blog_id = $request->blog_id;
+        $blogComment->name = $request->name;
+        $blogComment->email = $request->email;
+        $blogComment->subject = $request->subject;
+        $blogComment->message = $request->message;
+        $blogComment->save();
+    }
+
     public function portfolio($username)
     {
         $user = User::where('username',$username)->first();
+        if ($user->about == null){
+            return back();
+        }
+
         return view('ui.dark.index',compact('user'));
     }
 
+    public function projectDetail($slug){
+        return view('ui.dark.project-detail');
+    }
     /**
      * Show the form for creating a new resource.
      *

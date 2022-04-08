@@ -60,7 +60,7 @@
 <header id="header" class="header-transparent">
     <div class="profile">
         <a data-toggle="collapse" href="#collapseExample" role="button" aria-expanded="false" aria-controls="collapseExample">
-            <img src="{{\App\Helpers\UserHelper::profileImage2()}}" alt="" class="img-fluid">
+            <img src="{{\App\Helpers\UserHelper::profileImage2(isset($user) ? $user->id : null)}}" alt="" class="img-fluid">
         </a>
         <div class="collapse" id="collapseExample">
             <ul style="list-style-type: none;">
@@ -76,12 +76,12 @@
     </div>
     <nav id="navbar" class="navbar">
         <ul>
-            <li><a class="nav-link scrollto" href="index.html#hero"><i class="fas fa-house-user"></i>Anasayfa</a></li>
-            <li><a class="nav-link scrollto" href="index.html#about"><i class="fas fa-user-alt"></i>Hakkımda</a></li>
-            <li><a class="nav-link scrollto" href="index.html#services"><i class="fas fa-poll"></i>Yetenekler</a></li>
-            <li><a class="nav-link scrollto" href="index.html#portfolio"> <i class="fas fa-briefcase"></i>Portföy</a></li>
-            <li><a class="nav-link scrollto active" href="index.html#blog"><i class="fas fa-file"></i>Blog</a></li>
-            <li><a class="nav-link scrollto" href="index.html#contact"><i class="fas fa-envelope"></i>İletişim</a></li>
+            <li><a class="nav-link scrollto" href="{{route('portfolio',isset($user) ? $user->username : '')}}#hero"><i class="fas fa-house-user"></i>Anasayfa</a></li>
+            <li><a class="nav-link scrollto" href="{{route('portfolio',isset($user) ? $user->username : '')}}#about"><i class="fas fa-user-alt"></i>Hakkımda</a></li>
+            <li><a class="nav-link scrollto" href="{{route('portfolio',isset($user) ? $user->username : '')}}#services"><i class="fas fa-poll"></i>Yetenekler</a></li>
+            <li><a class="nav-link scrollto" href="{{route('portfolio',isset($user) ? $user->username : '')}}#portfolio"> <i class="fas fa-briefcase"></i>Portföy</a></li>
+            <li><a class="nav-link scrollto active" href="{{route('portfolio',isset($user) ? $user->username : '')}}#blog"><i class="fas fa-file"></i>Blog</a></li>
+            <li><a class="nav-link scrollto" href="{{route('portfolio',isset($user) ? $user->username : '')}}#contact"><i class="fas fa-envelope"></i>İletişim</a></li>
         </ul>
         <i class="fas fa-bars mobile-nav-toggle"></i>
     </nav><!-- .navbar -->

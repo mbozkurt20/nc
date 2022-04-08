@@ -74,7 +74,7 @@
                     "slug": "user.resume"
                 },
                 {
-                    "url": "portfolio/myskills",
+                    "url": "portfolio/service",
                     "name": "my skills",
                     "icon": "award",
                     "slug": "user.mySkills"

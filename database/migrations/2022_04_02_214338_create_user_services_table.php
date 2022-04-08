@@ -15,7 +15,10 @@ return new class extends Migration
     {
         Schema::create('user_services', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('user_id')->constrained('users');
+            $table->json('services');
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

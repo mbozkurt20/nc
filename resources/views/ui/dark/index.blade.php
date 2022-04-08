@@ -27,14 +27,14 @@
             <div class="section-title wow fadeInDown animated" data-wow-duration="2s">
                 <span>Hakkımda</span>
                 <h2>Hakkımda</h2>
-                <p>{{$user->about->about}}</p>
+                <p>{{isset($user->about) ?  $user->about->about : ''}}</p>
             </div>
             <div class="row">
                 <div
                     class="col-xl-4 col-md-12 d-flex align-items-stretch justify-content-center justify-content-lg-start wow rollIn"
                     data-wow-duration="2s">
                     <div class="about-img">
-                        <div class="image" style="background-image: url('{{asset('storage/about/'.$user->about->image)}}')">
+                        <div class="image" style="background-image: url('{{isset($user->about) ? asset('storage/about/'.$user->about->image ) : ''}}')">
                         </div>
                     </div>
                 </div>
@@ -46,22 +46,22 @@
                                     <li><i class="fas fa-arrow-right"></i><strong>İsim:</strong> <span>{{$user->full_name}}</span>
                                     </li>
                                     <li><i class="fas fa-arrow-right"></i><strong>Website: </strong>
-                                        <a target="_blank" href="{{$user->about->web}}"><span>{{$user->about->web}}</span></a>
+                                        <a target="_blank" href="{{isset($user->about) ? $user->about->web : ''}}"><span>{{isset($user->about) ? $user->about->web : ''}}</span></a>
                                     </li>
                                     <li><i class="fas fa-arrow-right"></i><strong>Telefon:</strong> <a href="tel:{{$user->phone}}"><span>{{$user->phone}}</span></a>
                                     </li>
-                                    <li><i class="fas fa-arrow-right"></i><strong>Şehir:</strong> <span>{{$user->about->city != null ? $user->about->city : 'Turkey'}}</span>
+                                    <li><i class="fas fa-arrow-right"></i><strong>Şehir:</strong> <span>{{isset($user->about) ? ($user->about->city != null ? $user->about->city : 'Turkey') : ''}}</span>
                                     </li>
                                 </ul>
                             </div>
                             <div class="col-sm-6">
                                 <ul>
                                     <li><i class="fas fa-arrow-right"></i><strong>Yaş:</strong> <span>30</span></li>
-                                    <li><i class="fas fa-arrow-right"></i><strong>Seviye:</strong> <span>{{$user->about->level}}</span></li>
+                                    <li><i class="fas fa-arrow-right"></i><strong>Seviye:</strong> <span>{{isset($user->about) ? $user->about->level : ''}}</span></li>
                                     <li><i class="fas fa-arrow-right"></i><strong>Email:</strong>
                                         <a href="mailto:{{$user->email}}"><span>{{$user->email}}</span></a>
                                     </li>
-                                    <li><i class="fas fa-arrow-right"></i><strong>Freelance:</strong> <span>{{$user->about->freelance == 1 ? 'Mevcut' : 'Mevcut Değil'}}</span>
+                                    <li><i class="fas fa-arrow-right"></i><strong>Freelance:</strong> <span>{{isset($user->about) ? ($user->about->freelance == 1 ? 'Mevcut' : 'Mevcut Değil') : ''}}</span>
                                     </li>
                                 </ul>
                             </div>

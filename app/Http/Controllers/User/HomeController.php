@@ -107,5 +107,11 @@ class HomeController extends Controller
         return view('user.portfolio.mySkills');
     }
 
+    public function userService(Request $request){
+        dd($request->all());
+    }
 
+    public function resumeSave(Request $request){
+        dd($request->all());
+    }
 }

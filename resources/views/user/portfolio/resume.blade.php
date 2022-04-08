@@ -43,8 +43,7 @@
                                     </div>
                                 </div>
                                 <!-- Form -->
-                                <form id="blog-form" onsubmit="save();return false" class="mt-2">
-                                    @csrf
+                                <form id="resume-form" onsubmit="save();return false" class="mt-2">
                                     <input hidden name="_token" type="text" value="{{ csrf_token() }}"/>
 
                                     <div class="row">
@@ -141,14 +140,13 @@
                                                                                         </div>
                                                                                         <div class="col-md-2 col-12 mb-50">
                                                                                             <div class="form-group">
-                                                                                                <button class="btn btn-icon  btn-gradient-success" type="button" data-repeater-create>
+                                                                                                <button class="btn btn-icon btn-gradient-success" type="button" data-repeater-create>
                                                                                                     <i data-feather="plus" class="mr-25"></i>
                                                                                                     <span>Yeni Ekle</span>
                                                                                                 </button>
                                                                                             </div>
                                                                                         </div>
                                                                                     </div>
-
                                                                                 </div>
                                                                             </div>
                                                                             <!--/altmaddeler-->
@@ -273,18 +271,14 @@
 
     <script>
         function save() {
-            var bodyFormData = new FormData($('#blog-form')[0]);
+            var bodyFormData = new FormData($('#resume-form')[0]);
             axios({
                 method: 'post',
-                url: '{{route('blog.store')}}',
+                url: '{{route('user.resume.save')}}',
                 data: bodyFormData,
                 config: {headers: {'Content-Type': 'multipart/form-data'}}
             }).then(res => {
-                toastr.success('Bloğunuz Başarıyla Kaydedildi')
-
-                setTimeout(() => {
-                    location.href = '{{route('blogs')}}';
-                }, 1500)
+                toastr.success('Özgeçmiş Başarıyla Kaydedildi')
                 console.log(res)
             }).catch(err => {
                 if (err.response.status == 400) {
@@ -297,8 +291,5 @@
     <script src="{{asset('user/vendors/js/vendors.min.js')}}"></script>
     <script src="{{asset('user/vendors/js/forms/repeater/jquery.repeater.min.js')}}"></script>
     <script src="{{asset('user/js/scripts/forms/form-repeater.js')}}"></script>
-
-
-
     <script src="{{asset('user/vendors/js/pickers/flatpickr/flatpickr.min.js')}}"></script>
 @endsection

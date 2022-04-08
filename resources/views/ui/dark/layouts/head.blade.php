@@ -32,7 +32,7 @@
     <link id="style-switch" href="{{asset('assets/css/colors/orange.css')}}" media="screen" rel="stylesheet" type="text/css">
     <!-- Responsive CSS File -->
     <link href="{{asset('assets/css/responsive.css')}}" rel="stylesheet">
-
+    <link href="{{asset('css/content/toastr.css')}}" rel="stylesheet" />
 </head>
 
 

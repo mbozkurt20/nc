@@ -296,6 +296,8 @@
                 data: bodyFormData,
                 config: {headers: {'Content-Type': 'multipart/form-data'}}
             }).then(res => {
+                document.getElementById('saveButton').reset()
+                document.getElementById('saveButton').text('Güncelle')
                 toastr.success('Hakkımda Bilgileriniz Başarıyla Kaydedildi')
                 console.log(res)
             }).catch(err => {

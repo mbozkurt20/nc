@@ -18,7 +18,13 @@ class UserHelper
 
     public static function profileImage2($id = null)
     {
-        $image = Auth::user()->photo != null ? asset('storage/'.Auth::user()->photo) : asset('user/images/avatars/image001170.png');
+        $user = User::find($id);
+        if ($id == null){
+            $image = asset('/assets/img/me.jpg');
+        }else{
+            $image = $user->photo != null ? asset('storage/'.$user->photo) : asset('user/images/avatars/image001170.png');
+        }
+
         return $image;
 
     }
