@@ -35,8 +35,8 @@ Route::group(['middleware' => ['auth']], function () {
 });
 
 Route::get('/',[UiController::class,'index']);
-Route::get('/portfolio/{username}',[UiController::class,'portfolio'])->name('portfolio');
 Route::get('/blog/detail/{slug}',[UiController::class,'blogDetail'])->name('blog.detail');
+Route::get('/portfolio/{username}',[UiController::class,'portfolio'])->name('portfolio');
 Route::get('/project/detail/{slug}',[UiController::class,'projectDetail'])->name('project.detail');
 Route::post('/blog/comment/',[UiController::class,'blogComment'])->name('blog.comment');
 

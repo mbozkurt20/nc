@@ -16,7 +16,6 @@ return new class extends Migration
         Schema::create('user_abouts', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained('users');
-            $table->string('about');
             $table->string('gender');
             $table->string('image');
             $table->string('birth_date');

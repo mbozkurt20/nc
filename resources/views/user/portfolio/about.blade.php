@@ -3,7 +3,6 @@
 @section('page-style')
     <link rel="stylesheet" type="text/css" href=".{{asset('user/css/pages/page-blog.css')}}">
     <link rel="stylesheet" href="{{asset('user/vendors/css/pickers/flatpickr/flatpickr.min.css')}}">
-    <link rel="stylesheet" href="{{asset('user/assets/toast/content/toastr.css')}}">
 @endsection
 
 @section('content')
@@ -49,14 +48,6 @@
                                     <input hidden name="_token" type="text"
                                            value="{{ csrf_token() }}"/>
                                     <div class="row">
-                                        <div class="col-md-6 col-sm-8">
-                                            <div class="form-group mb-2">
-                                                <label for="blog-edit-title">Hakkımda Tanıtım Yazısı</label>
-                                                <input value="{{$auth->about ? $auth->about->about : ''}}" required name="about" type="text" id="blog-edit-title"
-                                                       class="form-control"/>
-                                            </div>
-                                        </div>
-
                                         <div class="col-md-6 col-sm-8">
                                             <div class="form-group">
                                                 <label for="gender">Cinsiyet</label>
@@ -206,44 +197,44 @@
                                                                                </div>
                                                                            @endforeach
                                                                        @else
-                                                                           @endif
-                                                                       <div data-repeater-item>
-                                                                           <div class="row d-flex align-items-end">
-                                                                               <div class="col-md-4 col-12">
-                                                                                   <div class="form-group">
-                                                                                       <label for="itemname">Alan</label>
-                                                                                       <input name="alan" type="text" class="form-control" id="itemname" aria-describedby="itemname"
-                                                                                              placeholder="Html,JS,Css vs."/>
+                                                                           <div data-repeater-item>
+                                                                               <div class="row d-flex align-items-end">
+                                                                                   <div class="col-md-4 col-12">
+                                                                                       <div class="form-group">
+                                                                                           <label for="itemname">Alan</label>
+                                                                                           <input name="alan" type="text" class="form-control" id="itemname" aria-describedby="itemname"
+                                                                                                  placeholder="Html,JS,Css vs."/>
+                                                                                       </div>
                                                                                    </div>
-                                                                               </div>
 
-                                                                               <div class="col-md-2 col-12">
-                                                                                   <div class="form-group">
-                                                                                       <label for="itemcost">Oran %</label>
-                                                                                       <input name="range" type="number" class="form-control" id="itemrange" aria-describedby="itemcost"
-                                                                                              placeholder="32"/>
+                                                                                   <div class="col-md-2 col-12">
+                                                                                       <div class="form-group">
+                                                                                           <label for="itemcost">Oran %</label>
+                                                                                           <input name="range" type="number" class="form-control" id="itemrange" aria-describedby="itemcost"
+                                                                                                  placeholder="32"/>
+                                                                                       </div>
                                                                                    </div>
-                                                                               </div>
 
-                                                                               <div class="col-md-2 col-12 mb-50">
-                                                                                   <div class="form-group">
-                                                                                       <button
-                                                                                           class="btn btn-outline-danger btn-sm text-nowrap px-1"
-                                                                                           data-repeater-delete
-                                                                                           type="button">
-                                                                                           <i data-feather="x"
-                                                                                              class="mr-25"></i>
-                                                                                           <span>Sil</span>
-                                                                                       </button>
+                                                                                   <div class="col-md-2 col-12 mb-50">
+                                                                                       <div class="form-group">
+                                                                                           <button
+                                                                                               class="btn btn-outline-danger btn-sm text-nowrap px-1"
+                                                                                               data-repeater-delete
+                                                                                               type="button">
+                                                                                               <i data-feather="x"
+                                                                                                  class="mr-25"></i>
+                                                                                               <span>Sil</span>
+                                                                                           </button>
+                                                                                       </div>
                                                                                    </div>
                                                                                </div>
                                                                            </div>
-                                                                       </div>
+                                                                       @endif
                                                                    </div>
                                                                    <div class="row">
                                                                        <div class="col-12">
                                                                            <button
-                                                                               class="btn btn-icon btn-gradient-success"
+                                                                               class="btn btn-icon btn-gradient-primary"
                                                                                type="button" data-repeater-create>
                                                                                <i data-feather="plus"
                                                                                   class="mr-25"></i>
@@ -265,7 +256,7 @@
                                         <div class="col-12 mt-50">
                                             <hr>
                                             <div class="form-group">
-                                                <button type="submit" class="btn btn-primary mr-1">Kaydet</button>
+                                                <button type="submit" class="btn btn-gradient-success mr-1">Kaydet</button>
                                                 <button type="reset" class="btn btn-outline-secondary">Temizle</button>
                                             </div>
                                         </div>
@@ -296,8 +287,6 @@
                 data: bodyFormData,
                 config: {headers: {'Content-Type': 'multipart/form-data'}}
             }).then(res => {
-                document.getElementById('saveButton').reset()
-                document.getElementById('saveButton').text('Güncelle')
                 toastr.success('Hakkımda Bilgileriniz Başarıyla Kaydedildi')
                 console.log(res)
             }).catch(err => {

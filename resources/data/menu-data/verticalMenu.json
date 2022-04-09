@@ -30,8 +30,8 @@
             "name": "Blog",
             "badge": "3",
             "badgeClass": "badge badge-light-warning badge-pill ml-auto mr-1",
-            "icon": "map",
-            "slug": "map",
+            "icon": "book-open",
+            "slug": "book-open",
             "submenu": [
                 {
                     "url": "/blog/create",
@@ -80,6 +80,12 @@
                     "slug": "user.mySkills"
                 },
                 {
+                    "url": "portfolio/projects",
+                    "name": "my projects",
+                    "icon": "paperclip",
+                    "slug": "user.projects"
+                },
+                {
                     "url": "portfolio/adult-information",
                     "name": "adult information",
                     "icon": "activity",
@@ -89,7 +95,7 @@
                 {
                     "url": "portfolio/example",
                     "name": "example portfolio",
-                    "icon": "external-link",
+                    "icon": "airplay",
                     "slug": "portfolio.example"
                 }
             ]
@@ -99,6 +105,12 @@
             "url" : "note",
             "icon": "edit",
             "slug": "note.index"
+        },
+        {
+            "name": "avatar",
+            "url" : "avatar/maker",
+            "icon": "user",
+            "slug": "avatar"
         }
     ]
 }

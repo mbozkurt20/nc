@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Route;
 Route::group(['namespace' => '\App\Http\Controllers\User'], function () {
 
     Route::get('home', 'HomeController@index')->name('home');
+    Route::get('avatar/maker', 'HomeController@avatar')->name('avatar');
 
     Route::get('datatable', 'Collective\DatatableController@index')->name('datatable');
 
@@ -47,9 +48,13 @@ Route::group(['namespace' => '\App\Http\Controllers\User'], function () {
 
     Route::get('portfolio/service',[HomeController::class,'mySkills'])->name('user.mySkills');
     Route::post('portfolio/service/save',[HomeController::class,'userService'])->name('user.service');
+
     Route::get('portfolio/about',[HomeController::class,'about'])->name('user.about');
     Route::post('portfolio/about/save',[HomeController::class,'aboutSave'])->name('user.about.save');
+
     Route::get('portfolio/adult-information',[HomeController::class,'adultInformation'])->name('user.adultInformation');
+    Route::post('portfolio/adult-information/save',[HomeController::class,'adultSave'])->name('user.adultInformation.save');
 
-
+    Route::get('portfolio/projects',[HomeController::class,'project'])->name('user.projects');
+    Route::post('portfolio/project/save',[HomeController::class,'projectSave'])->name('user.project.save');
 });

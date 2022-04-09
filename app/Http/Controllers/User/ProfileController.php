@@ -55,6 +55,7 @@ class ProfileController extends Controller
                         $data['photo'] = 'Users/' . $fileName;
                         $message = "Profil Resmi Güncellendi";
                         $returnParameters = ["profileImage" => Storage::url('Users/' . $fileName)];
+                        $user['photo'] =   $data['photo'];
                     }
                 }
                 break;

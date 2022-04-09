@@ -57,7 +57,7 @@ class UiController extends Controller
     public function portfolio($username)
     {
         $user = User::where('username',$username)->first();
-        if ($user->about == null){
+        if (! isset($user->about) && $user->about == null){
             return back();
         }
 

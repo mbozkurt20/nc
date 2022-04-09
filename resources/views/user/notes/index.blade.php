@@ -1,6 +1,6 @@
 @extends('user/layouts/contentLayoutMaster')
 @section('page-style')
-    <link rel="stylesheet" href="{{asset('users/vendors/css/pickers/flatpickr/flatpickr.min.css')}}">
+    <link rel="stylesheet" href="{{asset('user/vendors/css/pickers/flatpickr/flatpickr.min.css')}}">
 @endsection
 
 @section('content')
@@ -11,7 +11,7 @@
                     <h2 class="content-header-title float-left mb-0">Not Defteri</h2>
                     <div class="breadcrumb-wrapper">
                         <ol class="breadcrumb">
-                            <li class="breadcrumb-item"><a href="{{route('user.home')}}">Anasayfa</a>
+                            <li class="breadcrumb-item"><a href="{{route('home')}}">Anasayfa</a>
                             </li>
                             <li class="breadcrumb-item"><a href="#">Notlar</a>
                             </li>
@@ -28,7 +28,7 @@
     </button>
     <div class="card">
       <div class="card-body">
-          <!-- users list start -->
+          <!-- user list start -->
           <section class="app-user-list">
 
               <div class="card">
@@ -52,7 +52,7 @@
           </section>
       </div>
     </div>
-    <!-- users list ends -->
+    <!-- user list ends -->
 
     <div class="modal modal-slide-in fade" id="working-hours-modal">
         <div class="modal-dialog">
@@ -185,15 +185,15 @@
 
 @section('vendor-script')
     {{-- Vendor js files --}}
-    <script src="{{ asset('users/vendors/js/tables/datatable/jquery.dataTables.min.js') }}"></script>
-    <script src="{{ asset('users/vendors/js/tables/datatable/datatables.bootstrap4.min.js') }}"></script>
-    <script src="{{ asset('users/vendors/js/tables/datatable/dataTables.responsive.min.js') }}"></script>
-    <script src="{{ asset('users/vendors/js/tables/datatable/responsive.bootstrap4.js') }}"></script>
-    <script src="{{ asset('users/vendors/js/tables/datatable/datatables.buttons.min.js') }}"></script>
-    <script src="{{ asset('users/vendors/js/tables/datatable/buttons.bootstrap4.min.js') }}"></script>
-    <script src="{{ asset('users/vendors/js/forms/validation/jquery.validate.min.js') }}"></script>
-    <script src="{{asset('users/vendors/js/pickers/flatpickr/flatpickr.min.js')}}"></script>
-    <script src="{{asset('users/vendors/js/pickers/flatpickr/l10n/tr.js')}}"></script>
+    <script src="{{ asset('user/vendors/js/tables/datatable/jquery.dataTables.min.js') }}"></script>
+    <script src="{{ asset('user/vendors/js/tables/datatable/datatables.bootstrap4.min.js') }}"></script>
+    <script src="{{ asset('user/vendors/js/tables/datatable/dataTables.responsive.min.js') }}"></script>
+    <script src="{{ asset('user/vendors/js/tables/datatable/responsive.bootstrap4.js') }}"></script>
+    <script src="{{ asset('user/vendors/js/tables/datatable/datatables.buttons.min.js') }}"></script>
+    <script src="{{ asset('user/vendors/js/tables/datatable/buttons.bootstrap4.min.js') }}"></script>
+    <script src="{{ asset('user/vendors/js/forms/validation/jquery.validate.min.js') }}"></script>
+    <script src="{{asset('user/vendors/js/pickers/flatpickr/flatpickr.min.js')}}"></script>
+    <script src="{{asset('user/vendors/js/pickers/flatpickr/l10n/tr.js')}}"></script>
 @endsection
 
 @section('page-script')
@@ -280,7 +280,7 @@
                     '<"col-sm-12 col-md-6"p>' +
                     '>',
                 language: {
-                    url: "/users/vendors/js/tables/datatable/Turkish.json"
+                    url: "/user/vendors/js/tables/datatable/Turkish.json"
                 },
                 // Buttons with Dropdown
                 buttons: [],

@@ -1,6 +1,8 @@
 <?php
 
 return [
+    "my projects" => "Projelerim",
+    "avatar" => "Avatar Maker",
     "about" => "Hakkımda",
     "example portfolio" => "Örnek Portföy",
     "resume" => "Özgeçmiş",
