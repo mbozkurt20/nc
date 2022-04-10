@@ -7,32 +7,19 @@
 @section('content')
 
     <div class="content-wrapper">
-        <div class="content-header row">
-            <div class="content-header-left col-md-9 col-12 mb-2">
-                <div class="row breadcrumbs-top">
-                    <div class="col-12">
-                        <h2 class="content-header-title float-left mb-0">Panelim</h2>
-                        <div class="breadcrumb-wrapper">
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
         <div class="content-body">
             <!-- search header -->
             <section id="faq-search-filter">
                 <div class="card faq-search" style="background-image: url('{{asset('user/images/banner/banner.png')}}')">
                     <div class="card-body text-center">
                         <!-- main title -->
-                        <h2 class="text-primary">Ben Kim Miyim?</h2>
+                        <h2 class="text-primary">Ben Kim Miyim? </h2>
 
                         <!-- subtitle -->
                         <p class="card-text mb-2"></p>
 
                         <!-- search input -->
-                        <img class="round profile-img mb-2 mt-2" src="{{\App\Helpers\UserHelper::profileImage()}}"
-                             alt="avatar" height="100" width="100">
-                        <h4>Sn. {{auth()->user()->full_name}}</h4>
+                        <h4>Hoşgeldiniz Sn. <strong>{{auth()->user()->full_name}}</strong></h4>
                     </div>
                 </div>
             </section>

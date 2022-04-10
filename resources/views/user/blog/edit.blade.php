@@ -1,9 +1,9 @@
-@extends('Backend/User/layouts/contentLayoutMaster')
+@extends('user/layouts/contentLayoutMaster')
 
 @section('page-style')
     <link href="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote.min.css" rel="stylesheet">
-    <link rel="stylesheet" type="text/css" href="{{asset('appAsset/css/pages/page-blog.css')}}">
-    <link rel="stylesheet" type="text/css" href="{{asset('appAsset/vendors/css/forms/select/select2.min.css')}}">
+    <link rel="stylesheet" type="text/css" href="{{asset('user/css/pages/page-blog.css')}}">
+    <link rel="stylesheet" type="text/css" href="{{asset('user/vendors/css/forms/select/select2.min.css')}}">
     <link rel="stylesheet" href="{{asset('assets/toast/content/toastr.css')}}">
 @endsection
 
@@ -17,7 +17,7 @@
                         <h2 class="content-header-title float-left mb-0">İçerik Düzenle</h2>
                         <div class="breadcrumb-wrapper">
                             <ol class="breadcrumb">
-                                <li class="breadcrumb-item"><a href="{{route('user.home')}}">Anasayfa</a>
+                                <li class="breadcrumb-item"><a href="{{route('home')}}">Anasayfa</a>
                                 </li>
                                 <li class="breadcrumb-item active">İçerik Düzenle
                                 </li>
@@ -128,11 +128,11 @@
 
 
 @section('page-script')
-    <script src="{{asset('appAssets/vendors/js/editors/quill/quill.min.js')}}"></script>
-    <script src="{{asset('appAsset/vendors/js/forms/select/select2.full.min.js')}}"></script>
-    <script src="{{asset('appAsset/vendors/js/editors/quill/katex.min.js')}}"></script>
-    <script src="{{asset('appAsset/vendors/js/editors/quill/highlight.min.js')}}"></script>
-    <script src="{{asset('appAsset/js/scripts/pages/page-blog-edit.js')}}"></script>
+    <script src="{{asset('user/vendors/js/editors/quill/quill.min.js')}}"></script>
+    <script src="{{asset('user/vendors/js/forms/select/select2.full.min.js')}}"></script>
+    <script src="{{asset('user/vendors/js/editors/quill/katex.min.js')}}"></script>
+    <script src="{{asset('user/vendors/js/editors/quill/highlight.min.js')}}"></script>
+    <script src="{{asset('user/js/scripts/pages/page-blog-edit.js')}}"></script>
 
     <script>
         $(document).ready(function () {
@@ -162,7 +162,7 @@
             }).then(res => {
                 toastr.success('Bloğunuz Başarıyla Güncellendi')
                 setTimeout(() => {
-                    location.href = '{{url('blog-shares')}}';
+                    location.href = '{{route('blogs')}}';
                 }, 1200)
                 console.log(res)
             }).catch(err => {

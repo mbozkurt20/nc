@@ -22,7 +22,7 @@
                             </li>
                             <div class="collapse" id="collapseExample">
                                 <ul>
-                                    <li><a style="text-decoration: none" href="{{route('home')}}">Profilim</a></li>
+                                    <li><a target="_blank" style="text-decoration: none" href="{{route('home')}}">Profilim</a></li>
                                     <li><a style="text-decoration: none" href="{{route('logout')}}">Çıkış Yap</a></li>
                                 </ul>
                             </div>

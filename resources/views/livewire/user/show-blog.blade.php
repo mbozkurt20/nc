@@ -76,21 +76,17 @@
     </div>
     <h3 class="section-label mt-25 card card-body">Yorumlar</h3>
 
-    @if(empty($comments))
-        <div style="height: 500px;overflow-y: scroll">
-            @forelse($comments as $commentData)
-                <div class="card card-body">
-                    <h6>
-                        <img style="height: 5vh;width: auto" src="https://thumbs.dreamstime.com/b/default-avatar-profile-image-vector-social-media-user-icon-potrait-182347582.jpg" alt="">
-                        {{$commentData->userData($commentData->email)->full_name}}
-                    </h6>
-                    <p class="mx-2">{{$commentData->message}}</p>
-                </div>
-            @empty
-                <p>Yorum Bulunmuyor...</p>
-            @endforelse
-        </div>
-    @else
-        <p class="text-center">Yorum Bulunmuyor...</p>
-    @endif
+    <div style="height: 500px;overflow-y: scroll">
+        @forelse($comments as $commentData)
+            <div class="card card-body">
+                <h6>
+                    <img style="height: 5vh;width: auto" src="https://thumbs.dreamstime.com/b/default-avatar-profile-image-vector-social-media-user-icon-potrait-182347582.jpg" alt="">
+                    {{$commentData->userData($commentData->email)->full_name}}
+                </h6>
+                <p class="mx-2">{{$commentData->message}}</p>
+            </div>
+        @empty
+            <p>Yorum Bulunmuyor...</p>
+        @endforelse
+    </div>
 </div>

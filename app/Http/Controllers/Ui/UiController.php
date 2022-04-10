@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers\Ui;
 
-use App\Models\BlogComment;
 use App\Models\User;
+use App\Models\User\Blog\BlogComment;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Validator;

@@ -18,15 +18,15 @@ Route::group(['namespace' => '\App\Http\Controllers\User'], function () {
     Route::get('blog/create', 'BlogController@create')->name('blog.create');
     Route::post('blog/store', 'BlogController@store')->name('blog.store');
 
-    Route::get('blog/edit/{blogId}', 'BlogController@edit')->name('blog.edit');
+    Route::get('user/blog/edit/{blogId}', 'BlogController@edit')->name('user.blog.edit');
     Route::post('blog/update/{blogId}', 'BlogController@update')->name('blog.update');
-
-    Route::get('blog/recorded', 'BlogController@recorded')->name('blog.recorded');
 
     Route::get('adult/blogs', 'BlogController@recommended')->name('blog.recommended');
     Route::get('blog/recorded', 'BlogController@recorded')->name('blog.recorded');
-    Route::get('blog/show/{slug}', 'BlogController@show')->name('blog.show');
+    Route::get('user/blog/show/{slug}', 'BlogController@show')->name('user.blog.show');
+
     Route::get('blog/{slug}', 'BlogController@detail')->name('blog.detail');
+
     Route::post('blog-comment/{blogId}', 'BlogController@comment')->name('blog.comment');
     Route::post('blog-comment-reply/', 'BlogController@commentReply')->name('blog.commentReply');
 

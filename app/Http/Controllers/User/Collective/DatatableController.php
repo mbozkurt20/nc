@@ -36,14 +36,17 @@ class DatatableController extends Controller
 
 
 
-
-
-
             case 'blog' :
 
                 $blogs = Blog::where('user_id',Auth::id())->where('active',1);
 
-                return DataTables::eloquent($blogs)->toJson();
+                return DataTables::eloquent($blogs)
+                    ->addColumn('showLink',function ($blog){
+                    return route('user.blog.show', $blog->slug);
+                })->addColumn('editLink',function ($blog){
+                        return route('user.blog.edit', $blog->id);
+                    })
+                    ->toJson();
 
                 break;
 

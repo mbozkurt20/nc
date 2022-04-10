@@ -25,7 +25,7 @@
                     <div class="row">
                         <!-- Blog -->
                         <div class="col-12">
-                            @livewire('user.show-blog', ['blog' => $blog,'color' => $color])
+                            @livewire('user.show-blog', ['blog' => $blog,'color' => $color,'comments' => $comments])
                         </div>
                         <!--/ Blog -->
 
@@ -72,8 +72,7 @@
                                         <div class="text-center">
                                             <i data-feather="code"></i>
                                             <p class="card-text mb-50">Paylaşım Süresi</p>
-                                            <span
-                                                class="font-large-1 font-weight-bold">{!! $data['diff'] == 0 ? $data['diff'].' Gün'.'<br><small class="alert-warning">Yazınız bugün yayınlanmış.</small>' : $data['diff'].' Gün' !!}</span>
+                                            <span class="font-large-1 font-weight-bold">{!! $data['diff'] == 0 ? $data['diff'].' Gün'.'<br><small class="alert-warning">Yazınız bugün yayınlanmış.</small>' : $data['diff'].' Gün' !!}</span>
                                         </div>
                                     </div>
                                     <hr>
@@ -81,7 +80,6 @@
                             </div>
                         </div>
                         <!--/ Blog Comment -->
-
                     </div>
                 </div>
                 <!--/ Blog Detail -->
@@ -134,31 +132,18 @@
             </div>
         </div>
         <script>
-            function save() {
+            function save(){
                 axios({
-                    method: 'post',
-                    url: '{{route('comment.post',$blog->id)}}',
-                    data: $('#comment').serialize()
-                }).then(res => {
+                    method : 'post',
+                    url : '{{route('blog.comment',$blog->id)}}',
+                    data : $('#comment').serialize()
+                }).then(res=>{
                     toastr.success('Yorumunuz Başarıyla Kaydedildi');
-                    Livewire.emit('comment', {{$blog->id}})
+                    Livewire.emit('comments', {{$blog->id}})
+                    document.getElementById('comment').reset()
                     console.log(res)
-                }).catch(err => {
-                    console.log({error: err});
-                })
-            }
-
-            function commentReply() {
-                axios({
-                    method: 'post',
-                    url: '{{route('blog.commentReply')}}',
-                    data: $('#reply-form').serialize()
-                }).then(res => {
-                    toastr.success('Cevabınız Başarıyla Kaydedildi');
-                    document.getElementById('reply-form').reset()
-                    console.log(res)
-                }).catch(err => {
-                    console.log({error: err});
+                }).catch(err=>{
+                    console.log({error : err});
                 })
             }
         </script>

@@ -70,11 +70,12 @@ class BlogController extends Controller
     }
 
 
-    public function show($id)
+    public function show($slug)
     {
-        $blog = Blog::find($id);
-        $fourBlogs = Blog::where('id','!=',$id)->where('user_id',Auth::id())->orderByDesc('created_at')->limit(4)->get();
 
+        $blog = Blog::where('slug',$slug)->where('status',true)->first();
+        $fourBlogs = Blog::where('slug','!=',$slug)->where('user_id',Auth::id())->orderByDesc('created_at')->limit(4)->get();
+        $comments = BlogComment::where('blog_id',$blog->id)->where('confirm',true)->get();
         $color = ['danger','warning','success','primary','info'];
         $date1 = date('Y-m-d',strtotime($blog->created_at));
         $date2 = date('Y-m-d',strtotime(Carbon::now()));
@@ -84,12 +85,13 @@ class BlogController extends Controller
         $blog->read_count++;
         $blog->update();
 
-        return view('user.blog.show',compact('blog','color','fourBlogs','data'));
+        return view('user.blog.show',compact('blog','color','fourBlogs','data','comments'));
     }
 
 
     public function edit($id)
     {
+
         if (Blog::where('user_id',Auth::id())->where('id',$id)->exists()){
             $blog = Blog::find($id);
             $tagTo = BlogTags::where('blog_id',$id)->pluck('tag');

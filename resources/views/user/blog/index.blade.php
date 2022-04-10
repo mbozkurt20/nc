@@ -64,8 +64,7 @@
 @section('page-script')
     <script>
         let datatableLink ="{{route('datatable')}}?type=blog";
-        const editLink = '{{url('/blog/edit')}}'
-        const showLink = '{{url('/blog/show')}}'
+
         $(document).ready(function () {
 
             let blogDT = $("#blog").DataTable({
@@ -109,12 +108,12 @@
                     },
                     {
                         data: null,name: '', render:function (data){
-                            return '<a  class="fa fa-eye btn-sm btn btn-gradient-warning" href="/"><'+ showLink+ '/' + data.slug +'a>'
+                            return '<a  class="fa fa-eye btn-sm btn btn-gradient-warning" href="'+ data.showLink +'"><a>'
                         }
                     },
                     {
                         data: null,name: '', render:function (data){
-                            return '<a  class="fa fa-edit btn-sm btn btn-gradient-primary" href="/"><'+ editLink+ '/' + data.id +'a>'
+                            return '<a  class="fa fa-edit btn-sm btn btn-gradient-primary" href="'+ data.editLink +'"><a>'
                         }
                     }
                 ],
