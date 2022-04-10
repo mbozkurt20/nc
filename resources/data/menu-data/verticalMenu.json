@@ -45,6 +45,13 @@
                     "icon": "pen-tool",
                     "slug": "blog.index"
                 },
+
+                {
+                    "url": "/blog/recorded",
+                    "name": "saved",
+                    "icon": "bookmark",
+                    "slug": "blog.recorded"
+                },
                 {
                     "url": "adult/blogs",
                     "name": "recommended",

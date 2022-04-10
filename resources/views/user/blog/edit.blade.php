@@ -183,3 +183,8 @@
 
     <script src="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote.min.js">
 @endsection
+@section('vendor-script')
+<script src="{{asset('user/vendors/js/editors/quill/quill.min.js')}}"></script>
+    <script src="{{asset('user/vendors/js/vendors.min.js')}}"></script>
+
+@endsection

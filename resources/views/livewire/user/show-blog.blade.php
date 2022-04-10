@@ -1,7 +1,7 @@
 <div>
     <div class="card">
         <div class="card-body">
-            <img style="height: auto;width: 100%" src="{{asset('storage/blog/'.$blog->image)}}" alt="">
+            <img style="height: 50vh;width: auto" src="{{asset('storage/blog/'.$blog->image)}}" alt="">
             <br>
             <br>
             <h4 class="card-title">{{$blog->title}}</h4>
@@ -35,7 +35,6 @@
             <hr class="my-2" />
             <div class="d-flex align-items-center justify-content-between">
                 <div class="d-flex align-items-center">
-
 
                     <div class="d-flex align-items-center mr-1">
                         <a href="javascript:void(0);" class="mr-50">
@@ -76,7 +75,7 @@
     </div>
     <h3 class="section-label mt-25 card card-body">Yorumlar</h3>
 
-    <div style="height: 500px;overflow-y: scroll">
+    <div style="height: 350px;overflow-y: scroll">
         @forelse($comments as $commentData)
             <div class="card card-body">
                 <h6>

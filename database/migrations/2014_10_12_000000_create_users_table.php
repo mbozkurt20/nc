@@ -21,14 +21,16 @@ class CreateUsersTable extends Migration
             $table->string('photo')->nullable();
             $table->string('phone')->nullable();
             $table->string('background')->nullable();
-            $table->string('job');
+            $table->string('job')->nullable();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->string('role')->default(2);
             $table->boolean('status')->default(true);
+            $table->boolean('active')->default(false);
             $table->boolean('freeze')->default(false);
             $table->rememberToken();
             $table->bigInteger('google_id')->nullable();
+            $table->string('email_verification_token');
             $table->timestamps();
             $table->softDeletes();
         });

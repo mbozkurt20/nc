@@ -79,6 +79,7 @@
                                     <i class="mr-50" data-feather="user"></i> Profil
                                 </a>
                                 <div class="dropdown-divider"></div>
+
                                 <form action="{{route('logout')}}" method="POST">
                                     @csrf
                                     <button class="dropdown-item" style="width:100% !important;">

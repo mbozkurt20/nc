@@ -18,7 +18,7 @@
                     <ul class="primary-menu nav nav-pills">
                         @if(auth()->check())
                             <li class="nav-item">
-                                <a data-toggle="collapse" href="#collapseExample" role="button" aria-expanded="false" aria-controls="collapseExample" class="nav-link" href="{{route('loginPage')}}">{{auth()->user()->full_name}}</a>
+                                <a data-toggle="collapse" href="#collapseExample" role="button" aria-expanded="false" aria-controls="collapseExample" class="nav-link" href="{{route('loginPage')}}">{{auth()->user()->full_name != null ? auth()->user()->full_name : 'Hesabınızı Düzenleyiniz'}}</a>
                             </li>
                             <div class="collapse" id="collapseExample">
                                 <ul>

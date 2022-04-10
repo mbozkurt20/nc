@@ -108,7 +108,7 @@
                                             <div class="col-12 col-sm-6">
                                                 <div class="form-group">
                                                     <label for="account-e-mail">E-mail</label>
-                                                    <input type="email" class="form-control" required
+                                                    <input disabled type="email" class="form-control" required
                                                            id="account-e-mail" name="email" placeholder="Email"
                                                            value="{{Auth::user()->email}}"/>
                                                 </div>

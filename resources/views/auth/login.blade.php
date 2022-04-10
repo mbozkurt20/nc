@@ -58,20 +58,20 @@
 
                 <div class="input-field">
                     <i class="fas fa-user"></i>
-                    <input type="text" name="username" autocomplete="username" placeholder="Kullanıcı Adı" required="yes">
+                    <input type="text" name="username" autocomplete="username" placeholder="Kullanıcı Adı" required>
                 </div>
                 <div class="input-field">
                     <i class="fas fa-envelope"></i>
-                    <input type="email" name="email" autocomplete="email" placeholder="Email" required="yes">
+                    <input type="email" name="email" autocomplete="email" placeholder="Email" required>
                 </div>
                 <div class="input-field">
                     <i class="fas fa-lock"></i>
-                    <input type="password" name="password" autocomplete="current-password" placeholder="Şifre" id="id_reg" required="yes">
+                    <input type="password" name="password" autocomplete="current-password" placeholder="Şifre" id="id_reg" required>
                     <i class="far fa-eye" id="toggleReg" style="cursor: pointer;"></i>
                 </div>
                 <div class="input-field">
                     <i class="fas fa-lock"></i>
-                    <input type="password" name="password_confirmation" autocomplete="current-password" placeholder="Şifre Tekrarı" id="id_reg" required="yes">
+                    <input type="password" name="password_confirmation" autocomplete="current-password" placeholder="Şifre Tekrarı" id="id_reg" required>
                     <i class="far fa-eye" id="toggleReg" style="cursor: pointer;"></i>
                 </div>
 
@@ -137,14 +137,14 @@
             url: '{{route('login')}}',
             data: $('#loginForm').serialize()
         }).then(res => {
-            toastr.success('Hesap Doğrulandı!')
+            toastr.success('Giriş Yapılıyor...')
             console.log(res)
             setTimeout(() => {
                 location.href = '/'
             }, 1200)
         }).catch(err => {
             if (err.response.status == 400) {
-                toastr.warning('Hesap Doğrulanamadı!')
+                toastr.warning(err.response.data)
             }
             if (err.response.status == 500) {
                 toastr.error('Sistemsel Bir Sorun Meydana Geldi')
@@ -158,21 +158,22 @@
     function Register(){
         axios({
             method : 'post',
-            url : '{{route('register')}}',
+            url : '{{route('registerr')}}',
             data : $('#registerForm').serialize()
         }).then(res=>{
-            toastr.success("Ben Kim Miyim 'e Hoşgeldiniz!")
+            toastr.success("Tebrikler! e-postanıza giderek hesabınızı doğrulayınız!")
             setTimeout(()=>{
                document.getElementById('sign-in-btn').click()
             },1000)
             console.log(res)
         }).catch(err => {
+
             if (err.response.status == 400){
                 const message = err.response.data;
-                toastr.warning(message)
                 console.log({error : err})
-
+                toastr.warning(message)
             }
+
             if (err.response.status == 500){
                 toastr.error('Sistemsel Bir Sorun Meydana Geldi')
             }

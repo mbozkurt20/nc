@@ -23,12 +23,26 @@
                 <!-- Blog Detail -->
                 <div class="blog-detail-wrapper">
                     <div class="row">
-                        <!-- Blog -->
                         <div class="col-12">
                             @livewire('user.show-blog', ['blog' => $blog,'color' => $color,'comments' => $comments])
                         </div>
-                        <!--/ Blog -->
-
+                        <div style="padding: 5%"></div>
+                        <div class="col-md-12">
+                            <h4>Yorum Yap</h4>
+                            <div class="card card-body">
+                                <form id="comment" onsubmit="save();return false" class="form">
+                                    <div class="row">
+                                        <div class="col-12">
+                                    <textarea name="comment" class="form-control mb-2" rows="4"
+                                              placeholder="İçerik"></textarea>
+                                        </div>
+                                        <div class="col-12">
+                                            <button type="submit" class="btn btn-primary">Yorumla</button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
                         <!-- Blog Comment -->
                         <div class="col-12 mt-1" id="blogComment">
                             <h6 class="section-label mt-25">İçerik Verileri</h6>
@@ -83,29 +97,13 @@
                     </div>
                 </div>
                 <!--/ Blog Detail -->
-                <div style="padding: 5%"></div>
-                <div class="col-md-12">
-                    <h4>Yorum Yap</h4>
-                    <div class="card card-body">
-                        <form id="comment" onsubmit="save();return false" class="form">
-                            <div class="row">
-                                <div class="col-12">
-                                    <textarea name="comment" class="form-control mb-2" rows="4"
-                                              placeholder="İçerik"></textarea>
-                                </div>
-                                <div class="col-12">
-                                    <button type="submit" class="btn btn-primary">Yorumla</button>
-                                </div>
-                            </div>
-                        </form>
-                    </div>
-                </div>
+
             </div>
         </div>
         <div class="sidebar-detached sidebar-right">
             <div class="sidebar">
                 <div class="blog-sidebar my-2 my-lg-0">
-                    <div class="blog-recent-posts mt-3">
+                    <div class="blog-recent-posts ">
                         <h6 class="section-label">Son 4 Paylaşımınız</h6>
                         <div class="mt-75">
                             @forelse($fourBlogs as $row)

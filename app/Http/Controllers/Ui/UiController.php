@@ -7,6 +7,7 @@ use App\Models\User\Blog\BlogComment;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Str;
 
 class UiController extends Controller
 {

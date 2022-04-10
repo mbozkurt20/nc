@@ -71,15 +71,17 @@ class ProfileController extends Controller
 
                 $request->validate([
                     'full_name' => ['required'],
-                    'email' => ['required', 'string', 'max:255', 'unique:users,email,' . Auth::id()],
                     'phone' => ['required']
                 ]);
 
                 $data = [
                     "full_name" => $request->full_name,
-                    "email" => $request->email,
                     "phone" => $request->phone,
                 ];
+
+                $user->full_name = $request->full_name;
+                $user->phone = $request->phone;
+                $user->update();
 
                 $message = "Bilgiler Güncellendi.";
                 $returnParameters = ["profileImage" => UserHelper::profileImage()];

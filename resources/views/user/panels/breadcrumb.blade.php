@@ -38,7 +38,7 @@
             <span class="align-middle">Not Defterim</span>
           </a>
           <a class="dropdown-item" href="{{url('blog/recorded')}}">
-            <i class="mr-1" data-feather="calendar"></i>
+            <i class="mr-1" data-feather="bookmark"></i>
             <span class="align-middle">Kaydedilenler</span>
           </a>
         </div>

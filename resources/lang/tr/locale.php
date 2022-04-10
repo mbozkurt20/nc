@@ -1,6 +1,7 @@
 <?php
 
 return [
+    "saved" => "Kaydedilenler",
     "my projects" => "Projelerim",
     "avatar" => "Avatar Maker",
     "about" => "Hakkımda",
