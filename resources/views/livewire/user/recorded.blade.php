@@ -61,8 +61,7 @@
                             <div class="col-md-6 col-12">
                                 <div class="card">
                                     <a target="_blank" href="{{route('blog.detail',$blog->id)}}">
-                                        <img class="card-img-top img-fluid"
-                                             src="{{asset('storage/blog/'.$blog->image)}}" alt="Blog Post pic"/>
+                                        <img class="card-img-top img-fluid" style="height: 30vh;width: auto" src="{{asset('storage/blog/'.$blog->image)}}" alt="Blog Post pic"/>
                                     </a>
                                     <div class="card-body">
                                         <h4 class="card-title">
@@ -86,31 +85,13 @@
                                         <div class="my-1 py-25">
                                             @forelse($blog->tags as $tag)
                                                 <a href="javascript:void(0);">
-                                                    <div
-                                                        class="badge badge-pill badge-light-{{$color[rand(0,4)]}} mr-50">{{$tag->tag}}</div>
+                                                    <div class="badge badge-pill badge-light-{{$color[rand(0,4)]}} mr-50">{{$tag->tag}}</div>
                                                 </a>
                                             @empty
                                             @endforelse
                                         </div>
                                         <hr/>
                                         <div class="d-flex justify-content-between align-items-center">
-                                            <div class="d-flex align-items-center">
-                                                <a href="javascript:void(0);" wire:click="like({{$blog->id}})" class="mr-50">
-                                                    <i class="{{BlogState\like($blog->id )}} font-medium-5 text-body align-middle"></i>
-                                                </a>
-                                                <a href="javascript:void(0);" wire:click="like({{$blog->id}})">
-                                                    <div class="text-body align-middle">{{$blog->like_count}}</div>
-                                                </a>
-                                            </div>
-
-                                            <div class="mx-2 d-flex align-items-center">
-                                                <a href="javascript:void(0);" class="mr-50" wire:click="unLike({{$blog->id}})">
-                                                    <i class="{{BlogState\unLike($blog->id )}} font-medium-5 text-body align-middle"></i>
-                                                </a>
-                                                <a href="javascript:void(0);" wire:click="unLike({{$blog->id}})">
-                                                    <div class="text-body align-middle">{{$blog->unlike_count}}</div>
-                                                </a>
-                                            </div>
 
                                             <div class="d-flex align-items-center mr-1">
                                                 <a href="javascript:void(0);" class="mr-50">

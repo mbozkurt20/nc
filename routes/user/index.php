@@ -27,6 +27,8 @@ Route::group(['namespace' => '\App\Http\Controllers\User'], function () {
     Route::get('blog/recorded', 'BlogController@recorded')->name('blog.recorded');
     Route::get('blog/show/{slug}', 'BlogController@show')->name('blog.show');
     Route::get('blog/{slug}', 'BlogController@detail')->name('blog.detail');
+    Route::post('blog-comment/{blogId}', 'BlogController@comment')->name('blog.comment');
+    Route::post('blog-comment-reply/', 'BlogController@commentReply')->name('blog.commentReply');
 
     //---------------------------------blog end---------------------------------\\
 

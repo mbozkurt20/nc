@@ -1,17 +1,18 @@
 <?php
 
 namespace App\Models\User\Blog;
-use Carbon\Carbon;
-use App\Models\Blog\Category;
+
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Blog extends Model
 {
     use HasFactory;
 
+    public function comments(){
+        return $this->hasMany(BlogComment::class,'blog_id');
+    }
 
 
     public function tags(){

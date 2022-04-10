@@ -2,9 +2,11 @@
 
 namespace App\Http\Livewire\User;
 
+use App\Models\BlogSave;
 use App\Models\User;
 use App\Models\User\Blog\Blog;
 use App\Models\User\Blog\BlogTags;
+use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
 use Livewire\WithPagination;
 
@@ -17,6 +19,28 @@ class AdultBlog extends Component
 
     use WithPagination;
     protected  $paginationTheme = 'bootstrap';
+
+    public function saved($blogId){
+
+        $authId = Auth::id();
+        if (BlogSave::where('blog_id',$blogId)->where('user_id',$authId)->exists()){
+            $data =  BlogSave::where('blog_id',$blogId)->where('user_id',$authId)->first();
+            $data->delete();
+
+            $blog = Blog::find($blogId);
+            $blog->save_count--;
+            $blog->update();
+        }else{
+            $blogLike = new BlogSave();
+            $blogLike['user_id'] = $authId;
+            $blogLike['blog_id'] = $blogId;
+            $blogLike->save();
+
+            $blog = Blog::find($blogId);
+            $blog->save_count++;
+            $blog->update();
+        }
+    }
 
     public function render()
     {

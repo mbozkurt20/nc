@@ -1,4 +1,4 @@
-@extends('Backend/User/layouts/contentLayoutMaster')
+@extends('user/layouts/contentLayoutMaster')
 @section('content')
     <div class="content-wrapper">
         <div class="content-header row">
@@ -8,7 +8,7 @@
                         <h2 class="content-header-title float-left mb-0">İçerik Detayı</h2>
                         <div class="breadcrumb-wrapper">
                             <ol class="breadcrumb">
-                                <li class="breadcrumb-item"><a href="{{route('user.home')}}">Anasayfa</a>
+                                <li class="breadcrumb-item"><a href="{{route('home')}}">Anasayfa</a>
                                 </li>
                                 <li class="breadcrumb-item active">Detay
                                 </li>
@@ -25,7 +25,7 @@
                     <div class="row">
                         <!-- Blog -->
                         <div class="col-12">
-                            @livewire('show-blog', ['blog' => $blog,'color' => $color])
+                            @livewire('user.show-blog', ['blog' => $blog,'color' => $color])
                         </div>
                         <!--/ Blog -->
 
@@ -82,24 +82,6 @@
                         </div>
                         <!--/ Blog Comment -->
 
-                        <!-- Leave a Blog Comment -->
-                        <div class="col-12 mt-1">
-                            <h6 class="section-label mt-25">Yorum Cevapla</h6>
-                            <div style="height: 500px;overflow-y: scroll">
-                                @forelse($blog->comments as $commentData)
-                                    <div class="card card-body">
-                                        <h6><img style="height: 5vh;width: auto"
-                                                 src="{{$commentData->userData->image != null ? asset('storage/users/'.$commentData->userData->image) : 'https://thumbs.dreamstime.com/b/default-avatar-profile-image-vector-social-media-user-icon-potrait-182347582.jpg'}}"
-                                                 alt=""> {{$commentData->userData->full_name}} <span
-                                                style="float: right!important;"> No: {{$commentData->id}}</span></h6>
-                                        <p>{{$commentData->comment}}</p>
-                                    </div>
-                                @empty
-                                    <p>Yorum Bulunmuyor...</p>
-                                @endforelse
-                            </div>
-                        </div>
-                        <!--/ Leave a Blog Comment -->
                     </div>
                 </div>
                 <!--/ Blog Detail -->
@@ -148,29 +130,6 @@
                         </div>
                     </div>
                     <!--/ Recent Posts -->
-
-                    <!-- Categories -->
-                    <div class="blog-categories mt-3">
-                        <h6 class="section-label">Kategoriler</h6>
-                        <div class="mt-1">
-                            @forelse($categories as $category)
-                                <div class="d-flex justify-content-start align-items-center mb-75">
-                                    <a href="javascript:void(0);" class="mr-75">
-                                        <div class="avatar bg-light-primary rounded">
-                                            <div class="avatar-content">
-                                                <i class="fa fa-{{$category->icon != null ? $category->icon : 'exchange'}} avatar-icon font-medium-1"></i>
-                                            </div>
-                                        </div>
-                                    </a>
-                                    <a href="{{route('category-list',['category', str_replace(" ","-",$category->name)])}}">
-                                        <div class="blog-category-title text-body">{{$category->name}}</div>
-                                    </a>
-                                </div>
-                            @empty
-                            @endforelse
-                        </div>
-                    </div>
-                    <!--/ Categories -->
                 </div>
             </div>
         </div>

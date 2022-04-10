@@ -25,10 +25,9 @@
                                             <div class="media-body">
                                                 <small class="text-muted mr-25"></small>
                                                 <small><a href="javascript:void(0);"
-                                                          class="text-body">{{$result->userData->full_name}}</a></small>
-                                                <span class="text-muted ml-50 mr-25">|</span>
-                                                <small
-                                                    class="text-muted">{{\App\Helpers\systemHelper::timeConvert($result->created_at)}}</small>
+                                                          class="text-body">{{$result->userData->full_name}}</a></small><br>
+                                                <span class="text-muted ml-50 mr-25"> {{\App\Helpers\systemHelper::timeConvert($result->created_at)}}</span>
+                                                <small class="text-muted"></small>
                                             </div>
                                         </div>
                                         <div class="my-1 py-25">
@@ -39,6 +38,19 @@
                                                 </a>
                                             @empty
                                             @endforelse
+                                        </div>
+                                        <div class="d-flex align-items-center mr-1">
+                                            <a href="javascript:void(0);" class="mr-50">
+                                                <i class="fa fa-comments-o font-medium-5 text-body align-middle"></i>
+                                            </a>
+                                            <a href="javascript:void(0);">
+                                                <div class="text-body align-middle">{{$result->comment_count}}</div>
+                                            </a>
+                                        </div>
+                                        <div class="d-flex align-items-center">
+                                            <a title="Kaydet" href="javascript:void(0);" class="mr-50" wire:click="saved({{$result->id}})">
+                                                <i class="{{BlogState\saved($result->id )}} font-medium-5 text-body align-middle"></i>
+                                            </a>
                                         </div>
                                         <hr/>
                                     </div>
@@ -55,8 +67,7 @@
                             <div class="col-md-6 col-12">
                                 <div class="card">
                                     <a target="_blank" href="{{route('blog.detail',$blog->slug)}}">
-                                        <img class="card-img-top img-fluid"
-                                             src="{{asset('storage/blog/'.$blog->image)}}" alt="Blog Post pic"/>
+                                        <img class="card-img-top img-fluid" style="height: 30vh;width: auto"  src="{{asset('storage/blog/'.$blog->image)}}" alt="Blog Post pic"/>
                                     </a>
                                     <div class="card-body">
                                         <h4 class="card-title">
@@ -70,22 +81,33 @@
                                             </div>
                                             <div class="media-body">
                                                 <small class="text-muted mr-25"></small>
-                                                <small><a href="javascript:void(0);"
-                                                          class="text-body">{{$blog->userData->full_name}}</a></small>
-                                                <span class="text-muted ml-50 mr-25">|</span>
-                                                <small
-                                                    class="text-muted">{{\App\Helpers\systemHelper::timeConvert($blog->created_at)}}</small>
+                                                <span><a href="javascript:void(0);" class="text-body">{{$blog->userData->full_name}}</a></span><br>
+                                                <span class="text-muted ml-50 mr-25">{{\App\Helpers\systemHelper::timeConvert($blog->created_at)}}</span>
                                             </div>
                                         </div>
                                         <div class="my-1 py-25">
                                             @forelse($blog->tags as $tag)
                                                 <a href="javascript:void(0);">
-                                                    <div
-                                                        class="badge badge-pill badge-light-{{$color[rand(0,4)]}} mr-50">{{$tag->tag}}</div>
+                                                    <div class="badge badge-pill badge-light-{{$color[rand(0,4)]}} mr-50">{{$tag->tag}}</div>
                                                 </a>
                                             @empty
                                             @endforelse
                                         </div>
+                                       <div class="row">
+                                           <div class="d-flex align-items-center mr-1">
+                                               <a href="javascript:void(0);" class="mr-50">
+                                                   <i class="fa fa-comments-o font-medium-5 text-body align-middle"></i>
+                                               </a>
+                                               <a href="javascript:void(0);">
+                                                   <div class="text-body align-middle">{{$blog->comment_count}}</div>
+                                               </a>
+                                           </div>
+                                           <div class="d-flex align-items-center">
+                                               <a title="Kaydet" href="javascript:void(0);" class="mr-50" wire:click="saved({{$blog->id}})">
+                                                   <i class="{{\BlogState\saved($blog->id )}} font-medium-5 text-body align-middle"></i>
+                                               </a>
+                                           </div>
+                                       </div>
                                     </div>
                                 </div>
                             </div>

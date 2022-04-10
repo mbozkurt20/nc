@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers\User;
 
-use App\CustomClass\MyResponseClass;
 use App\Models\User\Blog\Blog;
+use App\Models\User\Blog\BlogComment;
 use App\Models\User\Blog\BlogTags;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -81,6 +81,8 @@ class BlogController extends Controller
 
         $data['diff'] =  $this->dateDiff($date1,$date2);
 
+        $blog->read_count++;
+        $blog->update();
 
         return view('user.blog.show',compact('blog','color','fourBlogs','data'));
     }
@@ -101,7 +103,6 @@ class BlogController extends Controller
     public function update(Request $request,$blogId)
     {
 
-
         if ($request->tags == null){
             return response()->json('En az bir etiket seçmelisiniz',400);
         }
@@ -121,9 +122,6 @@ class BlogController extends Controller
 
         $blog->update();
 
-
-
-
         foreach ( BlogTags::where('blog_id',$blogId)->get() as $t){
             $t->delete();
         }
@@ -142,9 +140,32 @@ class BlogController extends Controller
         //
     }
 
+    public function comment(Request $request,$id){
+        $user = Auth::user();;
+        $data = new BlogComment();
+        $data['blog_id'] = $id;
+        $data['name'] = $user->full_name;
+        $data['email'] = $user->email;
+        $data['message'] = $request->comment;
+        $data->save();
+        return response()->json($data);
+    }
+
+    public function commentReply(Request $request){
+
+        $data = new BlogComment();
+        $data['blog_id'] = $request->blog_id;
+        $data['top_comment_id'] = $request->post_id;
+        $data['user_id'] = Auth::id();
+        $data['comment'] = $request->message;
+        $data->save();
+        return response()->json($data);
+    }
+
     //-----------------------------------------
     public function detail($id)
     {
+
         $blog = Blog::find($id);
         $userID = Blog::find($id)->userData->id;
         $fourBlogs = Blog::where('id','!=',$id)->where('user_id',$userID)->orderByDesc('created_at')->limit(4)->get();
@@ -155,6 +176,8 @@ class BlogController extends Controller
 
         $data['diff'] =  $this->dateDiff($date1,$date2);
 
+        $blog->read_count++;
+        $blog->update();
 
         return view('user.blog.detail',compact('blog','color','fourBlogs','data'));
     }

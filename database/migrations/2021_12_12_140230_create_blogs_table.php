@@ -22,6 +22,8 @@ class CreateBlogsTable extends Migration
             $table->string('image');
             $table->json('images');
             $table->integer('read_count')->default(0);
+            $table->integer('save_count')->default(0);
+            $table->integer('comment_count')->default(0);
             $table->boolean('active')->default(1);
             $table->integer('status')->default(1); //1 onaylandı - 2 bekliyor - 3 taslak
             $table->timestamps();

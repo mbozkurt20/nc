@@ -2,10 +2,9 @@
 
 namespace App\Http\Livewire\User;
 
-use App\Models\Blog\Blog;
-use App\Models\Blog\BlogLike;
-use App\Models\Blog\BlogSave;
-use App\Models\Blog\BlogUnlike;
+
+use App\Models\BlogSave;
+use App\Models\User\Blog\Blog;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
 use Livewire\WithPagination;
@@ -45,6 +44,6 @@ class Recorded extends Component
 
         $color = ['danger','warning','success','primary','info'];
         $blogs = Blog::where('active',1)->where('status',1)->whereIn('id',$favorites)->orderByDesc('created_at')->limit(1)->paginate(6);
-        return view('livewire.recorded',compact('results','blogs','color'));
+        return view('livewire.user.recorded',compact('results','blogs','color'));
     }
 }

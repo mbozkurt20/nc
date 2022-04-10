@@ -282,6 +282,7 @@
                                             <div class="card-body">
                                                <ul>
                                                    <li> Yetenekler kısmında iş alanınız veya ilgi alanınızda olan bilgilerinizi eklemelisiniz.</li>
+                                                   <br>
                                                    <li>Photoshop bir yetenek başlığın olabilir ve photoshopta neler yapabildiğini kısaca açıklaman bu alan için fazlasıyla yeterli olucaktır.</li>
                                                </ul>
                                             </div>
@@ -361,7 +362,9 @@
                                             <div class="card-body">
                                                 <ul>
                                                     <li>Bu alanda genel olarak sizi temsil eden kısa cümleler yer almaktadır.</li>
+                                                    <br>
                                                     <li>Sizin yetkinlikleriniz, yetenekleriniz nelerdir, karşılama ekranında gösterimi için önem arz etmektedir.</li>
+                                                    <br>
                                                     <li>Tüm alanları siz nasıl kullanıyosunuz, bununla alakalı kısa cümleler yazabilirsiniz.</li>
                                                 </ul>
                                             </div>

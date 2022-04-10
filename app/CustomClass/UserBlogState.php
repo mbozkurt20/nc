@@ -2,15 +2,11 @@
 
 namespace BlogState;
 
-
-
-use App\Models\Blog\BlogLike;
-use App\Models\Blog\BlogSave;
-use App\Models\Blog\BlogUnlike;
+use App\Models\BlogSave;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 
-function like($blogId)
+/*function like($blogId)
 {
     $userId = Auth::id();
     $output = BlogLike::where('user_id',$userId)->where('blog_id',$blogId)->exists() ? 'fa fa-thumbs-up' : 'fa fa-thumbs-o-up';
@@ -22,7 +18,7 @@ function unLike($blogId)
     $userId = Auth::id();
     $output = BlogUnlike::where('user_id',$userId)->where('blog_id',$blogId)->exists() ? 'fa fa-thumbs-down' : 'fa fa-thumbs-o-down';
     return $output;
-}
+}*/
 
 function saved($blogId)
 {

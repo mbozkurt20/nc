@@ -1,4 +1,4 @@
-@extends('Backend/User/layouts/contentLayoutMaster')
+@extends('user/layouts/contentLayoutMaster')
 @section('content')
     <div class="content-wrapper">
         <div class="content-header row">
@@ -8,7 +8,7 @@
                         <h2 class="content-header-title float-left mb-0">Paylaşım Detayı</h2>
                         <div class="breadcrumb-wrapper">
                             <ol class="breadcrumb">
-                                <li class="breadcrumb-item"><a href="{{route('user.home')}}">Anasayfa</a>
+                                <li class="breadcrumb-item"><a href="{{route('home')}}">Anasayfa</a>
                                 </li>
                                 <li class="breadcrumb-item active">{{$blog->title}}
                                 </li>
@@ -25,7 +25,7 @@
                     <div class="row">
                         <!-- Blog -->
                         <div class="col-12">
-                            @livewire('show-blog', ['blog' => $blog,'color' => $color])
+                            @livewire('user.show-blog', ['blog' => $blog,'color' => $color])
                         </div>
                         <!--/ Blog -->
                     </div>
@@ -67,7 +67,7 @@
 
                     <!-- Recent Posts -->
                     <div class="blog-recent-posts mt-3">
-                        <h6 class="section-label">Yazılımcının Diğer Paylaşımları</h6>
+                        <h6 class="section-label">Diğer Paylaşımlar</h6>
                         <div class="mt-75">
                             @forelse($fourBlogs as $row)
                                 <div class="media mb-2">
@@ -89,29 +89,6 @@
                     </div>
                     <!--/ Recent Posts -->
 
-                    <!-- Categories -->
-                    <div class="blog-categories mt-3">
-                        <h6 class="section-label">Kategoriler</h6>
-                        <div class="mt-1">
-                            @forelse($categories as $category)
-                                <div class="d-flex justify-content-start align-items-center mb-75">
-                                    <a href="javascript:void(0);" class="mr-75">
-                                        <div class="avatar bg-light-primary rounded">
-                                            <div class="avatar-content">
-                                                <i class="fa fa-{{$category->icon != null ? $category->icon : 'exchange'}} avatar-icon font-medium-1"></i>
-                                            </div>
-                                        </div>
-                                    </a>
-                                    <a href="{{route('category-list',['category', str_replace(" ","-",$category->name)])}}">
-                                        <div class="blog-category-title text-body">{{$category->name}}</div>
-                                    </a>
-                                </div>
-                            @empty
-                            @endforelse
-                        </div>
-                    </div>
-                    <!--/ Categories -->
-
                 </div>
 
             </div>
@@ -124,24 +101,11 @@
                     data : $('#comment').serialize()
                 }).then(res=>{
                     toastr.success('Yorumunuz Başarıyla Kaydedildi');
+                    document.getElementById('comment').reset()
                     Livewire.emit('comment', {{$blog->id}})
                     console.log(res)
                 }).catch(err=>{
                     console.log({error : err});
-                })
-            }
-
-            function commentReply() {
-                axios({
-                    method: 'post',
-                    url: '{{route('blog.commentReply')}}',
-                    data: $('#reply-form').serialize()
-                }).then(res => {
-                    toastr.success('Cevabınız Başarıyla Kaydedildi');
-                    document.getElementById('reply-form').reset()
-                    console.log(res)
-                }).catch(err => {
-                    console.log({error: err});
                 })
             }
         </script>

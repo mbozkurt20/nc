@@ -1,4 +1,4 @@
-@extends('Backend/User/layouts/contentLayoutMaster')
+@extends('user/layouts/contentLayoutMaster')
 @section('page-style')
 
 @endsection
@@ -22,7 +22,7 @@
         </div>
     </div>
     <div class="card card-body">
-        <livewire:recorded />
+        <livewire:user.recorded />
     </div>
 @endsection
 
