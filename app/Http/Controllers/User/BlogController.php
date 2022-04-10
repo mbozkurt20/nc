@@ -163,13 +163,12 @@ class BlogController extends Controller
     }
 
     //-----------------------------------------
-    public function detail($id)
+    public function detail($slug)
     {
-
-        $blog = Blog::find($id);
-        $userID = Blog::find($id)->userData->id;
-        $fourBlogs = Blog::where('id','!=',$id)->where('user_id',$userID)->orderByDesc('created_at')->limit(4)->get();
-
+        $blog = Blog::where('slug',$slug)->first();
+        $userID = $blog->userData->id;
+        $fourBlogs = Blog::where('slug','!=',$slug)->where('user_id',$userID)->orderByDesc('created_at')->limit(4)->get();
+        $comments = BlogComment::where('blog_id',$blog->id)->where('confirm',true)->get();
         $color = ['danger','warning','success','primary','info'];
         $date1 = date('Y-m-d',strtotime($blog->created_at));
         $date2 = date('Y-m-d',strtotime(Carbon::now()));
@@ -179,7 +178,7 @@ class BlogController extends Controller
         $blog->read_count++;
         $blog->update();
 
-        return view('user.blog.detail',compact('blog','color','fourBlogs','data'));
+        return view('user.blog.detail',compact('blog','color','fourBlogs','data','comments'));
     }
 
     function dateDiff($date1, $date2)

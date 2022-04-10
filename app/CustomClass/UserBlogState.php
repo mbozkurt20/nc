@@ -2,8 +2,8 @@
 
 namespace BlogState;
 
-use App\Models\BlogSave;
 use App\Models\User;
+use App\Models\User\Blog\BlogSave;
 use Illuminate\Support\Facades\Auth;
 
 /*function like($blogId)

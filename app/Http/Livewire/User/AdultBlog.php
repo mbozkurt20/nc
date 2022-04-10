@@ -2,7 +2,7 @@
 
 namespace App\Http\Livewire\User;
 
-use App\Models\BlogSave;
+use App\Models\User\Blog\BlogSave;
 use App\Models\User;
 use App\Models\User\Blog\Blog;
 use App\Models\User\Blog\BlogTags;

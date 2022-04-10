@@ -25,7 +25,7 @@
                     <div class="row">
                         <!-- Blog -->
                         <div class="col-12">
-                            @livewire('user.show-blog', ['blog' => $blog,'color' => $color])
+                            @livewire('user.show-blog', ['blog' => $blog,'color' => $color,'comments' => $comments])
                         </div>
                         <!--/ Blog -->
                     </div>
@@ -101,8 +101,8 @@
                     data : $('#comment').serialize()
                 }).then(res=>{
                     toastr.success('Yorumunuz Başarıyla Kaydedildi');
+                    Livewire.emit('comments', {{$blog->id}})
                     document.getElementById('comment').reset()
-                    Livewire.emit('comment', {{$blog->id}})
                     console.log(res)
                 }).catch(err=>{
                     console.log({error : err});

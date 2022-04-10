@@ -20,6 +20,7 @@ return new class extends Migration
             $table->string('email');
             $table->string('subject')->nullable();
             $table->text('message');
+            $table->boolean('confirm')->default(1);
             $table->timestamps();
             $table->softDeletes();
         });
