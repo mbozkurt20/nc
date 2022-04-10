@@ -20,7 +20,7 @@ class VerificationEmail extends Mailable
     public function build()
     {
         return $this
-            ->subject('Ben Kim Miyim Hesabınızı Doğrulayınız')
+            ->subject('Hesabınızı Doğrulayınız')
             ->to($this->user->email)
             ->view('email.verifyEmail')
             ->with(['user' => $this->user]);

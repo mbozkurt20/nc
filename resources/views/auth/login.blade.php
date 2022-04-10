@@ -162,6 +162,7 @@
             data : $('#registerForm').serialize()
         }).then(res=>{
             toastr.success("Tebrikler! e-postanıza giderek hesabınızı doğrulayınız!")
+            document.getElementById('registerForm').reset()
             setTimeout(()=>{
                document.getElementById('sign-in-btn').click()
             },1000)
