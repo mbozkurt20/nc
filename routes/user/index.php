@@ -21,7 +21,7 @@ Route::group(['namespace' => '\App\Http\Controllers\User'], function () {
     Route::get('blog/edit/{blogId}', 'BlogController@edit')->name('blog.edit');
     Route::post('blog/update/{blogId}', 'BlogController@update')->name('blog.update');
 
-
+    Route::get('blog/recorded', 'BlogController@recorded')->name('blog.recorded');
 
     Route::get('adult/blogs', 'BlogController@recommended')->name('blog.recommended');
     Route::get('blog/recorded', 'BlogController@recorded')->name('blog.recorded');

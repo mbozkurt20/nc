@@ -23,7 +23,8 @@
             left: 0;
             width: 361px;
             height: 99px;
-            border-top: 1px solid #707070;
+            margin-top: 10px;
+            border-top: 2px solid #7367f0;
         }
 
         #menu {
@@ -33,7 +34,7 @@
             width: 60px;
             height: 99px;
             background-color: #ffffff;
-            border-right: 1px solid #707070;
+            border-right: 2px solid #7367f0;
             z-index: 200;
             overflow: hidden;
         }
@@ -110,7 +111,7 @@
             width: 53px;
             height: 53px;
             margin: 5px;
-            border: 1px solid #707070;
+            border: 2px solid #7367f0;
             cursor: pointer;
             border-radius: 10px;
             background-color: #ffdbb4;
@@ -175,15 +176,16 @@
         </div>
     </div>
     <div class="row">
-        <div class="col-12">
-            <div class="card">
-                <div class="card-body">
-                    <div id='avatar'>
+
+        <div class="col-md-12 col-12">
+            <div class="card card-body">
+                <div id='avatar'>
+                    <div id="demo">
                         <svg class="svg" id='hair_back' xmlns='http://www.w3.org/2000/svg'
                              xmlns:xlink='http://www.w3.org/1999/xlink' width='360px' height='360px'
                              viewBox='0 0 360 360' E='xMidYMid meet'>
                             <polygon id='background' fill='#ffffff' points='0,0 360,0 360,360 0,360 '/>
-                            <g class='h_longhair' style='display:;'>
+                            <g class='h_longhair' style='display:none;'>
                                 <path class='tinted' fill='#9a4f2b'
                                       d='M71 174c3,-11 -13,-62 3,-94 17,-35 36,-48 83,-51 34,-3 68,-2 99,16 13,7 21,22 28,35 5,11 8,24 9,36 0,13 -6,24 -6,43 -1,32 39,33 39,62 0,40 -29,40 -28,56 1,20 28,25 28,55 0,11 -10,22 -18,28 -87,0 -174,0 -260,0 -14,-11 -15,-23 -14,-36 3,-18 25,-31 25,-49 0,-11 -25,-20 -25,-54 1,-29 37,-41 37,-47zm126 -85l-1 0c0,0 0,0 0,0l1 0z'/>
                             </g>
@@ -736,60 +738,62 @@
                                       d='M234 136c-4,-5 -10,-8 -17,-8 -6,0 -12,3 -17,8 -4,4 -7,10 -7,16 0,7 3,13 7,17 5,5 11,7 17,7 7,0 13,-2 17,-7 5,-4 7,-10 7,-17 0,-6 -2,-12 -7,-16zm-74 0c-5,-5 -11,-8 -17,-8 -7,0 -13,3 -17,8 -5,4 -7,10 -7,16 0,7 2,13 7,17 4,5 10,7 17,7 6,0 12,-2 17,-7 4,-4 7,-10 7,-17 0,-6 -3,-12 -7,-16z'/>
                             </g>
                         </svg>
-                        <div id='footer'>
-                            <div id='menu' class=''>
-                                <div id='random'
-                                     style='position:absolute;bottom:50px;left:0;width:60px;height:50px;cursor:pointer;background-image:url("{{asset('user/images/IPZeZHl.png')}}");'>
-                                </div>
-                                <div id='menu_lines'
-                                     style='position:absolute;bottom:0;left:0;width:60px;height:50px;cursor:pointer;'>
-                                    <div id='menu1' style='bottom:10px;'></div>
-                                    <div id='menu2' style='bottom:22px;'></div>
-                                    <div id='menu3' style='bottom:34px;'></div>
-                                </div>
-                                <div id='menu_list'>
-                                    <button id='skincolor' class='btn'>TEN RENGİ</button>
-                                    <br>
-                                    <button id='eyes' class='btn'>GÖZLER</button>
-                                    <button id='eyebrows' class='btn'>KAŞLAR</button>
-                                    <br>
-                                    <button id='mouths' class='btn'>AĞIZ</button>
-                                    <br>
-                                    <button id='hairstyles' class='btn'>SAÇ STİLLERİ</button>
-                                    <button id='haircolors' class='btn'>SAÇ RENGİ</button>
-                                    <button id='facialhairs' class='btn'>YÜZ RENGİ</button>
-                                    <br>
-                                    <button id='clothes' class='btn'>KIYAFETLER</button>
-                                    <button id='fabriccolors' class='btn'>KUMAŞ RENGİ</button>
-                                    <br>
-                                    <button id='glasses' class='btn'>GÖZLÜK</button>
-                                    <button id='glassopacity' class='btn'>Cam Opaklığı</button>
-                                    <br>
-                                    <button id='accesories' class='btn'>AKSESUARLAR</button>
-                                    <button id='tattoos' class='btn'>DÖVMELER</button>
-                                    <br>
-                                    <button id='backgroundcolors' class='btn'>ARKA PLAN RENGİ</button>
-                                    <hr>
-                                    <button id='download' class='btn btn-gradient-primary'>AVATAR İNDİR</button>
-                                </div>
+                    </div>
+                    <div id='footer'>
+                        <div id='menu' class=''>
+                            <div id='random'
+                                 style='position:absolute;bottom:50px;left:0;width:60px;height:50px;cursor:pointer;background-image:url("{{asset('user/images/IPZeZHl.png')}}");'>
                             </div>
-                            <div id='options'>
-                                <div id='options_title'>CİLT RENGİ SEÇ</div>
-                                <div id='options_div'>
-                                    <div class='skins' id='s_ffdbb4' style='background-color:#ffdbb4;'></div>
-                                    <div class='skins' id='s_edb98a' style='background-color:#edb98a;'></div>
-                                    <div class='skins' id='s_fd9841' style='background-color:#fd9841;'></div>
-                                    <div class='skins' id='s_fcee93' style='background-color:#fcee93;'></div>
-                                    <div class='skins' id='s_d08b5b' style='background-color:#d08b5b;'></div>
-                                    <div class='skins' id='s_ae5d29' style='background-color:#ae5d29;'></div>
-                                    <div class='skins' id='s_614335' style='background-color:#614335;'></div>
-                                </div>
+                            <div id='menu_lines'
+                                 style='position:absolute;bottom:0;left:0;width:60px;height:50px;cursor:pointer;'>
+                                <div id='menu1' style='bottom:10px;'></div>
+                                <div id='menu2' style='bottom:22px;'></div>
+                                <div id='menu3' style='bottom:34px;'></div>
+                            </div>
+                            <div id='menu_list'>
+                                <button id='skincolor' class='btn'>TEN RENGİ</button>
+                                <br>
+                                <button id='eyes' class='btn'>GÖZLER</button>
+                                <button id='eyebrows' class='btn'>KAŞLAR</button>
+                                <br>
+                                <button id='mouths' class='btn'>AĞIZ</button>
+                                <br>
+                                <button id='hairstyles' class='btn'>SAÇ STİLLERİ</button>
+                                <button id='haircolors' class='btn'>SAÇ RENGİ</button>
+                                <button id='facialhairs' class='btn'>YÜZ RENGİ</button>
+                                <br>
+                                <button id='clothes' class='btn'>KIYAFETLER</button>
+                                <button id='fabriccolors' class='btn'>KUMAŞ RENGİ</button>
+                                <br>
+                                <button id='glasses' class='btn'>GÖZLÜK</button>
+                                <button id='glassopacity' class='btn'>Cam Opaklığı</button>
+                                <br>
+                                <button id='accesories' class='btn'>AKSESUARLAR</button>
+                                <button id='tattoos' class='btn'>DÖVMELER</button>
+                                <br>
+                                <button id='backgroundcolors' class='btn'>ARKA PLAN RENGİ</button>
+                                <hr>
+                                <button onclick="capture()" class='btn btn-gradient-primary'>AVATAR İNDİR</button>
+                            </div>
+                        </div>
+                        <div id='options'>
+                            <div id='options_title'>CİLT RENGİ SEÇ</div>
+                            <div id='options_div'>
+                                <div class='skins' id='s_ffdbb4' style='background-color:#ffdbb4;'></div>
+                                <div class='skins' id='s_edb98a' style='background-color:#edb98a;'></div>
+                                <div class='skins' id='s_fd9841' style='background-color:#fd9841;'></div>
+                                <div class='skins' id='s_fcee93' style='background-color:#fcee93;'></div>
+                                <div class='skins' id='s_d08b5b' style='background-color:#d08b5b;'></div>
+                                <div class='skins' id='s_ae5d29' style='background-color:#ae5d29;'></div>
+                                <div class='skins' id='s_614335' style='background-color:#614335;'></div>
                             </div>
                         </div>
                     </div>
-                    <br>
-                    <br>
                 </div>
+
+
+                <br>
+                <br>
             </div>
         </div>
     </div>
@@ -798,8 +802,19 @@
 
 
 @section('page-script')
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.0.0-rc.5/dist/html2canvas.min.js"></script>
     <script>
+        function capture() {
+            html2canvas(document.getElementById("demo")).then((canvas) => {
+                let a = document.createElement("a");
+                a.download = "ss.png";
+                a.href = canvas.toDataURL("image/png");
+                a.click(); // MAY NOT ALWAYS WORK!
+            });
+        }
+    </script>
 
+    <script>
         var skins = ["ffdbb4", "edb98a", "fd9841", "fcee93", "d08b5b", "ae5d29", "614335"];
         var eyes = ["default", "dizzy", "eyeroll", "happy", "close", "hearts", "side", "wink", "squint", "surprised", "winkwacky", "cry"];
         var eyebrows = ["default", "default2", "raised", "sad", "sad2", "unibrow", "updown", "updown2", "angry", "angry2"];
@@ -1017,7 +1032,7 @@
                 } else {
                     $("#menu").removeClass("active");
                     $("#menu").css({
-                        "border-right": "1px solid #707070"
+                        "border-right": "2px solid #7367F0"
                     });
                     $("#menu").stop().animate({
                         "height": "99px"
@@ -1184,5 +1199,4 @@
         }
 
     </script>
-    <script src='https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js'></script>
 @endsection

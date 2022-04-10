@@ -155,28 +155,28 @@ class HomeController extends Controller
         $authId = Auth::id();
 
         if (!UserAdultInformation::where('user_id', $authId)->exists()) {
-            $about = new UserAdultInformation();
+            $adult = new UserAdultInformation();
         } else {
-            $about = UserAdultInformation::where('user_id', $authId)->first();
+            $adult = UserAdultInformation::where('user_id', $authId)->first();
         }
 
-        $about->user_id = $authId;
-        $about->me = $request->me;
-        $about->about = $request->about;
-        $about->resume = $request->resume;
-        $about->blog = $request->blog;
-        $about->portfolio = $request->portfolio;
-        $about->contact = $request->contact;
-        $about->service = $request->service;
-        $about->map = $request->map;
-        $about->skills = json_encode($request->skills);
+        $adult->user_id = $authId;
+        $adult->me = $request->me;
+        $adult->about = $request->about;
+        $adult->resume = $request->resume;
+        $adult->blog = $request->blog;
+        $adult->portfolio = $request->portfolio;
+        $adult->contact = $request->contact;
+        $adult->service = $request->service;
+        $adult->map = $request->map;
+        $adult->skills = json_encode($request->skills);
 
         if (!UserAdultInformation::where('user_id', $authId)->exists()) {
             if ($request->hasFile('background')) {
                 $image = $request->file('background');
                 $fileName = rand(1111, 9999) . '' . time() . '-' . rand(1000, 9999) . '.' . $image->extension();
                 $image->move(storage_path('app/public/adultInformation'), $fileName);
-                $about->background = $fileName;
+                $adult->background = $fileName;
             } else {
                 return response()->json('Karşılama görseli boş geçilemez', 400);
             }
@@ -185,18 +185,18 @@ class HomeController extends Controller
                 $image = $request->file('background');
                 $fileName = rand(1111, 9999) . '' . time() . '-' . rand(1000, 9999) . '.' . $image->extension();
                 $image->move(storage_path('app/public/adultInformation'), $fileName);
-                $about->background = $fileName;
+                $adult->background = $fileName;
             }
         }
 
-        if (!UserAbout::where('user_id', $authId)->exists()) {
-            $about->save();
+        if (!UserAdultInformation::where('user_id', $authId)->exists()) {
+            $adult->save();
         } else {
-            $about->update();
+            $adult->update();
         }
 
 
-        return response()->json($about, 201);
+        return response()->json($adult, 201);
     }
 
     public function about()

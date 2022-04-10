@@ -35,7 +35,7 @@ $(window).on('load', function () {
   var isRtl = $('html').attr('data-textdirection') === 'rtl';
 
   // On load Toast
-  setTimeout(function () {
+  /*setTimeout(function () {
     toastr['success'](
       'You have successfully logged in to Vuexy. Now you can start to explore!',
       '👋 Welcome John Doe!',
@@ -46,7 +46,7 @@ $(window).on('load', function () {
       }
     );
   }, 2000);
-
+*/
   // Subscribed Gained Chart
   // ----------------------------------
 
