@@ -52,22 +52,8 @@
         <div class="sidebar-detached sidebar-right">
             <div class="sidebar">
                 <div class="blog-sidebar my-2 my-lg-0">
-                    <!-- Search bar -->
-                    <!--div class="blog-search">
-                        <div class="input-group input-group-merge">
-                            <input type="text" class="form-control" placeholder="Search here" />
-                            <div class="input-group-append">
-                                    <span class="input-group-text cursor-pointer">
-                                        <i data-feather="search"></i>
-                                    </span>
-                            </div>
-                        </div>
-                    </div-->
-                    <!--/ Search bar -->
-
-                    <!-- Recent Posts -->
-                    <div class="blog-recent-posts mt-3">
-                        <h6 class="section-label">Diğer Paylaşımlar</h6>
+                    <div class="blog-recent-posts">
+                        <h6 class="section-label">Diğer Kullanıcı Paylaşımları</h6>
                         <div class="mt-75">
                             @forelse($fourBlogs as $row)
                                 <div class="media mb-2">
