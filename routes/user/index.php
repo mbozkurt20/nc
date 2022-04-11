@@ -43,6 +43,7 @@ Route::group(['namespace' => '\App\Http\Controllers\User'], function () {
     Route::get('file/download/{filename}', 'BlogController@download')->name('file.download');
     Route::get('list/{type}/{slug}','BlogController@bloglist')->name('category-list');
 
+    Route::resource('note', 'NoteController');
 
     Route::get('/portfolio/example',[HomeController::class,'example'])->name('portfolio.example');
     Route::get('user/portfolio/resume',[HomeController::class,'resume'])->name('user.resume');

@@ -3,7 +3,7 @@
 return [
     "saved" => "Kaydedilenler",
     "my projects" => "Projelerim",
-    "avatar" => "Avatar Maker",
+    "avatar" => "Avatarını Oluştur",
     "about" => "Hakkımda",
     "example portfolio" => "Örnek Portföy",
     "resume" => "Özgeçmiş",

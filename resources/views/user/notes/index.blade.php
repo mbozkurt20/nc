@@ -27,32 +27,32 @@
         <i data-feather="plus"></i>  Yeni Ekle
     </button>
     <div class="card">
-      <div class="card-body">
-          <!-- user list start -->
-          <section class="app-user-list">
+        <div class="card-body">
+            <!-- users list start -->
+            <section class="app-user-list">
 
-              <div class="card">
-                  <div class="card-datatable">
-                      <table class="invoice-list-table table" id="note">
-                          <thead>
-                          <tr>
-                              <th>#</th>
-                              <th>Başlık</th>
-                              <th>Derece</th>
-                              <th>Durum</th>
-                              <th>Eklenme Tarihi</th>
-                              <th>İşlemler</th>
-                          </tr>
-                          </thead>
-                      </table>
-                  </div>
-              </div>
+                <div class="card">
+                    <div class="card-datatable">
+                        <table class="invoice-list-table table" id="note">
+                            <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Başlık</th>
+                                <th>Derece</th>
+                                <th>Durum</th>
+                                <th>Eklenme Tarihi</th>
+                                <th>İşlemler</th>
+                            </tr>
+                            </thead>
+                        </table>
+                    </div>
+                </div>
 
-              <!-- list section end -->
-          </section>
-      </div>
+                <!-- list section end -->
+            </section>
+        </div>
     </div>
-    <!-- user list ends -->
+    <!-- users list ends -->
 
     <div class="modal modal-slide-in fade" id="working-hours-modal">
         <div class="modal-dialog">
