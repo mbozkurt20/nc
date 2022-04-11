@@ -96,24 +96,9 @@
                     <!-- center profile info section -->
                     <div class="col-lg-6 col-12 order-1 order-lg-2">
                         <!-- post 1 -->
-                        <div class="card">
+                        <div class="card" style="background: black">
                             <div class="card-body">
-                                <div class="d-flex justify-content-start align-items-center mb-1">
-                                    <!-- avatar -->
-                                    <div class="avatar mr-1">
-                                        <img src="{{\App\Helpers\UserHelper::profileImage()}}" alt="avatar img" height="50" width="50" />
-                                    </div>
-                                    <!--/ avatar -->
-                                    <div class="profile-user-info">
-                                        <h6 class="mb-0">Hakkımda</h6>
-                                        <small class="text-muted"></small>
-                                    </div>
-                                </div>
-                                <p class="card-text">
-                                    {{$auth->userDetail->about != null ? $auth->userDetail->about : 'İçerik Bulunmuyor'}}
-                                </p>
-                                <!-- post img -->
-
+                                <iframe  width="470" height="367" src="https://www.youtube.com/embed/4X2shUdambE" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                             </div>
                         </div>
                     </div>
@@ -131,19 +116,19 @@
                                 </div>
                                 <div class="mt-2">
                                     <h5 class="mb-50 ">Twitter:</h5>
-                                    <p class="card-text mb-0"><a target="_blank" class="btn btn-gradient-{{$auth->userDetail->twitter != null ? 'primary fa fa-check-circle' : 'danger'}} btn-sm"  href="{{$auth->userDetail->twitter}}"><i class="fa fa-{{$auth->userDetail->twitter != null ? 'check-circle' : 'circle-exclamation'}}"></i> Twitter</a></p>
+                                    <p class="card-text mb-0"><a target="_blank" class="btn btn-gradient-{{$auth->userDetail->twitter != null ? 'success' : 'danger'}} btn-sm"  href="{{$auth->userDetail->twitter}}"><i class="fa fa-{{$auth->userDetail->twitter != null ? 'check-circle' : 'circle-exclamation'}}"></i> Twitter</a></p>
                                 </div>
                                 <div class="mt-2">
                                     <h5 class="mb-50">Linkedln:</h5>
-                                    <p class="card-text mb-0"><a target="_blank" class="btn btn-gradient-{{$auth->userDetail->linkedin != null ? 'primary fa fa-check-circle' : 'danger'}} btn-sm" href="{{$auth->userDetail->linkedin}}"><i class="fa fa-{{$auth->userDetail->linkedin != null ? 'check-circle' : 'circle-exclamation'}}"></i> Linkedln </a></p>
+                                    <p class="card-text mb-0"><a target="_blank" class="btn btn-gradient-{{$auth->userDetail->linkedin != null ? 'success' : 'danger'}} btn-sm" href="{{$auth->userDetail->linkedin}}"><i class="fa fa-{{$auth->userDetail->linkedin != null ? 'check-circle' : 'circle-exclamation'}}"></i> Linkedln </a></p>
                                 </div>
                                 <div class="mt-2">
                                     <h5 class="mb-50">Facebook:</h5>
-                                    <p class="card-text mb-0"><a target="_blank" class="btn btn-gradient-{{$auth->userDetail->facebook != null ? 'primary fa fa-check-circle' : 'danger'}} btn-sm" href="{{$auth->userDetail->facebook}}"><i class="fa fa-{{$auth->userDetail->facebook != null ? 'check-circle' : 'circle-exclamation'}}"></i> Facebook</a></p>
+                                    <p class="card-text mb-0"><a target="_blank" class="btn btn-gradient-{{$auth->userDetail->facebook != null ? 'success' : 'danger'}} btn-sm" href="{{$auth->userDetail->facebook}}"><i class="fa fa-{{$auth->userDetail->facebook != null ? 'check-circle' : 'circle-exclamation'}}"></i> Facebook</a></p>
                                 </div>
                                 <div class="mt-2">
                                     <h5 class="mb-50">Medium:</h5>
-                                    <p class="card-text mb-0"><a target="_blank" class="btn btn-gradient-{{$auth->userDetail->medium != null ? 'primary fa fa-check-circle' : 'danger'}} btn-sm" href="{{$auth->userDetail->medium}}"><i class="fa fa-{{$auth->userDetail->medium != null ? 'check-circle' : 'circle-exclamation'}}"></i> Medium</a></p>
+                                    <p class="card-text mb-0"><a target="_blank" class="btn btn-gradient-{{$auth->userDetail->medium != null ? 'success' : 'danger'}} btn-sm" href="{{$auth->userDetail->medium}}"><i class="fa fa-{{$auth->userDetail->medium != null ? 'check-circle' : 'circle-exclamation'}}"></i> Medium</a></p>
                                 </div>
                             </div>
                         </div>

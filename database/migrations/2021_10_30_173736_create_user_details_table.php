@@ -24,6 +24,8 @@ class CreateUserDetailsTable extends Migration
             $table->string('ip_address')->nullable();
             $table->string('instagram')->nullable();
             $table->string('facebook')->nullable();
+            $table->string('medium')->nullable();
+            $table->string('github')->nullable();
             $table->string('twitter')->nullable();
             $table->text('linkedin')->nullable();
             $table->longText('about')->nullable();

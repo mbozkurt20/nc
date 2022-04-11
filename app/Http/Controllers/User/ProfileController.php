@@ -112,6 +112,8 @@ class ProfileController extends Controller
                 $userDetail->facebook = $request->facebook;
                 $userDetail->linkedin = $request->linkedin;
                 $userDetail->twitter = $request->twitter;
+                $userDetail->medium = $request->medium;
+                $userDetail->github = $request->github;
                 $userDetail->update();
                 break;
 

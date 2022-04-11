@@ -150,7 +150,6 @@
                                 <!--/ general tab -->
 
 
-
                                 <div role="tabpanel" class="tab-pane" id="personel-data-vertical-general-sosyal"
                                      aria-labelledby="account-pill-general-sosyal" aria-expanded="true">
                                     <!-- form -->
@@ -169,24 +168,26 @@
                                                         </span>
                                                         </div>
                                                         <input id="instagram-input" name="instagram"
-                                                               {{old('instagram')}} type="text" class="form-control"
+                                                               {{old('instagram')}} type="url" class="form-control"
                                                                value="{{isset(auth()->user()->userDetail->instagram) ? auth()->user()->userDetail->instagram : '' }}"
                                                                placeholder="https://www.instagram.com/"
                                                                aria-describedby="basic-addon5"/>
                                                     </div>
-                                                    <label for="twitter-input">Twitter</label>
-                                                    <div class="input-group input-group-merge">
-                                                        <div class="input-group-prepend">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6 col-sm-8">
+                                                <label for="twitter-input">Twitter</label>
+                                                <div class="input-group input-group-merge">
+                                                    <div class="input-group-prepend">
                                                         <span class="input-group-text" id="basic-addon3">
                                                             <i class="fa fa-twitter font-medium-2"></i>
                                                         </span>
-                                                        </div>
-                                                        <input name="twitter" {{old('twitter')}} id="twitter-input"
-                                                               type="text" class="form-control"
-                                                               value="{{isset(auth()->user()->userDetail->twitter) ? auth()->user()->userDetail->twitter : ''}}"
-                                                               placeholder="https://www.twitter.com/"
-                                                               aria-describedby="basic-addon3"/>
                                                     </div>
+                                                    <input name="twitter" {{old('twitter')}} id="twitter-input"
+                                                           type="url" class="form-control"
+                                                           value="{{isset(auth()->user()->userDetail->twitter) ? auth()->user()->userDetail->twitter : ''}}"
+                                                           placeholder="https://www.twitter.com/"
+                                                           aria-describedby="basic-addon3"/>
                                                 </div>
                                             </div>
                                             <div class="col-md-6 col-sm-8">
@@ -198,11 +199,13 @@
                                                         </span>
                                                     </div>
                                                     <input id="facebook-input" name="facebook"
-                                                           {{old('facebook')}} type="text" class="form-control"
+                                                           {{old('facebook')}} type="url" class="form-control"
                                                            value="{{isset(auth()->user()->userDetail->facebook) ? auth()->user()->userDetail->facebook : ''}}"
                                                            placeholder="https://www.facebook.com/"
                                                            aria-describedby="basic-addon4"/>
                                                 </div>
+                                            </div>
+                                            <div class="col-md-6 col-sm-8">
                                                 <div class="form-group">
                                                     <label for="linkedin-input">Linkedin</label>
                                                     <div class="input-group input-group-merge">
@@ -212,7 +215,7 @@
                                                         </span>
                                                         </div>
                                                         <input name="linkedin" {{old('linkedin')}} id="linkedin-input"
-                                                               type="text" class="form-control"
+                                                               type="url" class="form-control"
                                                                value="{{isset(auth()->user()->userDetail->linkedin) ? auth()->user()->userDetail->linkedin : ''}}"
                                                                placeholder="https://www.twitter.com/"
                                                                aria-describedby="basic-addon3"/>
@@ -227,10 +230,25 @@
                                                             <i class="fa fa-medium font-medium-2"></i>
                                                         </span>
                                                     </div>
-                                                    <input id="Medium-input" name="medium" {{old('medium')}} type="text"
+                                                    <input id="Medium-input" name="medium" {{old('medium')}} type="url"
                                                            class="form-control"
                                                            value="{{isset(auth()->user()->userDetail->medium) ? auth()->user()->userDetail->medium : ''}}"
                                                            placeholder="https://www.medium.com/"
+                                                           aria-describedby="basic-addon4"/>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6 col-sm-8">
+                                                <label for="Github-input">Github</label>
+                                                <div class="input-group input-group-merge">
+                                                    <div class="input-group-prepend">
+                                                        <span class="input-group-text" id="basic-addon4">
+                                                            <i class="fa fa-github font-medium-2"></i>
+                                                        </span>
+                                                    </div>
+                                                    <input id="Github-input" name="github" {{old('github')}} type="url"
+                                                           class="form-control"
+                                                           value="{{isset(auth()->user()->userDetail->github) ? auth()->user()->userDetail->github : ''}}"
+                                                           placeholder="https://www.github.com/"
                                                            aria-describedby="basic-addon4"/>
                                                 </div>
                                             </div>
