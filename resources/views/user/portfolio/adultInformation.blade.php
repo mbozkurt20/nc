@@ -74,7 +74,7 @@
                                             <div class="border rounded p-2">
                                                 <h4 class="mb-1">Karşılama Görseli</h4>
                                                 <div class="media flex-column flex-md-row">
-                                                    <img src="{{$auth->adult ? asset('storage/adultInformation/'.$auth->adult->background) :  asset('user/images/pages/d3464a4351fdf340ccb6bb37c281381a.gif')}}"
+                                                    <img src="{{$auth->adult ? asset('storage/adultInformation/'.$auth->adult->background) :  asset('user/images/380520eng.png')}}"
                                                          id="blog-feature-image" class="rounded mr-2 mb-1 mb-md-0"
                                                          width="170" height="110" alt="Blog Featured Image"/>
                                                     <div class="media-body">

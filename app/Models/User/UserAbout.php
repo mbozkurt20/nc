@@ -9,5 +9,5 @@ class UserAbout extends Model
 {
     use HasFactory;
 
-    protected $table = 'user_details';
+    protected $table = 'user_abouts';
 }

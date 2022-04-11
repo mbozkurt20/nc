@@ -112,7 +112,7 @@
                                             <div class="border rounded p-2">
                                                 <h4 class="mb-1">Hakkımda Görseli </h4>
                                                 <div class="media flex-column flex-md-row">
-                                                    <img src="{{$auth->about ? asset('storage/about/'.$auth->about->image) : asset('user/images/pages/d3464a4351fdf340ccb6bb37c281381a.gif')}}"
+                                                    <img src="{{$auth->about ? asset('storage/about/'.$auth->about->image) : asset('user/images/images.jpg')}}"
                                                         id="blog-feature-image" class="rounded mr-2 mb-1 mb-md-0"
                                                         width="170" height="110" alt="Blog Featured Image"/>
                                                     <div class="media-body">
@@ -161,7 +161,7 @@
                                                             <div class="card-body">
                                                                <div class="invoice-repeater">
                                                                    <div data-repeater-list="skills">
-                                                                       @if($auth->about)
+                                                                       @if(isset($auth->about))
                                                                            @foreach(json_decode($auth->about->skills) as $skill)
                                                                                <div data-repeater-item>
                                                                                    <div class="row d-flex align-items-end">
@@ -169,7 +169,7 @@
                                                                                            <div class="form-group">
                                                                                                <label for="itemname">Alan</label>
                                                                                                <input value="{{$skill->alan}}" name="alan" type="text" class="form-control" id="itemname" aria-describedby="itemname"
-                                                                                                      placeholder="Html,JS,Css vs."/>
+                                                                                                      placeholder="Html, çizim, ekonomi vs."/>
                                                                                            </div>
                                                                                        </div>
 
@@ -203,7 +203,7 @@
                                                                                        <div class="form-group">
                                                                                            <label for="itemname">Alan</label>
                                                                                            <input name="alan" type="text" class="form-control" id="itemname" aria-describedby="itemname"
-                                                                                                  placeholder="Html,JS,Css vs."/>
+                                                                                                  placeholder="Html, ekonomi, çizim vs."/>
                                                                                        </div>
                                                                                    </div>
 

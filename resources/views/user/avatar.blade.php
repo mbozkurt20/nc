@@ -24,7 +24,7 @@
             width: 361px;
             height: 99px;
             margin-top: 10px;
-            border-top: 2px solid #7367f0;
+
         }
 
         #menu {
@@ -34,7 +34,6 @@
             width: 60px;
             height: 99px;
             background-color: #ffffff;
-            border-right: 2px solid #7367f0;
             z-index: 200;
             overflow: hidden;
         }

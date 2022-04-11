@@ -10,7 +10,6 @@ use App\Models\User\UserDetail;
 use App\Models\User\UserProject;
 use App\Models\User\UserResume;
 use App\Models\User\UserService;
-use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -54,7 +53,7 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
     ];
 
-    public function about()
+    public function aboutMe()
     {
         return $this->hasOne(UserAbout::class,'user_id');
     }
