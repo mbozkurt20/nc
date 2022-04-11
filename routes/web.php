@@ -46,3 +46,4 @@ Route::post('/blog/comment/',[UiController::class,'blogComment'])->name('ui.blog
 
 
 
+

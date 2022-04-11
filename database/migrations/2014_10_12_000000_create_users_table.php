@@ -30,7 +30,7 @@ class CreateUsersTable extends Migration
             $table->boolean('freeze')->default(false);
             $table->rememberToken();
             $table->bigInteger('google_id')->nullable();
-            $table->string('email_verification_token');
+            $table->string('email_verification_token')->nullable();
             $table->timestamps();
             $table->softDeletes();
         });

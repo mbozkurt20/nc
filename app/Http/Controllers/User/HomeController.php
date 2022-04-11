@@ -46,94 +46,128 @@ class HomeController extends Controller
     public function projectSave(Request $request)
     {
 
+        $validator = Validator::make($request->all(),[
+           'client' => 'required',
+           'date' => 'required',
+           'category' => 'required',
+           'domain' => 'required',
+        ]);
+
+        if ($validator->fails()){
+            $messages = $validator->messages();
+            $errors = $messages->all();
+            return response()->json($errors,400);
+        }
+
         $authId = Auth::id();
 
-        if (!UserProject::where('user_id', $authId)->exists()) {
-            $userProject = new UserProject();
-        } else {
-            $userProject = UserProject::where('user_id', $authId)->first();
-        }
-
+        $userProject = new UserProject();
         $userProject->user_id = $authId;
-        $projects = $request->projects;
+        $userProject->category = $request->category;
+        $userProject->domain = $request->domain;
+        $userProject->date = $request->date;
+        $userProject->client = $request->client;
+        $userProject->description = $request->description;
+        $userProject->url = $request->url;
 
-        $data = [];
-        if ($projects != null){
-            foreach ($projects as $project) {
-                if (!UserProject::where('user_id', $authId)->exists()) {
-                    if (isset($project['image']) && $project['image'] != null) {
-                        $image = $project['image'];
-                        $imageName = substr(Str::slug($image), 0, 4) . '-' . time() . '.' . $image->extension();
-                        $image->move(storage_path('app/public/projects'), $imageName);
-                    } else {
-                        return response()->json('Ana görsel boş geçilemez', 400);
-                    }
-                } else {
-                    if ($request->image != null){
-                        if (isset($project['image']) && $project['image'] != null) {
-                            $image = $project['image'];
-                            $imageName = substr(Str::slug($image), 0, 4) . '-' . time() . '.' . $image->extension();
-                            $image->move(storage_path('app/public/projects'), $imageName);
-                        }
-                    }else{
-                        $imageName = 2;
-                    }
-                }
-
-                if (!UserProject::where('user_id', $authId)->exists()) {
-                    if (isset($project['images']) && $project['images'] != null) {
-                        $images = [];
-                        foreach ($project['images'] as $img) {
-                            $imgName = substr(Str::slug($img->getClientOriginalName()), 0, 4) . '-' . time() . '.' . $img->extension();
-                            $img->move(storage_path('app/public/projects'), $imgName);
-                            array_push($images, $imgName);
-                        }
-                    } else {
-                        return response()->json('Ana görsel boş geçilemez', 400);
-                    }
-                } else {
-                    if (isset($project['images']) && $project['images'] != null) {
-                        $images = [];
-                        foreach ($project['images'] as $img) {
-                            $imgName = substr(Str::slug($img->getClientOriginalName()), 0, 4) . '-' . time() . '.' . $img->extension();
-                            $img->move(storage_path('app/public/projects'), $imgName);
-                            array_push($images, $imgName);
-                        }
-                    }
-                }
-
-                $item = [
-                    'category' => $project['category'],
-                    'domain' => $project['domain'],
-                    'date' => $project['date'],
-                    'client' => $project['client'],
-                    'url' => $project['url'],
-                    'description' => $project['description'],
-                    'image' => $imageName,
-                    'images' => json_encode($images),
-                ];
-
-                array_push($data, $item);
-            }
-        }else{
-            if (UserProject::where('user_id',$authId)->exists()){
-                UserProject::where('user_id',$authId)->first()->delete();
-            }else{
-                return response()->json('Kaydedlecek bir değişiklik bulunmuyor',400);
-            }
-
-        }
-
-        $userProject->projects = json_encode($data);
-
-        if (!UserProject::where('user_id', $authId)->exists()) {
-            $userProject->save();
+        if ($request->hasFile('image')) {
+            $image = $request->image;
+            $imageName = substr(Str::slug($image), 0, 4) . '-' . time() . '.' . $image->extension();
+            $image->move(storage_path('app/public/projects'), $imageName);
+            $userProject->image = $imageName;
         } else {
-            $userProject->update();
+            return response()->json('Proje vitrin görseli boş geçilemez', 400);
         }
+        if ($request->hasFile('images')) {
+            $images = [];
+            foreach ($request->images as $img) {
+                $imgName = substr(Str::slug($img->getClientOriginalName()), 0, 4) . '-' . time() . '.' . $img->extension();
+                $img->move(storage_path('app/public/projects'), $imgName);
+                array_push($images, $imgName);
+            }
+
+            $userProject->images = json_encode($images);
+
+        } else {
+            return response()->json('Proje görselleri boş geçilemez', 400);
+        }
+
+        $userProject->save();
 
         return response()->json($userProject, 201);
     }
+
+    public function projectEdit($projectId)
+    {
+        $project = UserProject::find($projectId);
+        return view('user/portfolio/project/edit',compact('project'));
+    }
+
+    public function projectShow($projectId)
+    {
+        $project = UserProject::find($projectId);
+        return view('user/portfolio/project/show',compact('project'));
+    }
+
+
+    public function projectUpdate(Request $request,$projectId)
+    {
+
+        $emp = UserProject::find($projectId);
+
+        $validator = Validator::make($request->all(),[
+            'client' => 'required',
+            'date' => 'required',
+            'category' => 'required',
+            'domain' => 'required',
+        ]);
+
+        if ($validator->fails()){
+            $messages = $validator->messages();
+            $errors = $messages->all();
+            return response()->json($errors,400);
+        }
+
+        $authId = Auth::id();
+        $userProject =  UserProject::find($projectId);
+        $userProject->user_id = $authId;
+        $userProject->category = $request->category;
+        $userProject->domain = $request->domain;
+        $userProject->date = $request->date;
+        $userProject->client = $request->client;
+        $userProject->description = $request->description;
+        $userProject->url = $request->url;
+
+
+        if ($request->hasFile('image')) {
+            $image = $request->image;
+            $imageName = substr(Str::slug($image), 0, 4) . '-' . time() . '.' . $image->extension();
+            $image->move(storage_path('app/public/projects'), $imageName);
+            $userProject->image = $imageName;
+        } else {
+            $userProject->image = $emp->image;
+        }
+
+
+        if ($request->hasFile('images')) {
+            $images = [];
+            foreach ($request->images as $img) {
+                $imgName = substr(Str::slug($img->getClientOriginalName()), 0, 4) . '-' . time() . '.' . $img->extension();
+                $img->move(storage_path('app/public/projects'), $imgName);
+                array_push($images, $imgName);
+            }
+
+            $userProject->images = json_encode($images);
+
+        } else {
+            $userProject->images = $emp->images;
+        }
+
+        $userProject->update();
+
+        return response()->json($userProject, 201);
+    }
+
 
     public function adultInformation()
     {

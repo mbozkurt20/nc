@@ -16,7 +16,15 @@ return new class extends Migration
         Schema::create('user_projects', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained('users');
-            $table->json('projects');
+            $table->string('category');
+            $table->string('domain');
+            $table->string('date');
+            $table->string('url')->nullable();
+            $table->string('client');
+            $table->string('image');
+            $table->text('description');
+            $table->json('images');
+            $table->boolean('status')->default(true);
             $table->timestamps();
             $table->softDeletes();
         });

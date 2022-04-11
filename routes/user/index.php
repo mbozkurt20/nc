@@ -58,5 +58,8 @@ Route::group(['namespace' => '\App\Http\Controllers\User'], function () {
     Route::post('portfolio/adult-information/save',[HomeController::class,'adultSave'])->name('user.adultInformation.save');
 
     Route::get('portfolio/projects',[HomeController::class,'project'])->name('user.projects');
+    Route::get('portfolio/project/edit/{id}',[HomeController::class,'projectEdit'])->name('user.project.edit');
+    Route::get('portfolio/project/show/{id}',[HomeController::class,'projectShow'])->name('user.project.show');
     Route::post('portfolio/project/save',[HomeController::class,'projectSave'])->name('user.project.save');
+    Route::post('portfolio/project/update/{id}',[HomeController::class,'projectUpdate'])->name('user.project.update');
 });

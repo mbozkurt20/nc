@@ -129,7 +129,7 @@
                     '<"col-sm-12 col-md-6"p>' +
                     '>',
                 language: {
-                    url: "/users/vendors/js/tables/datatable/Turkish.json"
+                    url: "/user/vendors/js/tables/datatable/Turkish.json"
                 },
                 // Buttons with Dropdown
                 buttons: [

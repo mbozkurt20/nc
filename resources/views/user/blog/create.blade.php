@@ -132,11 +132,11 @@
     </div>
 @endsection
 
-@section('vendor-script')
-    <script src="{{asset('user/vendors/js/editors/quill/quill.min.js')}}"></script>
-    <script src="{{asset('user/vendors/js/vendors.min.js')}}"></script>
+    @section('vendor-script')
+        <script src="{{asset('user/vendors/js/editors/quill/quill.min.js')}}"></script>
+        <script src="{{asset('user/vendors/js/vendors.min.js')}}"></script>
 
-@endsection
+    @endsection
 
 @section('page-script')
     <script src="{{asset('user/vendors/js/forms/select/select2.full.min.js')}}"></script>

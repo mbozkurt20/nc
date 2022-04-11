@@ -8,6 +8,7 @@ use App\Models\User\Blog\Blog;
 use App\Models\User\Note;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use SebastianBergmann\CodeCoverage\Report\Xml\Project;
 use Yajra\DataTables\Facades\DataTables;
 
 
@@ -45,6 +46,20 @@ class DatatableController extends Controller
                     return route('user.blog.show', $blog->slug);
                 })->addColumn('editLink',function ($blog){
                         return route('user.blog.edit', $blog->id);
+                    })
+                    ->toJson();
+
+                break;
+
+            case 'projects' :
+
+                $projects = User\UserProject::where('user_id',Auth::id());
+
+                return DataTables::eloquent($projects)
+                    ->addColumn('showLink',function ($project){
+                        return route('user.project.show', $project->id);
+                    })->addColumn('editLink',function ($project){
+                        return route('user.project.edit', $project->id);
                     })
                     ->toJson();
 
