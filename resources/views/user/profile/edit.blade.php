@@ -138,6 +138,20 @@
                                                     </select>
                                                 </div>
                                             </div>
+                                            <div class="col-12 col-sm-6">
+                                                <div class="form-group">
+                                                    <label for="account-location">Lokasyon</label>
+                                                    <select class="form-control" id="account-job" name="location" id="">
+                                                        @foreach(\font\cities() as $city)
+                                                            @if($city == auth()->user()->city)
+                                                                <option selected value="{{$city}}">{{$city}}</option>
+                                                            @else
+                                                                <option value="{{$city}}">{{$city}}</option>
+                                                            @endif
+                                                        @endforeach
+                                                    </select>
+                                                </div>
+                                            </div>
                                             <div class="col-12">
                                                 <button type="submit" class="btn btn-primary mt-2 mr-1"
                                                         onclick="$.ajaxUpdate('#account-update',0)">Güncelle

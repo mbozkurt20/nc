@@ -64,6 +64,7 @@ class HomeController extends Controller
         $userProject = new UserProject();
         $userProject->user_id = $authId;
         $userProject->category = $request->category;
+        $userProject->slug = Str::slug($request->category);
         $userProject->domain = $request->domain;
         $userProject->date = $request->date;
         $userProject->client = $request->client;
@@ -132,6 +133,7 @@ class HomeController extends Controller
         $userProject =  UserProject::find($projectId);
         $userProject->user_id = $authId;
         $userProject->category = $request->category;
+        $userProject->slug = $emp->slug;
         $userProject->domain = $request->domain;
         $userProject->date = $request->date;
         $userProject->client = $request->client;

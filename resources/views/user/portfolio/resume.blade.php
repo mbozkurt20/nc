@@ -3,7 +3,6 @@
 @section('page-style')
     <link rel="stylesheet" type="text/css" href=".{{asset('user/css/pages/page-blog.css')}}">
     <link rel="stylesheet" href="{{asset('user/vendors/css/pickers/flatpickr/flatpickr.min.css')}}">
-    <link href="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote.min.css" rel="stylesheet">
 @endsection
 
 @section('content')
@@ -52,7 +51,7 @@
                                         <div class="col-md-12 col-sm-12">
                                             <div class="form-group mb-2">
                                                 <label for="blog-edit-title">Özgeçmiş</label>
-                                                <textarea id="summernote" class="form-control" name="resume" cols="30"
+                                                <textarea class="form-control" name="resume" cols="30"
                                                           rows="10">{{$auth->resume ? $auth->resume->resume : ''}}</textarea>
                                             </div>
                                         </div>
@@ -449,5 +448,5 @@
             });
         });
     </script>
-    <script src="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote.min.js">
+
 @endsection

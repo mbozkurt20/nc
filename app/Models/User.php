@@ -53,7 +53,7 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
     ];
 
-    public function aboutMe()
+    public function about()
     {
         return $this->hasOne(UserAbout::class,'user_id');
     }
@@ -75,7 +75,7 @@ class User extends Authenticatable
 
     public function projects()
     {
-        return $this->hasOne(UserProject::class,'user_id');
+        return $this->hasMany(UserProject::class,'user_id')->where('status',true);
     }
 
     public function userDetail()

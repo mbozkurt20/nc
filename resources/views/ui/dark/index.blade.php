@@ -70,9 +70,9 @@
                             <div class="col-md-6 d-md-flex align-items-md-stretch">
                                 <div class="count-box">
                                     <i class="fas fa-smile" style="color: #20b38e;"></i>
-                                    <span data-purecounter-start="0" data-purecounter-end="232" data-purecounter-duration="1"
+                                    <span data-purecounter-start="0" data-purecounter-end="{{isset($user->about) ? $user->about->reference : ''}}" data-purecounter-duration="1"
                                           class="purecounter"></span>
-                                    <p><strong>Happy Clients</strong> Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                                    <p><strong>Referanslar,</strong> destekleyen veya yapılan işlerden mutlu dönüş alınan müşteri sayısı
                                     </p>
                                 </div>
                             </div>
@@ -80,10 +80,9 @@
                             <div class="col-md-6 d-md-flex align-items-md-stretch">
                                 <div class="count-box">
                                     <i class="fas fa-folder-open" style="color:#8a1ac2;"></i>
-                                    <span data-purecounter-start="0" data-purecounter-end="521" data-purecounter-duration="1"
+                                    <span data-purecounter-start="0" data-purecounter-end="{{isset($user->about) ? $user->about->project : ''}}" data-purecounter-duration="1"
                                           class="purecounter"></span>
-                                    <p><strong>Projects</strong> Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                                        tan
+                                    <p><strong>Projeler,</strong> Ortaya çıkarılan veya gerçekleştirilen proje sayısı
                                     </p>
                                 </div>
                             </div>
@@ -91,9 +90,9 @@
                             <div class="col-md-6 d-md-flex align-items-md-stretch">
                                 <div class="count-box">
                                     <i class="fas fa-clock" style="color: #2cbdee;"></i>
-                                    <span data-purecounter-start="0" data-purecounter-end="18" data-purecounter-duration="1"
+                                    <span data-purecounter-start="0" data-purecounter-end="{{isset($user->about) ? $user->about->year : ''}}" data-purecounter-duration="1"
                                           class="purecounter"></span>
-                                    <p><strong>Years of experience</strong> Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                                    <p><strong>Deneyim,</strong> Alanında geçirdiği yıl bazında toplam deneyim süresi
                                     </p>
                                 </div>
                             </div>
@@ -101,9 +100,9 @@
                             <div class="col-md-6 d-md-flex align-items-md-stretch">
                                 <div class="count-box">
                                     <i class="fas fa-award" style="color: #ffb459;"></i>
-                                    <span data-purecounter-start="0" data-purecounter-end="16" data-purecounter-duration="1"
+                                    <span data-purecounter-start="0" data-purecounter-end="{{isset($user->about) ? $user->about->awards : ''}}" data-purecounter-duration="1"
                                           class="purecounter"></span>
-                                    <p><strong>Awards</strong> Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                                    <p><strong>Ödüller, </strong> Projelerden veya katılınan seminerlerden alınan ödüller sayısı
                                     </p>
                                 </div>
                             </div>
@@ -136,70 +135,61 @@
                 <div class="section-title wow fadeInDown animated" data-wow-duration="2s">
                     <span>Özgeçmiş</span>
                     <h2>Özgeçmiş</h2>
-                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+                    <p>{{$user->adult != null ? $user->adult->resume : ''}}</p>
                 </div>
                 <div class="row">
                     <div class="col-lg-6 wow bounceInLeft animated" data-wow-duration="2s">
                         <h3 class="resume-title">Özet</h3>
                         <div class="resume-item pb-0">
-                            <h4>Alice Barkley</h4>
-                            <p><em>Innovative and deadline-driven Graphic Designer with 3+ years of experience designing and
-                                    developing user-centered digital/print marketing material from initial concept to final, polished
-                                    deliverable.</em></p>
+                            <h4>{{$user->full_name}}</h4>
+                            <p><em style="color: #888888!important;"> {!! $user->resume != null ? $user->resume->resume : '' !!}</em></p>
                             <ul>
-                                <li>Portland par 127,Orlando, FL</li>
-                                <li>(123) 456-7891</li>
-                                <li>info@example.com</li>
+                                <li>{{$user->location}}</li>
+                                <li>{{$user->phone}}</li>
+                                <li>{{$user->email}}</li>
                             </ul>
                         </div>
                         <h3 class="resume-title">Eğitim</h3>
-                        <div class="resume-item">
-                            <h4>Master of Fine Arts &amp; Graphic Design</h4>
-                            <h5>2015 - 2016</h5>
-                            <p><em>Rochester Institute of Technology, Rochester, NY</em></p>
-                            <p>Qui deserunt veniam. Et sed aliquam labore tempore sed quisquam iusto autem sit. Ea vero voluptatum
-                                qui
-                                ut dignissimos deleniti nerada porti sand markend</p>
-                        </div>
-                        <div class="resume-item">
-                            <h4>Bachelor of Fine Arts &amp; Graphic Design</h4>
-                            <h5>2010 - 2014</h5>
-                            <p><em>Rochester Institute of Technology, Rochester, NY</em></p>
-                            <p>Quia nobis sequi est occaecati aut. Repudiandae et iusto quae reiciendis et quis Eius vel ratione
-                                eius
-                                unde vitae rerum voluptates asperiores voluptatem Earum molestiae consequatur neque etlon sader mart
-                                dila</p>
-                        </div>
+                        @if($user->resume != null)
+                            @forelse(json_decode($user->resume->education) as $education)
+                                <div class="resume-item">
+                                    <h4>{{$education->education}}</h4>
+                                    <h5>{{$education->edutime}}</h5>
+                                    <p><em>{{$education->educity}}</em></p>
+                                    <p>{{$education->edudetail}}</p>
+                                </div>
+                            @empty
+                                <div class="resume-item">
+                                    <h4>Eğitim Bilgisi Bulunmamaktadır.</h4>
+                                </div>
+                            @endforelse
+                        @else
+                            <div class="resume-item">
+                                <h4>Eğitim Bilgisi Bulunmamaktadır.</h4>
+                            </div>
+                        @endif
                     </div>
                     <div class="col-lg-6 wow fadeInLeft animated" data-wow-duration="2s">
                         <h3 class="resume-title">Profesyonel Deneyim</h3>
-                        <div class="resume-item">
-                            <h4>Senior graphic design specialist</h4>
-                            <h5>2019 - Present</h5>
-                            <p><em>Experion, New York, NY </em></p>
-                            <ul>
-                                <li>Lead in the design, development, and implementation of the graphic, layout, and production
-                                    communication materials</li>
-                                <li>Delegate tasks to the 7 members of the design team and provide counsel on all aspects of the
-                                    project. </li>
-                                <li>Supervise the assessment of all graphic materials in order to ensure quality and accuracy of
-                                    the
-                                    design</li>
-                                <li>Oversee the efficient use of production project budgets ranging from $2,000 - $25,000</li>
-                            </ul>
-                        </div>
-                        <div class="resume-item">
-                            <h4>Graphic design specialist</h4>
-                            <h5>2017 - 2018</h5>
-                            <p><em>Stepping Stone Advertising, New York, NY</em></p>
-                            <ul>
-                                <li>Developed numerous marketing programs (logos, brochures,infographics, presentations, and
-                                    advertisements).</li>
-                                <li>Managed up to 5 projects or tasks at a given time while under pressure</li>
-                                <li>Recommended and consulted with clients on the most appropriate graphic design</li>
-                                <li>Created 4+ design presentations and proposals a month for clients and account managers</li>
-                            </ul>
-                        </div>
+                      @if($user->resume != null)
+                            @forelse(json_decode($user->resume->work_experience) as $work)
+                                <div class="resume-item">
+                                    <h4>{{$work->workposition}}</h4>
+                                    <h5>{{$work->worktime}}</h5>
+                                    <p><em>{{$work->workcompany}} </em></p>
+                                    <p>{{$work->workdetail}}</p>
+                                </div>
+                            @empty
+                                <div class="resume-item">
+                                    <h4>Profesyonel Deneyim Bulunmamaktadır.</h4>
+                                </div>
+                            @endforelse
+                        @else
+                            <div class="resume-item">
+                                <h4>Profesyonel Deneyim Bulunmamaktadır.</h4>
+                            </div>
+                        @endif
+
                     </div>
                 </div>
             </div>
@@ -213,49 +203,25 @@
             <div class="section-title wow bounceIn animated" data-wow-duration="3s">
                 <span>Yeteneklerim</span>
                 <h2>Yeteneklerim</h2>
-                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+                <p>{{$user->adult != null ? $user->adult->service : ''}}</p>
             </div>
 
             <div class="row">
-                <div class="col-md-6 col-xl-3 d-flex align-items-stretch  mb-lg-0 wow swing animated"
-                     data-wow-duration="3s">
-                    <div class="icon-box">
-                        <div class="icon"><i class="fas fa-palette"></i></div>
-                        <h4 class="title"><a href="#">Web Design</a></h4>
-                        <p class="description">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Porro autem, enim
-                            necessitatibus quae ab placeat consectetur velit qui, sint aliquam sunt.</p>
-                    </div>
-                </div>
-
-                <div class="col-md-6 col-xl-3 d-flex align-items-stretch  mb-lg-0 wow swing animated"
-                     data-wow-duration="3s">
-                    <div class="icon-box">
-                        <div class="icon"><i class="fas fa-radiation"></i></div>
-                        <h4 class="title"><a href="#">Animation</a></h4>
-                        <p class="description">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Porro autem, enim
-                            necessitatibus quae ab placeat consectetur velit qui, sint aliquam sunt.</p>
-                    </div>
-                </div>
-
-                <div class="col-md-6 col-xl-3 d-flex align-items-stretch  mb-lg-0 wow swing animated"
-                     data-wow-duration="3s">
-                    <div class="icon-box">
-                        <div class="icon"><i class="fas fa-code"></i></div>
-                        <h4 class="title"><a href="#">Web Development</a></h4>
-                        <p class="description">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Porro autem, enim
-                            necessitatibus quae ab placeat consectetur velit qui, sint aliquam sunt.</p>
-                    </div>
-                </div>
-
-                <div class="col-md-6 col-xl-3 d-flex align-items-stretch  mb-lg-0  wow swing animated"
-                     data-wow-duration="3s">
-                    <div class="icon-box">
-                        <div class="icon"><i class="fas fa-arrows-alt"></i></div>
-                        <h4 class="title"><a href="#">Fully Responsive</a></h4>
-                        <p class="description">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Porro autem, enim
-                            necessitatibus quae ab placeat consectetur velit qui, sint aliquam sunt.</p>
-                    </div>
-                </div>
+               @if($user->service != null)
+                    @forelse(json_decode($user->service->services) as $service)
+                        <div class="col-md-6 col-xl-3 mt-2 d-flex align-items-stretch  mb-lg-0 wow swing animated"
+                             data-wow-duration="3s">
+                            <div class="icon-box">
+                                <div class="icon"><i class="fas {{$service->icon}}"></i></div>
+                                <h4 class="title"><a href="#">{{$service->title}}</a></h4>
+                                <p class="description">{{$service->content}}</p>
+                            </div>
+                        </div>
+                    @empty
+                        <p class="text-center">Yetenekler Bulunmamaktadır.</p>
+                    @endforelse
+                @else
+                @endif
             </div>
         </div>
     </section><!-- End My Services Section -->
@@ -293,46 +259,7 @@
                             </p>
                         </div>
                     </div><!-- End testimonial item -->
-                    <div class="swiper-slide">
-                        <div class="testimonial-item">
-                            <img src="assets/img/testimonials/testimonials-3.jpg" class="testimonial-img" alt="">
-                            <h3>Jena Karlis</h3>
-                            <h4>Store Owner</h4>
-                            <p>
-                                <i class="fas fa-quote-left"></i>
-                                Enim nisi quem export duis labore cillum quae magna enim sint quorum nulla quem veniam duis minim
-                                tempor labore quem eram duis noster aute amet eram fore quis sint minim.
-                                <i class="fas fa-quote-right"></i>
-                            </p>
-                        </div>
-                    </div><!-- End testimonial item -->
-                    <div class="swiper-slide">
-                        <div class="testimonial-item">
-                            <img src="assets/img/testimonials/testimonials-4.jpg" class="testimonial-img" alt="">
-                            <h3>Matt Brandon</h3>
-                            <h4>Freelancer</h4>
-                            <p>
-                                <i class="fas fa-quote-left"></i>
-                                Fugiat enim eram quae cillum dolore dolor amet nulla culpa multos export minim fugiat minim velit
-                                minim dolor enim duis veniam ipsum anim magna sunt elit fore quem dolore labore illum veniam.
-                                <i class="fas fa-quote-right"></i>
-                            </p>
-                        </div>
-                    </div><!-- End testimonial item -->
-                    <div class="swiper-slide">
-                        <div class="testimonial-item">
-                            <img src="assets/img/testimonials/testimonials-5.jpg" class="testimonial-img" alt="">
-                            <h3>John Larson</h3>
-                            <h4>Entrepreneur</h4>
-                            <p>
-                                <i class="fas fa-quote-left"></i>
-                                Quis quorum aliqua sint quem legam fore sunt eram irure aliqua veniam tempor noster veniam enim
-                                culpa
-                                labore duis sunt culpa nulla illum cillum fugiat legam esse veniam culpa fore nisi cillum quid.
-                                <i class="fas fa-quote-right"></i>
-                            </p>
-                        </div>
-                    </div><!-- End testimonial item -->
+
                 </div>
                 <div class="swiper-pagination"></div>
             </div>
@@ -344,142 +271,44 @@
         <div class="container wow fadeInUp" data-wow-duration="1.5s">
 
             <div class="section-title wow fadeInDown" data-wow-duration="2s">
-                <span>Portföy</span>
-                <h2>Portföy</h2>
-                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+                <span>Projeler</span>
+                <h2>Projeler</h2>
+                <p>{{$user->adult != null ? $user->adult->portfolio : ''}}</p>
             </div>
 
             <ul id="portfolio-flters" class="d-flex justify-content-center wow flipInX animated" data-wow-duration="2s">
-                <li data-filter="*" class="filter-active">All</li>
+                <li data-filter="*" class="filter-active">Tümü</li>
                 <li data-filter=".filter-app">App</li>
-                <li data-filter=".filter-card">Card</li>
                 <li data-filter=".filter-web">Web</li>
+                <li data-filter=".filter-desktop">Desktop</li>
+                <li data-filter=".filter-other">Diğer</li>
+
             </ul>
 
             <div class="row portfolio-container">
+                @forelse($user->projects as $project)
+                    <div class="col-lg-4 col-sm-6 portfolio-item filter-{{$project->domain}}">
+                        <div class="portfolio-img wow bounceInRight" data-wow-duration="2.5s"><img
+                                src="{{asset('storage/projects/'.$project->image)}}" class="img-fluid" alt=""></div>
 
-                <div class="col-lg-4 col-sm-6 portfolio-item filter-app">
-                    <div class="portfolio-img wow bounceInLeft" data-wow-duration="2.5s"><img
-                            src="assets/img/portfolio/portfolio-1.jpg" class="img-fluid" alt=""></div>
-                    <div class="portfolio-info">
-                        <h4>App 1</h4>
-                        <p>App</p>
-                        <a href="assets/img/portfolio/portfolio-1.jpg" data-gallery="portfolioGallery"
-                           class="portfolio-lightbox preview-link" title="App 1"><i class="fas fa-plus"></i></a>
-                        <a href="portfolio-details.html" class="details-link" title="More Details"><i
-                                class="fas fa-paperclip"></i></a>
+                        <div class="portfolio-info">
+                            <h4>{{$project->category}}</h4>
+                            <a href="{{asset('storage/projects/'.$project->image)}}" data-gallery="portfolioGallery"
+                               class="portfolio-lightbox preview-link" title="{{$project->category}}"><i class="fas fa-plus"></i></a>
+                            <a href="{{route('project.detail',$project->slug)}}" class="details-link" title="{{$project->category}}"><i
+                                    class="fas fa-paperclip"></i></a>
+                        </div>
                     </div>
-                </div>
+                @empty
+                    <h6 class="text-center">Proje Bulunmamaktadır...</h6>
+                @endforelse
 
-                <div class="col-lg-4 col-sm-6 portfolio-item filter-web">
-                    <div class="portfolio-img wow bounceInUp" data-wow-duration="2.5s"><img
-                            src="assets/img/portfolio/portfolio-2.jpg" class="img-fluid" alt=""></div>
-                    <div class="portfolio-info">
-                        <h4>Web 3</h4>
-                        <p>Web</p>
-                        <a href="assets/img/portfolio/portfolio-2.jpg" data-gallery="portfolioGallery"
-                           class="portfolio-lightbox preview-link" title="Web 3"><i class="fas fa-plus"></i></a>
-                        <a href="portfolio-details.html" class="details-link" title="More Details"><i
-                                class="fas fa-paperclip"></i></a>
-                    </div>
-                </div>
-
-                <div class="col-lg-4 col-sm-6 portfolio-item filter-app">
-                    <div class="portfolio-img wow bounceInRight" data-wow-duration="2.5s"><img
-                            src="assets/img/portfolio/portfolio-3.jpg" class="img-fluid" alt=""></div>
-                    <div class="portfolio-info">
-                        <h4>App 2</h4>
-                        <p>App</p>
-                        <a href="assets/img/portfolio/portfolio-3.jpg" data-gallery="portfolioGallery"
-                           class="portfolio-lightbox preview-link" title="App 2"><i class="fas fa-plus"></i></a>
-                        <a href="portfolio-details.html" class="details-link" title="More Details"><i
-                                class="fas fa-paperclip"></i></a>
-                    </div>
-                </div>
-
-                <div class="col-lg-4 col-sm-6 portfolio-item filter-card">
-                    <div class="portfolio-img wow bounceInLeft" data-wow-duration="2.5s"><img
-                            src="assets/img/portfolio/portfolio-4.jpg" class="img-fluid" alt=""></div>
-                    <div class="portfolio-info">
-                        <h4>Card 2</h4>
-                        <p>Card</p>
-                        <a href="assets/img/portfolio/portfolio-4.jpg" data-gallery="portfolioGallery"
-                           class="portfolio-lightbox preview-link" title="Card 2"><i class="fas fa-plus"></i></a>
-                        <a href="portfolio-details.html" class="details-link" title="More Details"><i
-                                class="fas fa-paperclip"></i></a>
-                    </div>
-                </div>
-
-                <div class="col-lg-4 col-sm-6 portfolio-item filter-web">
-                    <div class="portfolio-img wow bounceInDown" data-wow-duration="2.5s"><img
-                            src="assets/img/portfolio/portfolio-5.jpg" class="img-fluid" alt=""></div>
-                    <div class="portfolio-info">
-                        <h4>Web 2</h4>
-                        <p>Web</p>
-                        <a href="assets/img/portfolio/portfolio-5.jpg" data-gallery="portfolioGallery"
-                           class="portfolio-lightbox preview-link" title="Web 2"><i class="fas fa-plus"></i></a>
-                        <a href="portfolio-details.html" class="details-link" title="More Details"><i
-                                class="fas fa-paperclip"></i></a>
-                    </div>
-                </div>
-
-                <div class="col-lg-4 col-sm-6 portfolio-item filter-app">
-                    <div class="portfolio-img wow bounceInRight" data-wow-duration="2.5s"><img
-                            src="assets/img/portfolio/portfolio-6.jpg" class="img-fluid" alt=""></div>
-                    <div class="portfolio-info">
-                        <h4>App 3</h4>
-                        <p>App</p>
-                        <a href="assets/img/portfolio/portfolio-6.jpg" data-gallery="portfolioGallery"
-                           class="portfolio-lightbox preview-link" title="App 3"><i class="fas fa-plus"></i></a>
-                        <a href="portfolio-details.html" class="details-link" title="More Details"><i
-                                class="fas fa-paperclip"></i></a>
-                    </div>
-                </div>
-
-                <div class="col-lg-4 col-sm-6 portfolio-item filter-card">
-                    <div class="portfolio-img wow bounceInLeft" data-wow-duration="2.5s"><img
-                            src="assets/img/portfolio/portfolio-7.jpg" class="img-fluid" alt=""></div>
-                    <div class="portfolio-info">
-                        <h4>Card 1</h4>
-                        <p>Card</p>
-                        <a href="assets/img/portfolio/portfolio-7.jpg" data-gallery="portfolioGallery"
-                           class="portfolio-lightbox preview-link" title="Card 1"><i class="fas fa-plus"></i></a>
-                        <a href="portfolio-details.html" class="details-link" title="More Details"><i
-                                class="fas fa-paperclip"></i></a>
-                    </div>
-                </div>
-
-                <div class="col-lg-4 col-sm-6 portfolio-item filter-card">
-                    <div class="portfolio-img wow bounceInUp" data-wow-duration="2.5s"><img
-                            src="assets/img/portfolio/portfolio-8.jpg" class="img-fluid" alt=""></div>
-                    <div class="portfolio-info">
-                        <h4>Card 3</h4>
-                        <p>Card</p>
-                        <a href="assets/img/portfolio/portfolio-8.jpg" data-gallery="portfolioGallery"
-                           class="portfolio-lightbox preview-link" title="Card 3"><i class="fas fa-plus"></i></a>
-                        <a href="portfolio-details.html" class="details-link" title="More Details"><i
-                                class="fas fa-paperclip"></i></a>
-                    </div>
-                </div>
-
-                <div class="col-lg-4 col-sm-6 portfolio-item filter-web">
-                    <div class="portfolio-img wow bounceInRight" data-wow-duration="2.5s"><img
-                            src="assets/img/portfolio/portfolio-9.jpg" class="img-fluid" alt=""></div>
-                    <div class="portfolio-info">
-                        <h4>Web 3</h4>
-                        <p>Web</p>
-                        <a href="assets/img/portfolio/portfolio-9.jpg" data-gallery="portfolioGallery"
-                           class="portfolio-lightbox preview-link" title="Web 3"><i class="fas fa-plus"></i></a>
-                        <a href="portfolio-details.html" class="details-link" title="More Details"><i
-                                class="fas fa-paperclip"></i></a>
-                    </div>
-                </div>
             </div>
         </div>
     </section><!-- End My Portfolio Section -->
 
     <!-- ======= Pricing Section ======= -->
-    <section id="pricing" class="pricing">
+    <!--section-- id="pricing" class="pricing">
         <div class="container wow bounceInUp animated" data-wow-duration="1.5s">
             <div class="section-title wow fadeInDown animated" data-wow-duration="2s">
                 <span>Pricing</span>
@@ -561,14 +390,14 @@
             </div>
 
         </div>
-    </section><!-- End Pricing Section -->
+    </section--><!-- End Pricing Section -->
     <!-- ======= My Blog Section ======= -->
     <section id="blog" class="blog">
         <div class="container">
             <div class="section-title wow fadeInDown animated" data-wow-duration="2s">
                 <span>Blog</span>
                 <h2>Blog</h2>
-                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+                <p>{{$user->adult != null ? $user->adult->blog : ''}}</p>
             </div>
 
                @livewire('ui.blog',['userId' => $user->id])
@@ -583,7 +412,7 @@
             <div class="section-title wow fadeInDownBig animated" data-wow-duration="2s">
                 <span>İletişim</span>
                 <h2>İletişim</h2>
-                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+                <p>{{$user->adult != null ? $user->adult->contact : ''}}</p>
             </div>
             <div class="row">
                 <div class="col-lg-6">
@@ -593,11 +422,11 @@
                                 <i class="fas fa-share-alt"></i>
                                 <h3>Sosyal Medya</h3>
                                 <div class="social-links">
-                                    <a href="javascript:void(0)" class="twitter"><i class="fab fa-twitter"></i></a>
-                                    <a href="javascript:void(0)" class="facebook"><i class="fab fa-facebook"></i></a>
-                                    <a href="javascript:void(0)" class="instagram"><i class="fab fa-instagram"></i></a>
-                                    <a href="javascript:void(0)" class="google-plus"><i class="fab fa-google"></i></a>
-                                    <a href="javascript:void(0)" class="linkedin"><i class="fab fa-linkedin-in"></i></a>
+                                    <a target="_blank" href="{{$user->userDetail->twitter}}" class="twitter"><i class="fab fa-twitter"></i></a>
+                                    <a target="_blank" href="{{$user->userDetail->github}}" class="btn-github"><i class="fab fa-github"></i></a>
+                                    <a target="_blank" href="{{$user->userDetail->facebook}}" class="facebook"><i class="fab fa-facebook"></i></a>
+                                    <a target="_blank" href="{{$user->userDetail->instagram}}" class="instagram"><i class="fab fa-instagram"></i></a>
+                                    <a target="_blank" href="{{$user->userDetail->linkedin}}" class="linkedin"><i class="fab fa-linkedin-in"></i></a>
                                 </div>
                             </div>
                         </div>
@@ -605,14 +434,14 @@
                             <div class="info-box">
                                 <i class="fas fa-envelope"></i>
                                 <h3>Email</h3>
-                                <p>contact@example.com</p>
+                                <p>{{$user->email}}</p>
                             </div>
                         </div>
                         <div class="col-md-6 wow bounceInRight animated" data-wow-duration="2s">
                             <div class="info-box">
                                 <i class="fas fa-phone-alt"></i>
                                 <h3>Telefon</h3>
-                                <p>+123456789</p>
+                                <p>{{$user->phone}}</p>
                             </div>
                         </div>
                     </div>
@@ -657,8 +486,7 @@
     <footer id="footer">
         <div class="container wow flipInX animated" data-wow-duration="2s">
             <h3>{{$user->full_name}}</h3>
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Excepturi soluta perferendis maiores ullam beatae
-                inventore!</p>
+            <p>{{$user->adult != null ? $user->adult->me : ''}}</p>
             <div class="social-links">
                 <a target="_blank" href="{{$user->userDetail->twitter}}" class="twitter"><i class="fab fa-twitter"></i></a>
                 <a target="_blank" href="{{$user->userDetail->facebook}}" class="facebook"><i class="fab fa-facebook-f"></i></a>

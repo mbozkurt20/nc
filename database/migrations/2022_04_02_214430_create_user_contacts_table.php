@@ -15,7 +15,12 @@ return new class extends Migration
     {
         Schema::create('user_contacts', function (Blueprint $table) {
             $table->id();
+            $table->string('name');
+            $table->string('subject')->nullable();
+            $table->string('email');
+            $table->text('content');
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

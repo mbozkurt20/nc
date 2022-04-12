@@ -17,6 +17,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('user_id')->constrained('users');
             $table->string('category');
+            $table->string('slug');
             $table->string('domain');
             $table->string('date');
             $table->string('url')->nullable();

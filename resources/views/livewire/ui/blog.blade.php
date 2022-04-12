@@ -20,7 +20,7 @@
             </div>
         </div>
     @empty
-        <p>Blog Bulunmamaktadır...</p>
+        <h6 class="text-center">Blog Bulunmamaktadır...</h6>
     @endforelse
     <div class="col-lg-12">
         <ul class="page-numbers" style="">

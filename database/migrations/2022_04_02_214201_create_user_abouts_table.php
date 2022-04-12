@@ -24,6 +24,10 @@ return new class extends Migration
             $table->boolean('freelance');
             $table->string('level');
             $table->json('skills');
+            $table->tinyInteger('year')->nullable();
+            $table->tinyInteger('reference')->nullable();
+            $table->tinyInteger('awards')->nullable();
+            $table->tinyInteger('project')->nullable();
             $table->timestamps();
             $table->softDeletes();
         });

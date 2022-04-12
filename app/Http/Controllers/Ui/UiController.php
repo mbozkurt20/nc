@@ -57,8 +57,10 @@ class UiController extends Controller
 
     public function portfolio($username)
     {
+
         $user = User::where('username',$username)->first();
-        if (! isset($user->about) && $user->about == null){
+
+        if ($user->about == null && $user->photo == null){
             return back();
         }
 
@@ -66,7 +68,8 @@ class UiController extends Controller
     }
 
     public function projectDetail($slug){
-        return view('ui.dark.project-detail');
+        $project = User\UserProject::where('slug',$slug)->first();
+        return view('ui.dark.project-detail',compact('project'));
     }
     /**
      * Show the form for creating a new resource.

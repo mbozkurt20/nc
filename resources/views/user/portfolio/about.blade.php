@@ -53,11 +53,11 @@
                                                 <label for="gender">Cinsiyet</label>
                                                 <select required name="gender" id="gender" class="form-control" >
                                                     <option value="">Seçiniz</option>
-                                                    <option value="male" {{$auth->about ? ($auth->about->gender == 'male' ? 'selected' : '') : '' }}>
+                                                    <option value="male" {{$auth->about != null ? ($auth->about->gender == 'male' ? 'selected' : '') : '' }}>
                                                         Erkek
                                                     </option>
                                                     <option
-                                                        value="female" {{$auth->about ? ($auth->about->gender == 'female' ? 'selected' : '') : '' }}>
+                                                        value="female" {{$auth->about  != null ? ($auth->about->gender == 'female' ? 'selected' : '') : '' }}>
                                                         Kadın
                                                     </option>
                                                 </select>
@@ -66,7 +66,7 @@
                                         <div class="col-md-6 col-sm-8">
                                             <div class="form-group">
                                                 <label for="">Doğum Tarihi</label>
-                                                <input required value="{{$auth->about ? $auth->about->birth_date : ''}}" type="text"
+                                                <input required value="{{$auth->about != null ? $auth->about->birth_date : ''}}" type="text"
                                                        class="form-control bg-white date-picker"
                                                        name="birth_date" {{old('birth_date')}} >
                                             </div>
@@ -75,7 +75,7 @@
                                         <div class="col-md-6 col-sm-8">
                                             <div class="form-group mb-2">
                                                 <label for="blog-edit-title">Web Site</label>
-                                                <input value="{{$auth->about ? $auth->about->web : ''}}" required name="web" type="text" id="blog-edit-title"
+                                                <input value="{{$auth->about  != null ? $auth->about->web : ''}}" required name="web" type="text" id="blog-edit-title"
                                                        class="form-control"/>
                                             </div>
                                         </div>
@@ -84,7 +84,7 @@
                                             <div class="form-group mb-2">
                                                 <label for="blog-edit-title">Şehir</label>
                                                 <input  name="city" type="text" id="blog-edit-title"
-                                                        value="{{$auth->about ? $auth->about->city : ''}}" class="form-control"/>
+                                                        value="{{$auth->about  != null ? $auth->about->city : ''}}" class="form-control"/>
                                             </div>
                                         </div>
                                         <div class="col-md-6 col-sm-8">
@@ -100,19 +100,21 @@
                                             <div class="form-group">
                                                 <label for="level">Seviye</label>
                                                 <select required name="level" id="level" class="form-control" >
-                                                    <option {{$auth->about ? ($auth->about->level == 'Junior' ? 'selected' : '') : '' }} value="Junior">Junior</option>
-                                                    <option {{$auth->about ? ($auth->about->level == 'Middle' ? 'selected' : '') : '' }} value="Middle">Middle</option>
-                                                    <option {{$auth->about ? ($auth->about->level == 'Senior' ? 'selected' : '') : '' }} value="Senior">Senior</option>
-                                                    <option {{$auth->about ? ($auth->about->level == 'Master' ? 'selected' : '') : '' }} value="Master">Master</option>
+                                                    <option {{$auth->about  != null ? ($auth->about->level == 'Junior' ? 'selected' : '') : '' }} value="Junior">Junior</option>
+                                                    <option {{$auth->about  != null ? ($auth->about->level == 'Middle' ? 'selected' : '') : '' }} value="Middle">Middle</option>
+                                                    <option {{$auth->about  != null ? ($auth->about->level == 'Senior' ? 'selected' : '') : '' }} value="Senior">Senior</option>
+                                                    <option {{$auth->about  != null ? ($auth->about->level == 'Master' ? 'selected' : '') : '' }} value="Master">Master</option>
                                                 </select>
                                             </div>
                                         </div>
+
+
 
                                         <div class="col-12 mb-2">
                                             <div class="border rounded p-2">
                                                 <h4 class="mb-1">Hakkımda Görseli </h4>
                                                 <div class="media flex-column flex-md-row">
-                                                    <img src="{{$auth->about ? asset('storage/about/'.$auth->about->image) : asset('user/images/images.jpg')}}"
+                                                    <img src="{{$auth->about  != null ? asset('storage/about/'.$auth->about->image) : asset('user/images/images.jpg')}}"
                                                         id="blog-feature-image" class="rounded mr-2 mb-1 mb-md-0"
                                                         width="170" height="110" alt="Blog Featured Image"/>
                                                     <div class="media-body">
@@ -124,13 +126,45 @@
                                                         <div class="d-inline-block">
                                                             <div class="form-group mb-0">
                                                                 <div class="custom-file">
-                                                                    <input value="{{$auth->about ? $auth->about->image : ''}}" name="image" type="file"
+                                                                    <input value="{{$auth->about  != null ? $auth->about->image : ''}}" name="image" type="file"
                                                                            class="custom-file-input" id="blogCustomFile"
                                                                            accept="image/*"/>
                                                                     <label class="custom-file-label"
                                                                            for="blogCustomFile">Görsel Seç</label>
                                                                 </div>
                                                             </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12 mb-2">
+                                            <div class="border rounded p-2">
+                                                <h4 class="mb-1">Genel Sayılar </h4>
+                                                <div class="row">
+                                                    <div class="col-md-3">
+                                                        <div class="form-group">
+                                                            <label for="">Referanslar</label>
+                                                            <input class="form-control" name="reference" type="number">
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                        <div class="form-group">
+                                                            <label for="">Alınan Ödüller</label>
+                                                            <input class="form-control" name="awards" type="number">
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                        <div class="form-group">
+                                                            <label for="">Projeler</label>
+                                                            <input class="form-control" name="project" type="number">
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                        <div class="form-group">
+                                                            <label for="">Deneyim Yılı</label>
+                                                            <input class="form-control" name="year" type="number">
                                                         </div>
                                                     </div>
                                                 </div>
@@ -297,7 +331,7 @@
             })
         }
     </script>
-    <script src="{{asset('user/vendors/js/vendors.min.js')}}"></script>
+
     <script src="{{asset('user/vendors/js/forms/repeater/jquery.repeater.min.js')}}"></script>
     <script src="{{asset('user/js/scripts/forms/form-repeater.js')}}"></script>
 

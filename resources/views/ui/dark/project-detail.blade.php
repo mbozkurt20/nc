@@ -5,7 +5,7 @@
         <div class="container">
 
             <div class="d-flex justify-content-between align-items-center">
-                <h2>Proje İçeriği</h2>
+                <h2>Proje Detayı</h2>
                 <ol>
                     <li><a href="{{url('/')}}">Anasayfa</a></li>
                     <li><a href="index.html#portfolio">Portföy</a></li>
@@ -23,33 +23,30 @@
                 <div class="col-lg-8">
                     <div class="portfolio-details-slider swiper">
                         <div class="swiper-wrapper align-items-center">
-                            <div class="swiper-slide">
-                                <img src="assets/img/portfolio/portfolio-details-1.jpg" alt="">
-                            </div>
-                            <div class="swiper-slide">
-                                <img src="assets/img/portfolio/portfolio-details-2.jpg" alt="">
-                            </div>
-                            <div class="swiper-slide">
-                                <img src="assets/img/portfolio/portfolio-details-3.jpg" alt="">
-                            </div>
+                           @forelse(json_decode($project->images) as $image)
+                                <div class="swiper-slide">
+                                    <img src="{{asset('storage/projects/'.$image)}}" alt="">
+                                </div>
+                            @empty
+                            @endforelse
                         </div>
                         <div class="swiper-pagination"></div>
                     </div>
                 </div>
                 <div class="col-lg-4">
                     <div class="portfolio-info">
-                        <h3>Project information</h3>
+                        <h3>Proje Bilgileri</h3>
                         <ul>
-                            <li><strong>Category</strong>: Web design</li>
-                            <li><strong>Client</strong>: ASU Company</li>
-                            <li><strong>Project date</strong>: 01 March, 2020</li>
-                            <li><strong>Project URL</strong>: <a href="#">www.example.com</a></li>
+                            <li><strong>Kategori / Proje İsmi</strong>: {{$project->category}}</li>
+                            <li><strong>Proje Sahipliği</strong>: {{$project->client}}</li>
+                            <li><strong>Proje Tarihi</strong>: {{date('d-m-Y H:i',strtotime($project->created_at))}}</li>
+                            <li><strong>Proje URL</strong>: <a target="_blank" href="{{$project->url}}"><small>{{$project->url ? $project->url : 'Bulunmuyor'}}</small></a></li>
                         </ul>
                     </div>
                     <div class="portfolio-description">
-                        <h2>This is an example of portfolio detail</h2>
+                        <h2>{{$project->category}}</h2>
                         <p>
-                            Lorem ipsum dolor sit amet consectetur adipisicing elit. Dicta incidunt laudantium dolore totam ad repudiandae recusandae velit numquam, provident sit iusto quidem eius distinctio ex debitis quasi temporibus cum beatae.
+                            {{$project->description}}
                         </p>
                     </div>
                 </div>
