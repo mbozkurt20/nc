@@ -2,6 +2,22 @@
 
 @section('page-style')
     <link rel="stylesheet" type="text/css" href="{{asset('user/css/pages/page-faq.css')}}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"/>
+    <style>
+        div#social-links {
+            margin: 0 auto;
+            max-width: 300px;
+        }
+        div#social-links ul li {
+            display: inline-block;
+        }
+        div#social-links ul li a {
+            padding: 5px;
+            border: 1px solid #ccc;
+            margin: 1px;
+            font-size: 30px;
+        }
+    </style>
 @endsection
 
 @section('content')
@@ -408,6 +424,19 @@
                             SSS'mizde bir sorunuzun cevabını bulamazsanız, her zaman bizimle iletişime geçebilirsiniz. Kısa süre içinde size cevap vereceğiz!
                         </p>
                     </div>
+
+                       <p>
+                           <strong> Profilini Paylaş</strong>
+                           <a data-toggle="collapse" href="#collapseExample23" role="button" aria-expanded="false" aria-controls="collapseExample">
+                               {{route('portfolio',auth()->user()->username)}}
+                           </a>
+                       </p>
+                    <br>
+                    <div class="collapse" id="collapseExample23">
+                        {!! $shareComponent !!}
+                    </div>
+
+
 
                     <div class="col-sm-12">
                         <div class="card text-center faq-contact-card shadow-none py-1">

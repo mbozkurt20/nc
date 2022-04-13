@@ -25,7 +25,19 @@ class HomeController extends Controller
 
     public function index()
     {
-        return view('user/home');
+
+        $shareComponent = \Share::page(
+            route('portfolio',\auth()->user()->username),
+            'Ben Kim Miyim '.\auth()->user()->full_name.' Profilini İncele',
+        )
+            ->facebook()
+            ->twitter()
+            ->linkedin()
+            ->telegram()
+            ->whatsapp()
+            ->reddit();
+
+        return view('user/home',compact('shareComponent'));
     }
 
     public function avatar()
