@@ -115,42 +115,42 @@
                                         <div class="col-md-12 col-12">
                                             <div class="form-group mb-2">
                                                 <label for="blog-edit-title">Hakkında  </label>
-                                                <input value="{{$auth->adult ? $auth->adult->about : ''}}" placeholder="Lorem ipsum dolor sit amet consectetur adipisicing elit." required name="about" type="text" id="blog-edit-title"
+                                                <input value="{{$auth->adult ? $auth->adult->about : ''}}" placeholder="Lorem ipsum dolor sit amet consectetur adipisicing elit."  name="about" type="text" id="blog-edit-title"
                                                        class="form-control"/>
                                             </div>
                                         </div>
                                         <div class="col-md-12 col-12">
                                             <div class="form-group mb-2">
                                                 <label for="blog-edit-title">Özgeçmiş </label>
-                                                <input value="{{$auth->adult ? $auth->adult->resume : ''}}" placeholder="Lorem ipsum dolor sit amet consectetur adipisicing elit." required name="resume" type="text" id="blog-edit-title"
+                                                <input value="{{$auth->adult ? $auth->adult->resume : ''}}" placeholder="Lorem ipsum dolor sit amet consectetur adipisicing elit."  name="resume" type="text" id="blog-edit-title"
                                                        class="form-control"/>
                                             </div>
                                         </div>
                                         <div class="col-md-12 col-12">
                                             <div class="form-group mb-2">
                                                 <label for="blog-edit-title">Bloglar  </label>
-                                                <input value="{{$auth->adult ? $auth->adult->blog : ''}}" placeholder="Ör. Ben sosyal hayatımı yansıtan bloglar paylaşmayı severim." required name="blog" type="text" id="blog-edit-title"
+                                                <input value="{{$auth->adult ? $auth->adult->blog : ''}}" placeholder="Ör. Ben sosyal hayatımı yansıtan bloglar paylaşmayı severim."  name="blog" type="text" id="blog-edit-title"
                                                        class="form-control"/>
                                             </div>
                                         </div>
                                         <div class="col-md-12 col-12">
                                             <div class="form-group mb-2">
                                                 <label for="blog-edit-title">Yetenekler </label>
-                                                <input value="{{$auth->adult ? $auth->adult->service : ''}}" placeholder="Lorem ipsum dolor sit amet consectetur adipisicing elit." required name="service" type="text" id="blog-edit-title"
+                                                <input value="{{$auth->adult ? $auth->adult->service : ''}}" placeholder="Lorem ipsum dolor sit amet consectetur adipisicing elit."  name="service" type="text" id="blog-edit-title"
                                                        class="form-control"/>
                                             </div>
                                         </div>
                                         <div class="col-md-12 col-12">
                                             <div class="form-group mb-2">
                                                 <label for="blog-edit-title">İletişim  </label>
-                                                <input value="{{$auth->adult ? $auth->adult->contact : ''}}" placeholder="Bu iletişim bilgilerim ile bana herzaman ulaşabilirsiniz" required name="contact" type="text" id="blog-edit-title"
+                                                <input value="{{$auth->adult ? $auth->adult->contact : ''}}" placeholder="Bu iletişim bilgilerim ile bana herzaman ulaşabilirsiniz"  name="contact" type="text" id="blog-edit-title"
                                                        class="form-control"/>
                                             </div>
                                         </div>
                                         <div class="col-md-12 col-12">
                                             <div class="form-group mb-2">
                                                 <label for="blog-edit-title">Portföy</label>
-                                                <input value="{{$auth->adult ? $auth->adult->portfolio : ''}}" placeholder="Lorem ipsum dolor sit amet consectetur adipisicing elit." required name="portfolio" type="text" id="blog-edit-title"
+                                                <input value="{{$auth->adult ? $auth->adult->portfolio : ''}}" placeholder="Lorem ipsum dolor sit amet consectetur adipisicing elit."  name="portfolio" type="text" id="blog-edit-title"
                                                        class="form-control"/>
                                             </div>
                                         </div>

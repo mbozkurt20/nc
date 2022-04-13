@@ -42,6 +42,7 @@ Route::get('/blog/detail/{slug}',[UiController::class,'blogDetail'])->name('ui.b
 Route::get('/portfolio/{username}',[UiController::class,'portfolio'])->name('portfolio');
 Route::get('/project/detail/{slug}',[UiController::class,'projectDetail'])->name('project.detail');
 Route::post('/blog/comment/',[UiController::class,'blogComment'])->name('ui.blog.comment');
+Route::post('/contact/form/',[UiController::class,'contactForm'])->name('ui.contact.send');
 
 
 

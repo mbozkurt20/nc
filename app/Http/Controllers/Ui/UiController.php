@@ -21,6 +21,30 @@ class UiController extends Controller
         return view('ui.index');
     }
 
+    public function contactForm(Request $request){
+
+        $validator = Validator::make($request->all(),[
+           'name' => 'required',
+           'email' => 'required',
+           'message' => 'required',
+        ]);
+
+        if ($validator->fails()){
+            $messages = $validator->messages();
+            $errors = $messages->all();
+            return response()->json($errors,400);
+        }
+
+        $data = new User\UserContact();
+        $data->name = $request->name;
+        $data->subject = $request->subject;
+        $data->email = $request->email;
+        $data->content = $request->message;
+        $data->save();
+
+        return response()->json($data);
+    }
+
     public function blogDetail($slug)
     {
         if (! User\Blog\Blog::where('status',true)->where('active',true)->exists()){
@@ -59,12 +83,8 @@ class UiController extends Controller
     {
 
         $user = User::where('username',$username)->first();
-
-        if ($user->about == null && $user->photo == null){
-            return back();
-        }
-
-        return view('ui.dark.index',compact('user'));
+        $skills = $user->adult ? $user->adult->skills : [];
+        return view('ui.dark.index',compact('user','skills'));
     }
 
     public function projectDetail($slug){

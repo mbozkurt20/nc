@@ -266,6 +266,10 @@ class HomeController extends Controller
         $about->birth_date = $request->birth_date;
         $about->web = $request->web;
         $about->city = $request->city;
+        $about->reference = $request->reference;
+        $about->awards = $request->awards;
+        $about->project = $request->project;
+        $about->year = $request->year;
         $about->freelance = $request->freelance;
         $about->level = $request->level;
         $about->skills = json_encode($request->skills);

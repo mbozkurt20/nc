@@ -146,25 +146,25 @@
                                                     <div class="col-md-3">
                                                         <div class="form-group">
                                                             <label for="">Referanslar</label>
-                                                            <input class="form-control" name="reference" type="number">
+                                                            <input value="{{$auth->about  != null ? $auth->about->reference : ''}}" class="form-control" name="reference" type="number">
                                                         </div>
                                                     </div>
                                                     <div class="col-md-3">
                                                         <div class="form-group">
                                                             <label for="">Alınan Ödüller</label>
-                                                            <input class="form-control" name="awards" type="number">
+                                                            <input value="{{$auth->about  != null ? $auth->about->awards : ''}}" class="form-control" name="awards" type="number">
                                                         </div>
                                                     </div>
                                                     <div class="col-md-3">
                                                         <div class="form-group">
                                                             <label for="">Projeler</label>
-                                                            <input class="form-control" name="project" type="number">
+                                                            <input value="{{$auth->about  != null ? $auth->about->project : ''}}" class="form-control" name="project" type="number">
                                                         </div>
                                                     </div>
                                                     <div class="col-md-3">
                                                         <div class="form-group">
                                                             <label for="">Deneyim Yılı</label>
-                                                            <input class="form-control" name="year" type="number">
+                                                            <input value="{{$auth->about  != null ? $auth->about->year : ''}}" class="form-control" name="year" type="number">
                                                         </div>
                                                     </div>
                                                 </div>

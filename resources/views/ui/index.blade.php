@@ -210,7 +210,7 @@
                                     <div id="collapseOne" class="collapse show accordion__panel"
                                          aria-labelledby="headingOne" data-parent="#accordion">
                                         <div class="rn-card-body">
-                                           Ben kim miyim, portföyünüzü oluşturarak kendinizi tanıtabileceğiniz bir platformdur.
+                                            Ben kim miyim, portföyünüzü oluşturarak kendinizi tanıtabileceğiniz bir platformdur.
                                         </div>
                                     </div>
                                 </div>
@@ -228,7 +228,7 @@
                                     <div id="collapseThree" class="collapse  accordion__panel"
                                          aria-labelledby="headingThree" data-parent="#accordion">
                                         <div class="rn-card-body">
-                                          Portföyünüz bilgilerinizin eksik olmasından dolayı yayınlanmamaktadır. <br>
+                                            Portföyünüz bilgilerinizin eksik olmasından dolayı yayınlanmamaktadır. <br>
                                             İsim soyisim, profil görseliniz ve özgeçmiş bilgilerinizi düzenledikten sonra portföyünüz yayınlanmış olacaktır.
                                         </div>
                                     </div>
@@ -246,7 +246,7 @@
                                     <div id="collapseFour" class="collapse  accordion__panel"
                                          aria-labelledby="headingFour" data-parent="#accordion">
                                         <div class="rn-card-body">
-                                           Hesabınızı dilediğiniz zaman dondurabilir ve aktifleştirebilirsiniz.
+                                            Hesabınızı dilediğiniz zaman dondurabilir ve aktifleştirebilirsiniz.
                                             Hesabınızı dondurduğunuz süre zarfında portföyünüz yayınlanmayacaktır.
                                         </div>
                                     </div>
@@ -298,11 +298,11 @@
 
         <!-- Start Footer Area -->
 
-            <footer class="pv-callto-action call-to-action-wrapper text-white-wrapper call-to-action ptb--120">
-                <div class="container">
-                    <div class="row">
-                        <div class="col-lg-12">
-                            @if(! \Illuminate\Support\Facades\Auth::check())
+        <footer class="pv-callto-action call-to-action-wrapper text-white-wrapper call-to-action ptb--120">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-12">
+                        @if(! \Illuminate\Support\Facades\Auth::check())
                             <div class="inner text-center">
                                 <span>Portföyünü oluşturarak kendini tanıtmaya ne dersin?</span>
                                 <h2 class="mt--20 theme-gradient font-700">Haydi Sende Katıl
@@ -314,16 +314,16 @@
                                     </a>
                                 </div>
                             </div>
-                            @endif
-                        </div>
+                        @endif
                     </div>
-                    <div style="float: left" class="ready-player-1">
-                        <audio crossorigin preload="none">
-                            <source src="{{asset('music/audio/example-1.mp3')}}" type="audio/mpeg">
-                        </audio>
-                    </div>
-                    <img  style="height: 20vh;width: auto;float: right;margin-right: 4%" src="{{asset('assets/img/google-play-store-icon-2.jpg')}}" alt="">
                 </div>
-            </footer>
+                <div style="float: left" class="ready-player-1">
+                    <audio crossorigin preload="none">
+                        <source src="{{asset('music/audio/example-1.mp3')}}" type="audio/mpeg">
+                    </audio>
+                </div>
+                <img  style="height: 20vh;width: auto;float: right;margin-right: 4%" src="{{asset('assets/img/google-play-store-icon-2.jpg')}}" alt="">
+            </div>
+        </footer>
     </div>
 @endsection

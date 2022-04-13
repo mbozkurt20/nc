@@ -19,6 +19,7 @@ class CreateUsersTable extends Migration
             $table->string('username')->unique();
             $table->string('email')->unique();
             $table->string('photo')->nullable();
+            $table->string('banner')->nullable();
             $table->string('location')->nullable();
             $table->string('phone')->nullable();
             $table->string('background')->nullable();

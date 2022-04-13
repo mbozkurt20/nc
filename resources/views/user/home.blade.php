@@ -105,7 +105,7 @@
                                     <div class="card">
                                         <div class="card-header" id="paymentInfo" data-toggle="collapse" role="button" data-target="#faq-payment-info" aria-expanded="false" aria-controls="faq-payment-info">
                                                 <span class="lead collapse-title">
-                                                   Kayıt yapıldıktan sonra neler yapılması gerekiyor?.
+                                                  Portföyümün yayınlanması için neler yapmalıyım ?
                                                 </span>
                                         </div>
                                         <div id="faq-payment-info" class="collapse" aria-labelledby="paymentInfo" data-parent="#faq-info-qna">
