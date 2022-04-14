@@ -302,7 +302,7 @@
                                 </h2>
                                 <div class="footer-btn mt--35">
                                     <a class="rn-btn" target="_blank"
-                                       href="https://themeforest.net/checkout/from_item/33188244?license=regular">
+                                       href="{{url('login')}}">
                                         <span>Kaydol</span>
                                     </a>
                                 </div>

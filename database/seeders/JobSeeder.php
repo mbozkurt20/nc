@@ -22,6 +22,8 @@ class JobSeeder extends Seeder
             ['name' => 'Consulting'],
             ['name' => 'Instructor'],
             ['name' => 'Photographer'],
+            ['name' => 'Student'],
+            ['name' => 'House Wife'],
             ['name' => 'Politician'],
             ['name' => 'Freelancer'],
             ['name' => 'Human Resources'],

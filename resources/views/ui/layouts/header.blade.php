@@ -27,9 +27,9 @@
                                 </ul>
                             </div>
                         @else
-                            <li class="nav-item"><a class="nav-link" href="{{route('loginPage')}}">GİRİŞ YAP</a></li>
+                            <li class="nav-item"><a target="_blank" class="nav-link" href="{{route('loginPage')}}">GİRİŞ YAP</a></li>
                             <li class="nav-item">
-                                <a class="nav-link " href="{{route('loginPage')}}">Kaydol</a>
+                                <a target="_blank" class="nav-link" href="{{route('loginPage')}}">Kaydol</a>
                             </li>
                         @endif
                     </ul>
