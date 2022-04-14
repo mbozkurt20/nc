@@ -19,7 +19,7 @@
                 <div class="row">
                     <div class="col-lg-12">
                         <div class="section-title text-center pb--30"><span class="subtitle">Herşeyden önce sen kendini tanıyor musun?</span>
-                            <h2 class="title">Peki Kendimi Nasıl Tanırım</h2>
+                            <h2 class="title">Bunları Hiç Düşündün mü?</h2>
                         </div>
                     </div>
                 </div>
@@ -34,8 +34,7 @@
                                 </div>
                                 <div class="content">
                                     <h4 class="title"><a href="#">Yeteneklerin</a></h4>
-                                    <p class="description">Our Template is full Perfect for all device. You can
-                                        visit our template all device easily.</p>
+                                    <p class="description">Ne gibi beceri ve yeteneklerin var hangi alanlara hitap ediyosun.</p>
                                     <a class="read-more-button" href="#"><i class="feather-arrow-right"></i></a>
                                 </div>
                             </div>
@@ -53,8 +52,8 @@
                                 </div>
                                 <div class="content">
                                     <h4 class="title"><a href="#">Güçlü ve Zayıf Yönlerin</a></h4>
-                                    <p class="description">Our Template is full Perfect for all device.It is made by
-                                        Html5 Structure.</p>
+                                    <p class="description">
+                                        Kendi swot analizini yapmalı farklılıklarını öğrenmelisin.</p>
                                     <a class="read-more-button" href="#"><i class="feather-arrow-right"></i></a>
                                 </div>
                             </div>
@@ -72,8 +71,7 @@
                                 </div>
                                 <div class="content">
                                     <h4 class="title"><a href="#">Hobilerin</a></h4>
-                                    <p class="description">The InBio code is awesome well documented code. And Its
-                                        customization is very easily</p>
+                                    <p class="description">Hobilerinin farkında olmalısın.</p>
                                     <a class="read-more-button" href="#"><i class="feather-arrow-right"></i></a>
                                 </div>
                             </div>
@@ -91,9 +89,8 @@
                                     <i data-feather="activity"></i>
                                 </div>
                                 <div class="content">
-                                    <h4 class="title"><a href="#">Kendini akranlarından ayrı tut.</a></h4>
-                                    <p class="description">The tamplate has Sass available for css. You can Change
-                                        css by sass
+                                    <h4 class="title"><a href="#">Eğitim ve Seminerler</a></h4>
+                                    <p class="description">Eğitimler ve seminerler senin katılımcı ruhunu ortaya çıkarır.
                                     </p>
                                     <a class="read-more-button" href="#"><i class="feather-arrow-right"></i></a>
                                 </div>
@@ -111,9 +108,8 @@
                                     <i data-feather="repeat"></i>
                                 </div>
                                 <div class="content">
-                                    <h4 class="title"><a href="#">Fast Loading Speed</a></h4>
-                                    <p class="description">InBio is faster loading speed.InBio create your theme so
-                                        much faster</p>
+                                    <h4 class="title"><a href="#">Yabancı Dil</a></h4>
+                                    <p class="description">Hangi yabancı dillerde ne seviyelerdeyim diye bir düşünmelisin.</p>
                                     <a class="read-more-button" href="#"><i class="feather-arrow-right"></i></a>
                                 </div>
                             </div>
@@ -130,9 +126,8 @@
                                     <i data-feather="pen-tool"></i>
                                 </div>
                                 <div class="content">
-                                    <h4 class="title"><a href="#">Modern Design</a></h4>
-                                    <p class="description"> InBio is a modern creatuve design for Creative Agency ,
-                                        Personal Portfolio etc....</p>
+                                    <h4 class="title"><a href="#">İlgi Alanları </a></h4>
+                                    <p class="description">Dikkatini çeken alanlar neler ve bu alanlar sana fayda sağlıyor mu?</p>
                                     <a class="read-more-button" href="#"><i class="feather-arrow-right"></i></a>
                                 </div>
                             </div>
@@ -146,12 +141,11 @@
                         <div class="rn-service">
                             <div class="inner">
                                 <div class="icon">
-                                    <i data-feather="music"></i>
+                                    <i data-feather="user"></i>
                                 </div>
                                 <div class="content">
-                                    <h4 class="title"><a href="#">24 Support System</a></h4>
-                                    <p class="description"> We are provide 24 hours support for all clients.You can
-                                        purchase without hesitation.</p>
+                                    <h4 class="title"><a href="#">Referanslar</a></h4>
+                                    <p class="description">Seni onaylayan insanlar veya şirketler var mı?</p>
                                     <a class="read-more-button" href="#"><i class="feather-arrow-right"></i></a>
                                 </div>
                             </div>
@@ -166,12 +160,11 @@
                         <div class="rn-service">
                             <div class="inner">
                                 <div class="icon">
-                                    <i data-feather="bold"></i>
+                                    <i data-feather="activity"></i>
                                 </div>
                                 <div class="content">
-                                    <h4 class="title"><a href="#">Bootstrap Comfortable</a></h4>
-                                    <p class="description"> Bootstrap comfortable is available in InBio. So layout
-                                        changes is so much easily</p>
+                                    <h4 class="title"><a href="#">İş Tecrübeleri </a></h4>
+                                    <p class="description">Ne gibi işler yaptın, bir şirkette çalışma imkanı bulabildin mi?</p>
                                     <a class="read-more-button" href="#"><i class="feather-arrow-right"></i></a>
                                 </div>
                             </div>

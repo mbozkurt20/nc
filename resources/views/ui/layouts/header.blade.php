@@ -5,7 +5,7 @@
             <div class="header-left">
                 <div class="logo">
                     <a href="{{url('/')}}">
-                        <img style="height: 7vh;width: auto" src="{{asset('ui/assets/images/logo/unnamedLogo.png')}}" alt="logo">
+                        <img style="height: 20vh;width: auto" src="{{asset('ui/assets/images/logo/unnamedLogo.png')}}" alt="logo">
                     </a>
                 </div>
             </div>

@@ -8,6 +8,7 @@
           content="Gaspar | Personal Portfolio HTML Template , template, bootstrap 5, ui template kit, Gaspar Personal Portfolio, html, css">
     <meta name="author" content="Gaspar | Personal Portfolio HTML Template">
     <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0">
+    <link rel="icon" href="{{asset('ui/assets/images/logo/favicon.ico')}}">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
 
     <!-- Favicons -->
