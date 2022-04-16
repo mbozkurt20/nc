@@ -131,6 +131,8 @@
                                                     <br>
                                                     <li>2.Adım <a target="_blank" href="{{url('portfolio/about')}}">Hakkımda</a> alanına giderek portföyünüzün temel alanlarını güncellemeniz gerekmektedir.</li>
                                                     <br>
+                                                    <li>3.Adım <a target="_blank" href="{{url('portfolio/resume')}}">Özgeçmiş</a> alanına giderek özgeçmiş bilginizi güncellemeniz gerekmektedir.</li>
+                                                    <br>
                                                     <li>3.adım <a target="_blank" href="{{url('portfolio/adult-information')}}">Diğer Bilgiler</a> alanına giderek portföyünüzün genel bilgilerini güncellemeniz gerekmektedir.</li>
                                                 </ul>
                                             </div>

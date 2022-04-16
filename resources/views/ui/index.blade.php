@@ -311,7 +311,7 @@
                     </div>
                 </div>
                 <div style="float: left" class="ready-player-1">
-                    <audio crossorigin preload="none">
+                    <audio autoplay crossorigin preload="none">
                         <source src="{{asset('music/audio/example-1.mp3')}}" type="audio/mpeg">
                     </audio>
                 </div>

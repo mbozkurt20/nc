@@ -107,8 +107,8 @@
         .skins, .eyes, .eyebrows, .mouths, .hairstyles, .haircolors, .facialhairs, .clothes, .fabriccolors, .backgroundcolors, .glasses, .glassopacity, .tattoos, .accesories {
             flex: 0 0 auto;
             top: 0;
-            width: 30px;
-            height: 30px;
+            width: 53px;
+            height: 53px;
             margin: 5px;
             border: 2px solid #7367f0;
             cursor: pointer;
@@ -759,6 +759,7 @@
             </div>
         </div>
     </div>
+    <br>
   <div class="card card-body col-4">
       <button onclick="capture()" class='text-center  btn btn-gradient-primary'>AVATAR İNDİR</button>
   </div>

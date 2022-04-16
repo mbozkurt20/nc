@@ -98,7 +98,7 @@
                         <!-- post 1 -->
                         <div class="card" style="background: black">
                             <div class="card-body">
-                                <iframe  width="470" height="367" src="https://www.youtube.com/embed/4X2shUdambE" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                                <iframe  width="470" height="367" src="https://www.youtube.com/embed/p7K01putPns" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                             </div>
                         </div>
                     </div>

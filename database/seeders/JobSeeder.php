@@ -16,9 +16,10 @@ class JobSeeder extends Seeder
     public function run()
     {
         $datas = [
-            ['name' => 'Developer'],
+            ['name' => 'Artist'],
             ['name' => 'Designer'],
             ['name' => 'Model'],
+            ['name' => 'Developer'],
             ['name' => 'Consulting'],
             ['name' => 'Instructor'],
             ['name' => 'Photographer'],
@@ -28,6 +29,8 @@ class JobSeeder extends Seeder
             ['name' => 'Freelancer'],
             ['name' => 'Human Resources'],
             ['name' => 'Technician'],
+            ['name' => 'Entrepreneur'],
+
         ];
 
         foreach ($datas as $data){

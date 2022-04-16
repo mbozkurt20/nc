@@ -14,7 +14,15 @@ class Portfolios extends Component
 
     public function render()
     {
-        $users = User::where('status',true)->where('freeze',false)->whereNotNull('full_name')->whereNotNull('photo')->paginate(9);
+        $users = User::where('status',true)->where('freeze',false)->whereHas('resume',function ($q){
+            $q->whereNotNull('resume');
+        })->whereHas('about',function ($q){
+            $q->whereNotNull('image');
+        })
+            ->whereNotNull('full_name')
+            ->whereNotNull('photo')
+            ->whereNotNull('job')
+            ->paginate(9);
         return view('livewire.ui.portfolios',compact('users'));
     }
 }

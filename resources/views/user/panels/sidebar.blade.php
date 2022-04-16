@@ -7,7 +7,7 @@
         <ul class="nav navbar-nav flex-row">
             <li class="nav-item mr-auto">
                 <a class="navbar-brand" href="{{route('home')}}">
-                   <img style="height: 5vh;width: auto" src="{{asset('ui/assets/images/logo/unnamedLogo.png')}}" alt="">
+                    <h4 style="color: #FF014F"><strong>Ben Kim Miyim?</strong></h4>
                 </a>
             </li>
             <li class="nav-item nav-toggle">

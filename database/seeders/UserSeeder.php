@@ -18,13 +18,13 @@ class UserSeeder extends Seeder
      */
     public function run()
     {
-        $faker = Factory::create();
-        for ($i=0; $i<=5; $i++){
+
             $user = new User();
-            $user['full_name'] = $faker->name;
-            $user['job'] = 'Developer';
-            $user['email'] = $faker->email;
-            $user['username'] = $faker->userName;
+            $user['full_name'] = 'Mehmet Emin Bozkurt';
+            $user['job'] = 'Software Developer';
+            $user['email'] = 'mbozkurt020@hotmail.com';
+            $user['username'] = 'mehmet.bozkurt';
+            $user['active'] = true;
             $user['password'] = Hash::make('123456789');
             $user->save();
 
@@ -32,11 +32,11 @@ class UserSeeder extends Seeder
                 'user_id' => $user->id,
                 'country' => 'Turkey',
                 'countryCode' => '3300',
-                'region' => 'deneme',
-                'regionName' => 'deneme',
+                'region' => '',
+                'regionName' => '',
                 'zip' =>1233,
                 'ip_address' => '192.166.12.2'
             ]);
-        }
+
     }
 }

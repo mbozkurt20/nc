@@ -75,7 +75,7 @@
                     "slug": "user.about"
                 },
                 {
-                    "url": "user/portfolio/resume",
+                    "url": "/portfolio/resume",
                     "name": "resume",
                     "icon": "pen-tool",
                     "slug": "user.resume"
