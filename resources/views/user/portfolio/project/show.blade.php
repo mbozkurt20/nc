@@ -11,6 +11,8 @@
                             <ol class="breadcrumb">
                                 <li class="breadcrumb-item"><a href="{{route('home')}}">Anasayfa</a>
                                 </li>
+                                <li class="breadcrumb-item"><a href="{{url('portfolio/projects')}}">Projeler</a>
+                                </li>
                                 <li class="breadcrumb-item active">İçerik Görüntüle
                                 </li>
                             </ol>

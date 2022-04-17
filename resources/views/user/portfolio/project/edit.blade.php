@@ -106,7 +106,7 @@
                                                     <div class="col-md-12">
                                                         <br>
                                                         <div class="form-group">
-                                                            <label for="itemDetail">Proje Görselleri</label><br>
+                                                            <label for="itemDetail">Proje Görselleri </label><br>
                                                             <input value="{{$project->images}}" multiple type="file" name="images[]" class="form-control">
                                                         </div>
                                                     </div>

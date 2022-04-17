@@ -27,6 +27,7 @@
 <!-- Main JS-->
 <script src="{{asset('assets/js/main.js')}}"></script>
 
+
 <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
 <script src="{{asset('js/scripts/toastr.js')}}"></script>
 

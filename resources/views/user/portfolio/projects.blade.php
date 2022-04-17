@@ -1,6 +1,35 @@
 @extends('user/layouts/contentLayoutMaster')
 
 @section('page-style')
+    <style>
+        [type="file"] {
+            /* Style the color of the message that says 'No file chosen' */
+            color: #878787;
+        }
+        [type="file"]::-webkit-file-upload-button {
+            background: #7367F0;
+            border: 2px solid #7367F0;
+            border-radius: 4px;
+            color: #fff;
+            cursor: pointer;
+            font-size: 10px;
+            outline: none;
+            padding: 10px 25px;
+            text-transform: uppercase;
+            transition: all 1s ease;
+        }
+
+        [type="file"]::-webkit-file-upload-button:hover {
+            background: #fff;
+            border: 2px solid #ff0084;
+            color: #FF014F;
+        }
+
+        /* GENERAL STYLING OF PAGE — NOT APPLICABLE TO EXAMPLE */
+        body {
+            padding: 20px;
+        }
+    </style>
     <link rel="stylesheet" type="text/css" href="{{asset('user/vendors/css/file-uploaders/dropzone.min.css')}}">
     <link rel="stylesheet" type="text/css" href="{{asset('user/css/plugins/forms/form-file-uploader.css')}}">
     <link rel="stylesheet" href="{{asset('user/vendors/css/pickers/flatpickr/flatpickr.min.css')}}">
@@ -147,10 +176,11 @@
                                                     <div class="col-md-12">
                                                         <div class="form-group">
                                                             <label for="itemDetail">Proje Görselleri</label><br>
-                                                            <input multiple type="file" name="images[]" class="form-control">
+                                                            <input multiple type="file" name="images[]" >
                                                         </div>
+                                                        <hr>
                                                     </div>
-                                                    <br>
+
                                                     <div class="col-md-12 col-12">
                                                         <div class="form-group">
                                                             <label for="itemDetail">Proje İçeriği</label><br>

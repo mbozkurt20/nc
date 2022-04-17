@@ -18,6 +18,7 @@ class UiController extends Controller
      */
     public function index()
     {
+
         return view('ui.index');
     }
 
@@ -81,15 +82,19 @@ class UiController extends Controller
 
     public function portfolio($username)
     {
-
         $user = User::where('username',$username)->first();
-        $skills = $user->adult ? $user->adult->skills : [];
+        $result = json_decode($user->adult->skills);
+
+        $skills = $user->adult ? $result : [];
         return view('ui.dark.index',compact('user','skills'));
     }
 
     public function projectDetail($slug){
         $project = User\UserProject::where('slug',$slug)->first();
-        return view('ui.dark.project-detail',compact('project'));
+
+        $user = $project->userData;
+
+        return view('ui.dark.project-detail',compact('project','user'));
     }
     /**
      * Show the form for creating a new resource.

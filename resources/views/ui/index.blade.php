@@ -53,7 +53,7 @@
                                 <div class="content">
                                     <h4 class="title"><a href="#">Güçlü ve Zayıf Yönlerin</a></h4>
                                     <p class="description">
-                                        Kendi swot analizini yapmalı farklılıklarını öğrenmelisin.</p>
+                                        Kendi swot analizini yaparak farklılıklarını öğrenmelisin.</p>
                                     <a class="read-more-button" href="#"><i class="feather-arrow-right"></i></a>
                                 </div>
                             </div>
@@ -71,7 +71,7 @@
                                 </div>
                                 <div class="content">
                                     <h4 class="title"><a href="#">Hobilerin</a></h4>
-                                    <p class="description">Hobilerinin farkında olmalısın.</p>
+                                    <p class="description">Bazı şirketler için kişilerin hobileri büyük önem arz ediyor. Sende ana dalın dışında neler yapmayı seversin, nelere ilgi duyarsın.</p>
                                     <a class="read-more-button" href="#"><i class="feather-arrow-right"></i></a>
                                 </div>
                             </div>
@@ -109,7 +109,7 @@
                                 </div>
                                 <div class="content">
                                     <h4 class="title"><a href="#">Yabancı Dil</a></h4>
-                                    <p class="description">Hangi yabancı dillerde ne seviyelerdeyim diye bir düşünmelisin.</p>
+                                    <p class="description">Hangi yabancı dillerde hangi seviyelerdeyim diye bir düşünmelisin.</p>
                                     <a class="read-more-button" href="#"><i class="feather-arrow-right"></i></a>
                                 </div>
                             </div>

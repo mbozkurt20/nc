@@ -81,8 +81,7 @@
     <footer id="footer">
         <div class="container wow flipInX animated" data-wow-duration="2s">
             <h3>{{$user->full_name}}</h3>
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Excepturi soluta perferendis maiores ullam beatae
-                inventore!</p>
+            <p>{{$user->adult != null ? $user->adult->me : ''}}</p>
             <div class="social-links">
                 <a target="_blank" href="{{$user->userDetail->twitter}}" class="twitter"><i class="fab fa-twitter"></i></a>
                 <a target="_blank" href="{{$user->userDetail->facebook}}" class="facebook"><i class="fab fa-facebook-f"></i></a>
@@ -91,7 +90,9 @@
                 <a target="_blank" href="{{$user->userDetail->linkedin}}" class="linkedin"><i class="fab fa-linkedin-in"></i></a>
             </div>
             <div class="copyright">
-                Copyright© &nbsp;2022 <a> benkimmiyim </a>&nbsp;&nbsp;<i class="fa fa-heart wow pulse" data-wow-iteration="infinite"
+                Copyright© &nbsp;<script>
+                    document.write(new Date().getFullYear())
+                </script><a> benkimmiyim </a>&nbsp;&nbsp;<i class="fa fa-heart wow pulse" data-wow-iteration="infinite"
                                                             data-wow-duration="500ms"></i>&nbsp;&nbsp; Tüm Haklara Sahiptir
             </div>
         </div>

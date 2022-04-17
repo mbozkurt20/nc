@@ -72,7 +72,6 @@
                                                             <b class="is-hidden">{{$job->name}}.</b>
                                                         @endif
                                                     @endforeach
-
                                                 </span>
                                             </span>
                                         <!-- type headline end -->
