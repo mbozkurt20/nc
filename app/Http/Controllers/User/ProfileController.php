@@ -23,6 +23,16 @@ class ProfileController extends Controller
         return view('user/profile/index', compact('pageConfigs'));
     }
 
+    public function create(){
+        $user = \auth()->user();
+        if ($user->theme == 1){
+            $user->theme = 0;
+        }else{
+            $user->theme = 1;
+        }
+        $user->update();
+    }
+
     public function editPage(){
 
         $pageConfigs = ['pageHeader' => false];

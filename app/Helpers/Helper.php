@@ -26,7 +26,23 @@ class Helper
             }
 
         } else {
-            $data = config('custom.custom');
+            $data = [
+                'mainLayoutType' => 'vertical', // Options[String]: vertical(default), horizontal
+                'theme' => \auth()->user()->theme == 1 ? 'dark' : 'light', // options[String]: 'light'(default), 'dark', 'bordered', 'semi-dark'
+                'sidebarCollapsed' => false, // options[Boolean]: true, false(default) (warning:this option only applies to the vertical theme.)
+                'navbarColor' => '', // options[String]: bg-primary, bg-info, bg-warning, bg-success, bg-danger, bg-dark (default: '' for #fff)
+                'horizontalMenuType' => 'floating', // options[String]: floating(default) / static /sticky (Warning:this option only applies to the Horizontal theme.)
+                'verticalMenuNavbarType' => 'floating', // options[String]: floating(default) / static / sticky / hidden (Warning:this option only applies to the vertical theme)
+                'footerType' => 'static', // options[String]: static(default) / sticky / hidden
+                'layoutWidth' => 'full', // options[String]: full(default) / boxed,
+                'showMenu' => true, // options[Boolean]: true(default), false //show / hide main menu (Warning: if set to false it will hide the main menu)
+                'bodyClass' => '', // add custom class
+                'pageHeader' => true, // options[Boolean]: true(default), false (Page Header for Breadcrumbs)
+                'contentLayout' => 'default', // options[String]: default, content-left-sidebar, content-right-sidebar, content-detached-left-sidebar, content-detached-right-sidebar (warning:use this option if your whole project with sidenav Otherwise override this option as page level )
+                'defaultLanguage' => 'tr',    //en(default)/de/pt/fr here are four optional language provided in theme
+                'blankPage' => false, // options[Boolean]: true, false(default) (warning:only make true if your whole project without navabr and sidebar otherwise override option page wise)
+                'direction' => env('MIX_CONTENT_DIRECTION', 'ltr'), // Options[String]: ltr(default), rtl
+            ];
         }
         // default data array
         $DefaultData = [
@@ -130,7 +146,7 @@ class Helper
         ];
         // set default language if session hasn't locale value the set default language
 
-        /*if (!session()->has('locale')) { //burası default dili getiryodu panelde local dilini engelliyordu
+        /*if (!session()->has('locale')) { //buras覺 default dili getiryodu panelde local dilini engelliyordu
             app()->setLocale($layoutClasses['defaultLanguage']);
         }*/
 

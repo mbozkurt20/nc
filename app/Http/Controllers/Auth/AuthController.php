@@ -102,7 +102,7 @@ class AuthController extends Controller
             'ip_address' =>$json['query']
         ]);
 
-         Mail::send(new VerificationEmail($user));
+        Mail::send(new VerificationEmail($user));
 
         return response()->json('Kayıt Başarıyla Gerçekleşti',201);
     }

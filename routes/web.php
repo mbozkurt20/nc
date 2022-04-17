@@ -23,9 +23,8 @@ Route::get('/login',[AuthController::class,'loginPage'])->name('loginPage');
 Route::post('/login',[AuthController::class,'login'])->name('login');
 Route::get('register', [AuthController::class, 'registerPage'])->name('register.page');
 Route::post('register', [AuthController::class, 'register'])->name('registerr');
-Route::post('logout', [AuthController::class, 'logout'])->name('logout');
 Route::get('verify/{token}', [VerifyController::class,'VerifyEmail']);
-
+Route::post('logout', [AuthController::class, 'logout'])->name('logout');
 // Password Reset Routes...
 Route::get('forget-password', [ForgotPasswordController::class, 'showForgetPasswordForm'])->name('forget.password.get');
 Route::post('forget-password', [ForgotPasswordController::class, 'submitForgetPasswordForm'])->name('forget.password.post');

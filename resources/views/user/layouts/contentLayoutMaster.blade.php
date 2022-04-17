@@ -10,7 +10,7 @@
 
 <html lang="{{isset($user) ?? $user->lang }}"
       data-textdirection="{{ env('MIX_CONTENT_DIRECTION') === 'rtl' ? 'rtl' : 'ltr' }}"
-      class="{{ ($configData['theme'] === 'light') ? '' : $configData['layoutTheme'] }}">
+      class="{{ ($configData['theme'] === 'light') ? 'light' : $configData['layoutTheme'] }}">
 
 <head>
     <link rel="icon" type="image/x-icon" href="">

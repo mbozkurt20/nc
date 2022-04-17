@@ -55,9 +55,8 @@
                             {{auth()->user()->full_name}}
                         </li>
                         <li class="nav-item d-none d-lg-block">
-                            <a class="nav-link nav-link-style">
-                                <i class="ficon"
-                                   data-feather="{{($configData['theme'] === 'dark') ? 'sun' : 'moon' }}"></i>
+                            <a onclick="theme()" class="nav-link nav-link-style">
+                                <i class="ficon" data-feather="{{($configData['theme'] === 'dark') ? 'sun' : 'moon' }}"></i>
                             </a>
                         </li>
                         <li class="nav-item dropdown dropdown-user">
@@ -79,15 +78,10 @@
                                     <i class="mr-50" data-feather="user"></i> Profil
                                 </a>
                                 <div class="dropdown-divider"></div>
-
-                                <form action="{{route('logout')}}" method="POST">
-                                    @csrf
-                                    <button class="dropdown-item" style="width:100% !important;">
-                                        <i class="mr-50" data-feather="power"></i>
-                                        Çıkış Yap
-                                    </button>
-                                </form>
-
+                                <a href="{{route('logout')}}" class="dropdown-item" style="width:100% !important;">
+                                    <i class="mr-50" data-feather="power"></i>
+                                    Çıkış Yap
+                                </a>
                             </div>
                         </li>
                     </ul>
@@ -234,5 +228,17 @@
                     </a>
                 </li>
             </ul>
+            <script>
+                function theme(){
+                    axios({
+                        method : 'get',
+                        url : '{{route('profile.create')}}'
+                    }).then(res=>{
+
+                    }).catch(err=>{
+
+                    })
+                }
+            </script>
         {{-- Search Ends --}}
         <!-- END: Header-->

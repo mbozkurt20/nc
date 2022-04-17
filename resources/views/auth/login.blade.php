@@ -21,7 +21,7 @@
                 <h2  class="title">Giriş Yap</h2>
                 <div class="input-field">
                     <i class="fas fa-user"></i>
-                    <input type="text" name="username" autocomplete="username" placeholder="Kullanıcı Adınız" required="yes">
+                    <input type="text" name="username" autocomplete="username" placeholder="Kullanıcı Adı" required="yes">
                 </div>
                 <div class="input-field">
                     <i class="fas fa-lock"></i>

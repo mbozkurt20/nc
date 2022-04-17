@@ -139,7 +139,6 @@
             </section>
             <!--/ profile info section -->
         </div>
-
     </div>
 @endsection
 

@@ -10,6 +10,7 @@ use App\Models\User\UserResume;
 use App\Models\User\UserService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 
@@ -25,7 +26,6 @@ class HomeController extends Controller
 
     public function index()
     {
-
         $shareComponent = \Share::page(
             route('portfolio',\auth()->user()->username),
             'Ben Kim Miyim '.\auth()->user()->full_name.' Profilini İncele',
