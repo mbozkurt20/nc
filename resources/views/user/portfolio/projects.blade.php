@@ -104,14 +104,14 @@
                                             <div data-repeater-list="projects">
                                                 <div class="row d-flex align-items-end">
                                                     <div class="col-md-4 col-12">
-                                                        <div class="form-group">
+                                                        <div class="form-group card ">
                                                             <label for="category"> Kategori / Başlık </label>
                                                             <input required name="category" type="text" class="form-control" id="category" aria-describedby="category"
                                                                    placeholder="web design"/>
                                                         </div>
                                                     </div>
                                                     <div class="col-md-4 col-12">
-                                                        <div class="form-group">
+                                                        <div class="form-group card">
                                                             <label for="category">Bu proje hangi alanı içeriyor? </label>
                                                             <select required class="form-control" aria-describedby="domain" name="domain" id="">
                                                                 <option value="web">Web</option>
@@ -122,7 +122,7 @@
                                                         </div>
                                                     </div>
                                                     <div class="col-md-4 col-12">
-                                                        <div class="form-group">
+                                                        <div class="form-group card">
                                                             <label for="date">Proje Tarihi </label>
                                                             <input  type="text" class="form-control bg-white date-picker"
                                                                     name="date"  required>
@@ -131,13 +131,13 @@
                                                 </div>
                                                 <div class="row">
                                                     <div class="col-md-6 col-3">
-                                                        <div class="form-group">
+                                                        <div class="form-group card">
                                                             <label for="itemDetail">Proje Url (Varsa)</label>
                                                             <input class="form-control" aria-describedby="url" type="url" name="url">
                                                         </div>
                                                     </div>
                                                     <div class="col-md-6 col-3">
-                                                        <div class="form-group">
+                                                        <div class="form-group card">
                                                             <label for="itemDetail">Proje Sahipliği</label>
                                                             <input required class="form-control" aria-describedby="client" placeholder="BKM Company" type="text" name="client">
                                                         </div>

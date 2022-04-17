@@ -312,7 +312,7 @@
                 </div>
                 <div style="float: left" class="ready-player-1">
                     <audio autoplay crossorigin preload="none">
-                        <source src="{{asset('music/audio/example-1.mp3')}}" type="audio/mpeg">
+                        <source src="{{asset('music/audio/'.rand(1,2).'.mp3')}}" type="audio/mpeg">
                     </audio>
                 </div>
                 <img  style="height: 20vh;width: auto;float: right;margin-right: 4%" src="{{asset('assets/img/google-play-store-icon-2.jpg')}}" alt="">

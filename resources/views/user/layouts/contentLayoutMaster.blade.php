@@ -33,13 +33,13 @@
 
         *::-webkit-scrollbar-track {
             border-radius: 20px;
-            background: white;        /* color of the tracking area */
+            background: #181c34;        /* color of the tracking area */
         }
 
         *::-webkit-scrollbar-thumb {
             background-color:  #7367f0;    /* color of the scroll thumb */
             border-radius: 20px;       /* roundness of the scroll thumb */
-            border: 2px solid  white;  /* creates padding around scroll thumb */
+            border: 2px solid  #181c34;  /* creates padding around scroll thumb */
         }
     </style>
     @include('user/panels/styles')
