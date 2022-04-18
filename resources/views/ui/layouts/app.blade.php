@@ -17,8 +17,8 @@
         <div class="inner">
             <div class="menu-top">
                 <div class="menu-header">
-                    <a class="logo" href="https://rainbowit.net/html/inbio/">
-                        <img height="150" width="150" src="{{asset('ui/assets/images/logo/uilogo.png')}}" alt="Personal Portfolio">
+                    <a class="logo" href="{{url('/')}}">
+                        <img height="150" width="150" src="{{asset('ui/assets/images/logo/unnamedLogo.png')}}" alt="">
                     </a>
                     <div class="close-button">
                         <button class="close-menu-activation close"><i data-feather="x"></i></button>
@@ -30,20 +30,12 @@
 
                 <ul class="primary-menu nav nav-pills">
                   @if(auth()->check())
-                        <li class="nav-item">
-                            {{auth()->user()->full_name}}
-                        </li>
-                        <li class="nav-item"><a href="">Profilim</a></li>
-                        <li class="nav-item">
-                            <a href="">Çıkış Yap</a>
-                        </li>
-
+                        <p style="color: #878E99;font-size: medium" class="p-1"> {{auth()->user()->full_name}}</p>
+                        <a style="text-decoration: none;color: #878E99;font-size: medium" class="p-2" href="{{route('home')}}">Profilim</a>
+                        <a style="text-decoration: none;color: #878E99;font-size: medium" class="p-2" href="{{route('logout')}}">Çıkış Yap</a>
                     @else
-                        <li class="nav-item"><a class="nav-link smoth-animation" target="_blank"
-                                                href="{{route('loginPage')}}">GİRİŞ YAP</a></li>
-                        <li class="nav-item"><a class="nav-link smoth-animation"
-                                                href="{{route('loginPage')}}">KAYDOL</a>
-                        </li>
+                        <a style="text-decoration: none;color: #878E99;font-size: medium" class="p-1 nav-link " href="{{route('loginPage')}}">GİRİŞ YAP</a>
+                       <a style="text-decoration: none;color: #878E99;font-size: medium" class="p-1 nav-link " href="{{route('loginPage')}}">KAYDOL</a>
                     @endif
                 </ul>
             </div>

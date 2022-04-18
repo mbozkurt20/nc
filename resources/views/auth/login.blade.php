@@ -78,7 +78,7 @@
                 <a href="#" class="key use-keyboard-input">Sanal Klavye</a>
                 <label class="check">
                     <input type="checkbox" checked="checked">
-                    <span class="checkmark"> <a href="terms.html">Şartlar ve hizmetleri </a> kabul ediyorum </span>
+                    <span class="checkmark"> <a href="#">Şartlar ve hizmetleri </a> kabul ediyorum </span>
                 </label>
                 <input type="submit" value="Hesap Oluştur" class="btn solid">
                 <p class="social-text">ile kayıt olabilirsiniz:</p>
@@ -140,7 +140,7 @@
             toastr.success('Giriş Yapılıyor...')
             console.log(res)
             setTimeout(() => {
-                location.href = '/'
+                location.href = '/home'
             }, 1200)
         }).catch(err => {
             if (err.response.status == 400) {
