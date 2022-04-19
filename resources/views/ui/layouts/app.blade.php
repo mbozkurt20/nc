@@ -18,7 +18,7 @@
             <div class="menu-top">
                 <div class="menu-header">
                     <a class="logo" href="{{url('/')}}">
-                        <img height="150" width="150" src="{{asset('ui/assets/images/logo/unnamedLogo.png')}}" alt="">
+                        <img style="height: 13vh;width: auto" src="{{asset('ui/assets/images/logo/unnamedLogo.png')}}" alt="">
                     </a>
                     <div class="close-button">
                         <button class="close-menu-activation close"><i data-feather="x"></i></button>
@@ -100,7 +100,7 @@
                                             <i data-feather="file-text"></i>
                                         </div>
                                         <div class="content">
-                                            <h4 class="title"><a href="#">Eğtim Bilgileriniz</a></h4>
+                                            <h4 class="title"><a href="#">Eğitim Bilgileriniz</a></h4>
                                             <p class="description">Aldığınız diploma, sertifikalar, kurslar ve katıldığınız programlar gibi bilgiler herzaman etkileyici olmuştur.</p>
                                         </div>
                                     </div>
