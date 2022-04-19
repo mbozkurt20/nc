@@ -1,5 +1,4 @@
 @extends('user/layouts/contentLayoutMaster')
-
 @section('page-style')
     <style>
         .svg {
@@ -157,7 +156,6 @@
 @endsection
 
 @section('content')
-
     <div class="card card-body" id='avatar'>
         <svg class="svg" id='hair_back' xmlns='http://www.w3.org/2000/svg'
              xmlns:xlink='http://www.w3.org/1999/xlink' width='360px' height='360px'
@@ -760,15 +758,12 @@
         </div>
     </div>
     <br>
-  <div class="card card-body col-4">
-      <button onclick="capture()" class='text-center  btn btn-gradient-primary'>AVATAR İNDİR</button>
-  </div>
+    <div class="card card-body col-4">
+        <small class="mb-2">Sayfayı tamamen aşağıya kaydırdıktan sonra avatarını indirebilirsin.</small>
 
-
-
-
+        <button onclick="capture()" class='text-center  btn btn-gradient-primary'>AVATAR İNDİR</button>
+    </div>
 @endsection
-
 
 @section('page-script')
     <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.0.0-rc.5/dist/html2canvas.min.js"></script>
@@ -782,7 +777,6 @@
             });
         }
     </script>
-
     <script>
         var skins = ["ffdbb4", "edb98a", "fd9841", "fcee93", "d08b5b", "ae5d29", "614335"];
         var eyes = ["default", "dizzy", "eyeroll", "happy", "close", "hearts", "side", "wink", "squint", "surprised", "winkwacky", "cry"];

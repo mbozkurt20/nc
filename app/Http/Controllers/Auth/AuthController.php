@@ -54,6 +54,7 @@ class AuthController extends Controller
     }
 
     public function register(Request $request){
+
         $rules = [
             'email' => 'email|required|unique:users',
             'username' => 'required|unique:users',
@@ -79,6 +80,17 @@ class AuthController extends Controller
             $errors = $messages->all();
             return response()->json($errors, 400);
         }
+
+        $result = preg_replace("/[^a-zA-Z0-9]+/", "", $request->username);
+        if (strlen($result) != strlen($request->username)){
+            return response()->json('Kullanıcı adı için özel karakter giremezsiniz!',400);
+        }
+
+        if (strlen($request->username) < 6 || strlen($request->username) > 50){
+            return response()->json('maxLength','Kullanıcı adı minimum 6 ve maximum 50 karakter olmalıdır',400);
+        }
+
+
 
         $user = User::create([
             'email' => $request->email,
