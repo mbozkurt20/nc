@@ -85,12 +85,7 @@
                     <div class="col-md-4 col-12">
                         <div class="form-group">
                             <label for="category">Bu proje hangi alanı içeriyor? </label>
-                            <select disabled required class="form-control" aria-describedby="domain" name="domain" id="">
-                                <option {{$project->domain == 'web' ? 'selected' : ''}} value="web">Web</option>
-                                <option {{$project->domain == 'app' ? 'selected' : ''}} value="app">App</option>
-                                <option {{$project->domain == 'desktop' ? 'selected' : ''}} value="desktop">Desktop</option>
-                                <option {{$project->domain == 'other' ? 'selected' : ''}} value="other">Diğer</option>
-                            </select>
+                            <p class="mt-2 fw-bold">{{$project->domain}}</p>
                         </div>
                     </div>
                     <div class="col-md-4 col-12">

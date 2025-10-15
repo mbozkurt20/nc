@@ -125,17 +125,8 @@
 
                                             <div class="col-12 col-sm-6">
                                                 <div class="form-group">
-                                                    <label for="account-phone">Yazılım Alanınız</label>
-                                                    <select class="form-control" id="account-job" name="job" id="">
-                                                        @foreach($jobs as $job)
-                                                            @if($job->name == Auth::user()->job)
-                                                                <option selected
-                                                                        value="{{$job->name}}">{{$job->name}}</option>
-                                                            @else
-                                                                <option value="{{$job->name}}">{{$job->name}}</option>
-                                                            @endif
-                                                        @endforeach
-                                                    </select>
+                                                    <label for="account-phone">Sektör Alanınız</label>
+                                                    <input value="{{ auth()->user()->job }}" class="form-control" name="job">
                                                 </div>
                                             </div>
                                             <div class="col-12 col-sm-6">
@@ -143,7 +134,7 @@
                                                     <label for="account-location">Lokasyon</label>
                                                     <select class="form-control" id="account-job" name="location" id="">
                                                         @foreach(\font\cities() as $city)
-                                                            @if($city == auth()->user()->city)
+                                                            @if($city == auth()->user()->location)
                                                                 <option selected value="{{$city}}">{{$city}}</option>
                                                             @else
                                                                 <option value="{{$city}}">{{$city}}</option>

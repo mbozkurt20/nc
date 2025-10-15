@@ -74,13 +74,10 @@
                                     <p class="card-text">{{$auth->full_name}}</p>
                                     <p class="card-text">{{$auth->phone}}</p>
                                     <p class="card-text">{{$auth->birth_data}}</p>
-                                    <div class="mt-2">
-                                        <h5 class="mb-75">Katılma Tarihi:</h5>
-                                        <p class="card-text">{{date('d-m-Y H:i',strtotime($auth->created_at))}}</p>
-                                    </div>
+
                                     <div class="mt-2">
                                         <h5 class="mb-75">Lokasyon:</h5>
-                                        <p class="card-text">{{$auth->userDetail->regionName}} / {{$auth->userDetail->country}} </p>
+                                        <p class="card-text">{{$auth->location}} / {{$auth->userDetail->country}} </p>
                                     </div>
                                     <div class="mt-2">
                                         <h5 class="mb-75">Email:</h5>
@@ -97,7 +94,7 @@
                         <div class="col-lg-6 col-12 order-1 order-lg-2">
                             <!-- post 1 -->
                             <div class="card card-body">
-                                <iframe height="280" src="https://www.youtube.com/embed/p7K01putPns" title="Ben Kim Miyim" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                                <iframe height="280" src="https://www.youtube.com/embed/p7K01putPns" title="{{env('APP_NAME')}}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
                             </div>
                         </div>

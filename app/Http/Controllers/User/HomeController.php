@@ -125,7 +125,6 @@ class HomeController extends Controller
 
     public function projectUpdate(Request $request,$projectId)
     {
-
         $emp = UserProject::find($projectId);
 
         $validator = Validator::make($request->all(),[
@@ -253,12 +252,11 @@ class HomeController extends Controller
 
     public function aboutSave(Request $request)
     {
-
         $validator = Validator::make($request->all(), [
             'gender' => 'required',
             'birth_date' => 'required',
             'freelance' => 'required',
-            'level' => 'required',
+            'level' => 'nullable',
         ]);
 
         if ($validator->fails()) {
@@ -283,7 +281,7 @@ class HomeController extends Controller
         $about->project = $request->project;
         $about->year = $request->year;
         $about->freelance = $request->freelance;
-        $about->level = $request->level;
+        $about->level = $request->level??0;
         $about->skills = json_encode($request->skills);
 
         if (!UserAbout::where('user_id', $authId)->exists()) {

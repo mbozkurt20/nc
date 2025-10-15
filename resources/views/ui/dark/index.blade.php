@@ -11,11 +11,13 @@
         <div class="container">
             <span class="background"></span>
             <div class="row">
-                <div class="col-12 wow bounceInUp" data-wow-duration="3s">
-                    <div class="hero-img">
-                        <img src="{{asset('storage/adultInformation/'.$user->adult->background)}}" alt="">
+                @isset($user->adult->background)
+                    <div class="col-12 wow bounceInUp" data-wow-duration="3s">
+                        <div class="hero-img">
+                            <img src="{{asset('storage/adultInformation/'.$user->adult->background)}}" alt="">
+                        </div>
                     </div>
-                </div>
+                @endisset
                 <div class="col-12 wow bounceInDown" data-wow-duration="3s">
                     <div class="hero-box">
                         <h1>{{$user->full_name}}</h1>
@@ -114,27 +116,29 @@
                             </div>
                         </div>
                     </div><!-- End .content-->
-                    <div class="row">
-                        <div class="skills-content ps-lg-4">
-                          <div class="col-12">
-                             <div class="row">
-                                 @forelse(json_decode($user->about->skills) as $skill)
-                                     <div class="col-md-6">
-                                         <div class="progress">
-                                             <span class="skill">{{$skill->alan}} <i class="val">{{$skill->range}}%</i></span>
-                                             <div class="progress-bar-wrap">
-                                                 <div class="progress-bar  progress-bar-striped progress-bar-animated" role="progressbar"
-                                                      aria-valuenow="{{$skill->range}}" aria-valuemin="1" aria-valuemax="100">
-                                                 </div>
-                                             </div>
-                                         </div>
-                                     </div>
-                                 @empty
-                                 @endforelse
-                             </div>
-                          </div>
+                    @isset($user->about->skills)
+                        <div class="row">
+                            <div class="skills-content ps-lg-4">
+                                <div class="col-12">
+                                    <div class="row">
+                                        @forelse(json_decode($user->about->skills) as $skill)
+                                            <div class="col-md-6">
+                                                <div class="progress">
+                                                    <span class="skill">{{$skill->alan}} <i class="val">{{$skill->range}}%</i></span>
+                                                    <div class="progress-bar-wrap">
+                                                        <div class="progress-bar  progress-bar-striped progress-bar-animated" role="progressbar"
+                                                             aria-valuenow="{{$skill->range}}" aria-valuemin="1" aria-valuemax="100">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        @empty
+                                        @endforelse
+                                    </div>
+                                </div>
+                            </div>
                         </div>
-                    </div>
+                    @endisset
                 </div>
             </div>
             <div class="resume wow fadeInRightBig animated" data-wow-duration="1.5s">

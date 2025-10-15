@@ -1,29 +1,13 @@
-<!-- modernizer JS -->
-<script src="{{asset('ui/assets/js/vendor/modernizer.min.js')}}"></script>
-<!-- jquery JS -->
-<script src="{{asset('ui/assets/js/vendor/jquery.js')}}"></script>
-<!-- Bootstrap JS -->
-<script src="{{asset('ui/assets/js/vendor/bootstrap.min.js')}}"></script>
+<script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/ui/asset/lib/wow/wow.min.js"></script>
+<script src="/ui/asset/lib/easing/easing.min.js"></script>
+<script src="/ui/asset/lib/waypoints/waypoints.min.js"></script>
+<script src="/ui/asset/lib/counterup/counterup.min.js"></script>
+<script src="/ui/asset/lib/owlcarousel/owl.carousel.min.js"></script>
+<script src="/ui/asset/lib/tempusdominus/js/moment.min.js"></script>
+<script src="/ui//asset/lib/tempusdominus/js/moment-timezone.min.js"></script>
+<script src="/ui//asset/lib/tempusdominus/js/tempusdominus-bootstrap-4.min.js"></script>
 
-<script src="{{asset('ui/assets/js/vendor/avoid-console.js')}}"></script>
-<script src="{{asset('ui/assets/js/vendor/waypoint.js')}}"></script>
-<script src="{{asset('ui/assets/js/vendor/wow.js')}}"></script>
-<script src="{{asset('ui/assets/js/vendor/feather.js')}}"></script>
-<script src="{{asset('ui/assets/js/vendor/aos.js')}}"></script>
-<script src="{{asset('ui/assets/js/vendor/text-type.js')}}"></script>
-
-<!-- main JS -->
-<script src="{{asset('ui/assets/js/main.js')}}"></script>
-
-<script src="https://unpkg.com/axios/dist/axios.min.js"></script>
-<script src="{{asset('js/scripts/toastr.js')}}"></script>
-
-
-<script src="{{asset('music/dist/js/green-audio-player.js')}}"></script>
-<script>
-    document.addEventListener('DOMContentLoaded', function() {
-        new GreenAudioPlayer('.ready-player-1', { showTooltips: true, showDownloadButton: false, enableKeystrokes: true });
-    });
-</script>
-
-
+<!-- Template Javascript -->
+<script src="/ui//asset/js/main.js"></script>

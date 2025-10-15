@@ -107,7 +107,7 @@
                                         <div class="col-12">
                                             <div class="form-group mb-2">
                                                 <label>İçerik</label>
-                                                <textarea required name="description" id="summernote" cols="30" rows="10"></textarea>
+                                                <textarea required name="description" id="summernote" cols="30" rows="28"></textarea>
                                             </div>
                                         </div>
 

@@ -89,26 +89,13 @@
                                         </div>
                                         <div class="col-md-6 col-sm-8">
                                             <div class="form-group">
-                                                <label for="freelance">Freelance</label>
+                                                <label for="freelance">Freelance Destek Hizmeti</label>
                                                 <select name="freelance" id="freelance" class="form-control" >
                                                     <option value="1">Mevcut</option>
                                                     <option value="0">Mevcut Değil</option>
                                                 </select>
                                             </div>
                                         </div>
-                                        <div class="col-md-6 col-sm-8">
-                                            <div class="form-group">
-                                                <label for="level">Seviye</label>
-                                                <select required name="level" id="level" class="form-control" >
-                                                    <option {{$auth->about  != null ? ($auth->about->level == 'Junior' ? 'selected' : '') : '' }} value="Junior">Junior</option>
-                                                    <option {{$auth->about  != null ? ($auth->about->level == 'Middle' ? 'selected' : '') : '' }} value="Middle">Middle</option>
-                                                    <option {{$auth->about  != null ? ($auth->about->level == 'Senior' ? 'selected' : '') : '' }} value="Senior">Senior</option>
-                                                    <option {{$auth->about  != null ? ($auth->about->level == 'Master' ? 'selected' : '') : '' }} value="Master">Master</option>
-                                                </select>
-                                            </div>
-                                        </div>
-
-
 
                                         <div class="col-12 mb-2">
                                             <div class="border rounded p-2">

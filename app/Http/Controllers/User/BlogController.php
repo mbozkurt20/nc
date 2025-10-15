@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\User;
 
+use App\Models\User;
 use App\Models\User\Blog\Blog;
 use App\Models\User\Blog\BlogComment;
 use App\Models\User\Blog\BlogTags;
@@ -165,11 +166,11 @@ class BlogController extends Controller
     }
 
     //-----------------------------------------
-    public function detail($slug)
+    public function detail($id)
     {
-        $blog = Blog::where('slug',$slug)->first();
-        $userID = $blog->userData->id;
-        $fourBlogs = Blog::where('slug','!=',$slug)->where('user_id',$userID)->orderByDesc('created_at')->limit(4)->get();
+        $blog = Blog::where('id',$id)->first();
+        $userID = User::first()->id;
+        $fourBlogs = Blog::where('id','!=',$id)->where('user_id',$userID)->orderByDesc('created_at')->limit(4)->get();
         $comments = BlogComment::where('blog_id',$blog->id)->where('confirm',true)->get();
         $color = ['danger','warning','success','primary','info'];
         $date1 = date('Y-m-d',strtotime($blog->created_at));

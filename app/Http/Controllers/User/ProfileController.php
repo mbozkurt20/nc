@@ -81,12 +81,12 @@ class ProfileController extends Controller
 
                 $request->validate([
                     'full_name' => ['required'],
-                    'location' => ['required'],
                     'phone' => ['required']
                 ]);
 
                 $data = [
                     "location" => $request->location,
+                    "job" => $request->job,
                     "full_name" => $request->full_name,
                     "phone" => $request->phone,
                 ];
@@ -95,6 +95,7 @@ class ProfileController extends Controller
                 $user->full_name = $request->full_name;
                 $user->phone = $request->phone;
                 $user->location = $request->location;
+                $user->job = $request->job;
                 $user->update();
 
                 $message = "Bilgiler Güncellendi.";

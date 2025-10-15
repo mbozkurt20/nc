@@ -32,7 +32,7 @@
                          style="background-image: url('{{asset('user/images/banner/banner.png')}}')">
                         <div class="card-body text-center">
                             <!-- main title -->
-                            <h2 class="text-primary">Ben Kim Miyim? </h2>
+                            <h2 class="text-primary"> {{env('APP_NAME')}}</h2>
 
                             <!-- subtitle -->
                             <p class="card-text mb-2"></p>
@@ -515,52 +515,6 @@
                 </section>
                 <!-- / frequently asked questions tabs pills -->
 
-                <!-- contact us -->
-                <section class="faq-contact">
-                    <div class="row mt-5 pt-75">
-                        <div class="col-12 text-center">
-                            <h2></h2>
-                            <p class="mb-3 mt-3">
-                                SSS'mizde bir sorunuzun cevabını bulamazsanız, her zaman bizimle iletişime geçebilirsiniz.
-                                Kısa süre içinde size cevap vereceğiz!
-                            </p>
-                        </div>
-
-                        <div class="col-sm-12">
-                            <div class="card text-center faq-contact-card shadow-none py-1">
-
-                                <div class="card-body">
-                                    <div class="avatar avatar-tag bg-light-primary mb-2 mx-auto">
-                                        <i data-feather="send" class="font-medium-3"></i>
-                                    </div>
-                                    <h4><a data-toggle="collapse" href="#collapseExample23" role="button"
-                                           aria-expanded="false" aria-controls="collapseExample">
-                                            {{route('portfolio',auth()->user()->username)}}
-                                        </a></h4>
-                                    <div class="collapse" id="collapseExample23">
-                                        {!! $shareComponent !!}
-                                    </div>
-                                    <span class="text-body">Porföyünü Sosyal Medyada Paylaş</span>
-                                </div>
-                            </div>
-                        </div>
-
-
-                        <div class="col-sm-12">
-                            <div class="card text-center faq-contact-card shadow-none py-1">
-
-                                <div class="card-body">
-                                    <div class="avatar avatar-tag bg-light-primary mb-2 mx-auto">
-                                        <i data-feather="mail" class="font-medium-3"></i>
-                                    </div>
-                                    <h4><a href="mailto:help@benkimmiyim.com">help@benkimmiyim.com</a></h4>
-                                    <span class="text-body">Daha hızlı yanıt almanın en iyi yolu!</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-                <!--/ contact us -->
 
             </div>
         </div>

@@ -113,12 +113,7 @@
                                                     <div class="col-md-4 col-12">
                                                         <div class="form-group card">
                                                             <label for="category">Bu proje hangi alanı içeriyor? </label>
-                                                            <select required class="form-control" aria-describedby="domain" name="domain" id="">
-                                                                <option value="web">Web</option>
-                                                                <option value="app">App</option>
-                                                                <option value="desktop">Desktop</option>
-                                                                <option value="other">Diğer</option>
-                                                            </select>
+                                                            <input class="form-control" name="domain">
                                                         </div>
                                                     </div>
                                                     <div class="col-md-4 col-12">
@@ -139,7 +134,7 @@
                                                     <div class="col-md-6 col-3">
                                                         <div class="form-group card">
                                                             <label for="itemDetail">Proje Sahipliği</label>
-                                                            <input required class="form-control" aria-describedby="client" placeholder="BKM Company" type="text" name="client">
+                                                            <input required class="form-control" aria-describedby="client" placeholder="{{env('APP_NAME')}}" type="text" name="client">
                                                         </div>
                                                     </div>
                                                 </div>

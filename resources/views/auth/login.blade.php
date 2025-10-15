@@ -28,86 +28,24 @@
                     <input type="password" name="password" autocomplete="current-password" placeholder="Şifreniz" id="id_password" required="yes">
                     <i class="far fa-eye" id="togglePassword" style="cursor: pointer;"></i>
                 </div>
-                <a href="#" class="key use-keyboard-input">Sanal Klavye</a>
-                <a class="pass" style="text-decoration: none" href="{{route('forget.password.get')}}">Şifrenizi mi unuttunuz?</a>
+
                 <input type="submit" value="Giriş Yap" class="btn solid">
-                <p class="social-text">ile giriş yapabilirsiniz:</p>
-                <div class="social-media">
-                    <a href="#" class="social-icon" aria-label="Register with Google">
-                        <i class="fab fa-google"></i>
-                    </a>
-                    <a href="#" class="social-icon" aria-label="Register with Discord">
-                        <i class="fab fa-discord"></i>
-                    </a>
-                    <a href="#" class="social-icon" aria-label="Register with Twitter">
-                        <i class="fab fa-twitter"></i>
-                    </a>
-                    <a href="#" class="social-icon">
-                        <i class="fab fa-facebook-f" aria-label="Register with Facebook"></i>
-                    </a>
-                </div>
+
                 <div class="social-media">
                     <a class="icon-mode" onclick="toggleTheme('dark');"><i class="fas fa-moon"></i></a>
                     <a class="icon-mode" onclick="toggleTheme('light');"><i class="fas fa-sun"></i></a>
                 </div>
                 <p class="text-mode">Tema Modu</p>
             </form>
-
-            <form id="registerForm" onsubmit="Register();return false" class="sign-up-form">
-                <h2 class="title">Kaydol</h2>
-
-                <div class="input-field">
-                    <i class="fas fa-user"></i>
-                    <input type="text" name="username" autocomplete="username" placeholder="Kullanıcı Adı" required>
-                </div>
-                <div class="input-field">
-                    <i class="fas fa-envelope"></i>
-                    <input type="email" name="email" autocomplete="email" placeholder="Email" required>
-                </div>
-                <div class="input-field">
-                    <i class="fas fa-lock"></i>
-                    <input type="password" name="password" autocomplete="current-password" placeholder="Şifre" id="id_reg" required>
-                    <i class="far fa-eye" id="toggleReg" style="cursor: pointer;"></i>
-                </div>
-                <div class="input-field">
-                    <i class="fas fa-lock"></i>
-                    <input type="password" name="password_confirmation" autocomplete="current-password" placeholder="Şifre Tekrarı" id="id_reg" required>
-                    <i class="far fa-eye" id="toggleReg" style="cursor: pointer;"></i>
-                </div>
-
-                <a href="#" class="key use-keyboard-input">Sanal Klavye</a>
-                <label class="check">
-                    <input type="checkbox" checked="checked">
-                    <span class="checkmark"> <a href="#">Şartlar ve hizmetleri </a> kabul ediyorum </span>
-                </label>
-                <input type="submit" value="Hesap Oluştur" class="btn solid">
-                <p class="social-text">ile kayıt olabilirsiniz:</p>
-                <div class="social-media">
-                    <a href="#" class="social-icon" aria-label="Register with Google">
-                        <i class="fab fa-google"></i>
-                    </a>
-                    <a href="#" class="social-icon" aria-label="Register with Discord">
-                        <i class="fab fa-discord"></i>
-                    </a>
-                    <a href="#" class="social-icon" aria-label="Register with Twitter">
-                        <i class="fab fa-twitter"></i>
-                    </a>
-                    <a href="#" class="social-icon">
-                        <i class="fab fa-facebook-f" aria-label="Register with Facebook"></i>
-                    </a>
-                </div>
-            </form>
         </div>
     </div>
     <div class="panels-container">
         <div class="panel left-panel">
             <div class="content">
-                <a title="Anasayfa" href="{{url('/')}}" class="btn transparent " style="padding: 2%;text-decoration: none"><i class="fa fa-home"></i></a>
-                <br>
-                <br>
-                <h3>Hesabınız yok mu?</h3>
-                <p>Portföyünü oluşturarak kendini tanıtmaya bir yerden başlamalısın... </p>
-                <button class="btn transparent" id="sign-up-btn">Kaydol</button>
+
+                <h3>Nihal Çağlar Mimarlık Ofisi</h3>
+                <p> </p>
+                <button style="display: none" class="btn transparent" id="sign-up-btn"></button>
             </div>
         </div>
 
@@ -131,6 +69,9 @@
 <script src="{{asset('js/scripts/toastr.js')}}"></script>
 
 <script>
+    window.onload = function () {
+        toggleTheme('dark')
+    }
     function login() {
         axios({
             method: 'post',

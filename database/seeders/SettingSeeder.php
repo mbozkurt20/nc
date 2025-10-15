@@ -15,7 +15,7 @@ class SettingSeeder extends Seeder
     public function run()
     {
         Setting::create([
-            'title' => 'Ben Kim Miyim?',
+            'title' => env('APP_NAME'),
         ]);
     }
 }

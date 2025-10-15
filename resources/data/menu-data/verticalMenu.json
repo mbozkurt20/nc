@@ -97,13 +97,6 @@
                     "name": "adult information",
                     "icon": "activity",
                     "slug": "user.adultInformation"
-                },
-
-                {
-                    "url": "portfolio/example",
-                    "name": "example portfolio",
-                    "icon": "airplay",
-                    "slug": "portfolio.example"
                 }
             ]
         },

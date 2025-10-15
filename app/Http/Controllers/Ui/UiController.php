@@ -6,20 +6,42 @@ use App\Models\User;
 use App\Models\User\Blog\BlogComment;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 
 class UiController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
+
     public function index()
     {
+        $user = User::find(1);
 
-        return view('ui.index');
+        $result = $user && $user->adult ? json_decode($user->adult->skills) : [];
+
+        $skills = $user && $user->adult ? $result : [];
+
+        return view('ui.index',compact('skills','user'));
+    }
+    public function projects()
+    {
+        $user = User::find(1);
+
+        $result = $user->adult ? json_decode($user->adult->skills) : [];
+
+        $skills = $user->adult ? $result : [];
+
+        return view('ui.projects',compact('skills','user'));
+    }
+    public function about()
+    {
+        $user = User::find(1);
+
+        $result = $user->adult ? json_decode($user->adult->skills) : [];
+
+        $skills = $user->adult ? $result : [];
+
+        return view('ui.about',compact('skills','user'));
     }
 
     public function contactForm(Request $request){
@@ -83,7 +105,8 @@ class UiController extends Controller
     public function portfolio($username)
     {
         $user = User::where('username',$username)->first();
-        $result = json_decode($user->adult->skills);
+
+        $result = $user->adult ? json_decode($user->adult->skills) : [];
 
         $skills = $user->adult ? $result : [];
         return view('ui.dark.index',compact('user','skills'));

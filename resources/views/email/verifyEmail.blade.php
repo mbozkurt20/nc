@@ -251,7 +251,7 @@
                             <table border="0" cellpadding="0" cellspacing="0">
                                 <tr>
                                     <td>
-                                        <h1>Ben Kim Miyim?</h1>
+                                        <h1>{{env('APP_NAME')}}</h1>
                                         <h2>E-posta Hesap Doğrulama</h2>
                                         <table border="0" cellpadding="0" cellspacing="0" class="btn btn-primary">
                                             <tbody>
